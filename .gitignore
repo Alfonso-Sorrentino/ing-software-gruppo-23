@@ -1,0 +1,7 @@
+*.class
+*.jar
+
+.vscode/
+.code-workspace
+
+target/
