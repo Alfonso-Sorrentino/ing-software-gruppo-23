@@ -5,3 +5,5 @@
 .code-workspace
 
 target/
+
+.DS_Store
