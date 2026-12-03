@@ -1,17 +1,14 @@
-package it.unisa.diem.softeng.group23.model;
-
+/**
+ * @file Constraints.java
+ * 
+ * @brief Classe di utilità contenente le costanti e i vincoli di sistema.
+ */
 package it.unisa.diem.softeng.group23.model;
 
 import java.time.*;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-/**
- * @brief Classe di utilità contenente le costanti e i vincoli di sistema.
- * 
- * 
- * @file Constraints.java
- */
 public final class Constraints 
 {
     public static final LocalTime OPENING_TIME = LocalTime.of(8,0);        ///< Orario di apertura
@@ -38,7 +35,7 @@ public final class Constraints
 
 
     /**
-     * @brief                                                                           ///< Costruttore della classe
+     * @brief       Costruttore della classe
      */
     private Constraints(){}
 }
