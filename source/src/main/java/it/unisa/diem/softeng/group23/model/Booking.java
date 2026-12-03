@@ -12,15 +12,15 @@ import java.time.*;
 
 public class Booking 
 {
-    private final String id;
-    private String classroomId;
-    private String lecturerId;
-    private String seriesId;
-    private ActivityType type;
-    private String title;
-    private LocalDate date;
-    private LocalTime startTime;
-    private LocalTime endTime;
+    private final String id;        ///< Identificativo dell'occorrenza
+    private String classroomId;     ///< Identificativo dell'aula
+    private String lecturerId;      ///< Identificativo del docente
+    private String seriesId;        ///< Identificativo della serie
+    private ActivityType type;      ///< Tipo di attività che viene svolta nell'occorrenza
+    private String title;           ///< Titolo dell'attività svolta nell'occorrenza
+    private LocalDate date;         ///< Data dell'occorrenza
+    private LocalTime startTime;    ///< Ora di inizio dell'occorrenza
+    private LocalTime endTime;      ///< Ora di fine dell'occorrenza
 
     /**
      * @brief               Costruttore della classe per occorrenza ricorrente
