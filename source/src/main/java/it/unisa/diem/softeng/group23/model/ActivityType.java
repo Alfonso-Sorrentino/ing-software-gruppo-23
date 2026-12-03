@@ -1,13 +1,12 @@
+/**
+ * @file ActivityType.java
+ * 
+ * @brief Tipi di attività ammessi e relative etichette
+ */
+
+
 package it.unisa.diem.softeng.group23.model;
 
-/**
- * ActivityType
- * 
- * @brief Tipi di attivitaà ammessi e relative etichette
- * 
- * 
- * @file ActivityType.java
- */
 
 
 public enum ActivityType 
@@ -22,21 +21,18 @@ public enum ActivityType
 
 
     /**
-    * @brief           Costruttore per l'inizializzazione della label
+    * @brief Costruttore per l'inizializzazione della label
      * 
      * 
-     * @param label    Parametro per l'assegnazione della label
+     * @param label Parametro per l'assegnazione della label
      */
-
     ActivityType(String label){}
 
 
     /**
-     * @brief        Getter per l'attributo privato label   
+     * @brief Getter per l'attributo privato label   
      * 
-     * 
-     * @return       Ritorna il valore di label
+     * @return Ritorna il valore di label
      */
-
     public String getLabel(){}
 }

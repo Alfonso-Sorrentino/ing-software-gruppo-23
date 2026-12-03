@@ -1,18 +1,15 @@
-package it.unisa.diem.softeng.group23.model;
-
-import java.time.*;
 /**
- * 
- * Booking
- * 
  * @file Booking.java
  * 
  * @brief La classe si occupa della prenotazione singola od occorrenza di una lezione. Determina, inoltre, se è attiva, iniziata o sovrapposta ad un'altra
  */
+package it.unisa.diem.softeng.group23.model;
+
+import java.time.*;
 
 public class Booking 
 {
-    private final String id;        ///< Identificativo dell'occorrenza
+    private final String id;        ///< Identificativo dell'occorrenza non modificabile dall'utente
     private String classroomId;     ///< Identificativo dell'aula
     private String lecturerId;      ///< Identificativo del docente
     private String seriesId;        ///< Identificativo della serie
@@ -23,108 +20,191 @@ public class Booking
     private LocalTime endTime;      ///< Ora di fine dell'occorrenza
 
     /**
-     * @brief               Costruttore della classe per occorrenza ricorrente
+     * @brief Costruttore della classe per occorrenza ricorrente
      * 
-     * @param id            Identificativo della prenotazione
-     * @param classroomId   Identificativo dell'aula
-     * @param lecturerId    Identificativo docente
-     * @param seriesId      Identificativo della serie
-     * @param type          Tipo di occorrenza che verrà  svolta
-     * @param title         Titolo dell'occorrenza
-     * @param date          Data dell'occorrenza
-     * @param startTime     Orario di inizio dell'occorrenza
-     * @param endTime       Orario di fine dell'occorrenza
+     * @param[id] id            Identificativo della prenotazione
+     * @param[id] classroomId   Identificativo dell'aula
+     * @param[id] lecturerId    Identificativo docente
+     * @param[id] seriesId      Identificativo della serie
+     * @param[id] type          Tipo di occorrenza che verrà  svolta
+     * @param[id] title         Titolo dell'occorrenza
+     * @param[id] date          Data dell'occorrenza
+     * @param[id] startTime     Orario di inizio dell'occorrenza
+     * @param[id] endTime       Orario di fine dell'occorrenza
     */
     public Booking(String id, String classroomId, String lecturerId, String seriesId, ActivityType type, String title, LocalDate date, LocalTime startTime, LocalTime endTime){}
 
 
     /**
-     * @brief               Costruttore della classe per occorrenza singola
+     * @brief Costruttore della classe per occorrenza singola
      * 
-     * @param id            Identificativo della prenotazione
-     * @param classroomId   Identificativo dell'aula
-     * @param lecturerId    Identificativo docente
-     * @param type          Tipo di occorrenza che verrà  svolta
-     * @param title         Titolo dell'occorrenza
-     * @param date          Data dell'occorrenza
-     * @param startTime     Orario di inizio dell'occorrenza
-     * @param endTime       Orario di fine dell'occorrenza
+     * @param[in] id            Identificativo della prenotazione
+     * @param[in] classroomId   Identificativo dell'aula
+     * @param[in] lecturerId    Identificativo docente
+     * @param[in] type          Tipo di occorrenza che verrà  svolta
+     * @param[in] title         Titolo dell'occorrenza
+     * @param[in] date          Data dell'occorrenza
+     * @param[in] startTime     Orario di inizio dell'occorrenza
+     * @param[in] endTime       Orario di fine dell'occorrenza
     */
     public Booking(String id, String classroomId, String lecturerId, ActivityType type, String title, LocalDate date, LocalTime startTime, LocalTime endTime){}
 
 
+/*------------------GETTER------------------*/
+
+
     /**
-     * @brief               Getter per gli attributi privati date e startTime
+     * @brief Restituisce l'identificativo univoco della prenotazione.
      * 
-     * @return              Ritorna data e ora di inizio dell'occorrenza
+     * @return L'ID della prenotazione come String.
      */
-    public LocalDateTime getStartDateTime(){}
+    public String getId()
+    {
+
+    }
 
     /**
-     * @brief               Getter per gli attributi privati date e endTime
+     * @brief Restituisce l'identificativo dell'aula associata.
      * 
-     * @return              Ritorna data e ora di fine dell'occorrenza
+     * @return L'ID dell'aula (Classroom) come String.
      */
-    public LocalDateTime getEndDateTime(){}
+    public String getClassroomId()
+    {
+
+    }
+
+    /**
+     * @brief Restituisce l'identificativo del docente associato.
+     * 
+     * @return L'ID del docente (Lecturer) come String.
+     */
+    public String getLecturerId()
+    {
+
+    }
+
+    /**
+     * @brief Restituisce l'identificativo della serie di prenotazioni a cui appartiene l'evento.
+     * 
+     * @return L'ID della serie come String, oppure null se la prenotazione non appartiene a una serie.
+     */
+    public String getSeriesId()
+    {
+
+    }
+
+    /**
+     * @brief Restituisce la tipologia di attività prevista.
+     * 
+     * @return Il tipo di attività svolta sotto forma di valore enum ActivityType.
+     */
+    public ActivityType getType()
+    {
+
+    }
+
+    /**
+     * @brief Restituisce il titolo o la denominazione dell'attività.
+     * 
+     * @return Il titolo dell'attività come String.
+     */
+    public String getTitle()
+    {
+
+    }
+
+    /**
+     * @brief Restituisce la data di svolgimento dell'attività.
+     * 
+     * @return La data stabilita come istanza di LocalDate.
+     */
+    public LocalDate getDate()
+    {
+
+    }
+
+    /**
+     * @brief Getter per gli attributi privati date e startTime
+     * 
+     * @return Ritorna data e ora di inizio dell'occorrenza
+     */
+    public LocalDateTime getStartDateTime()
+    {
+
+    }    
 
 
     /**
-     * @brief               Verifica se l'occorrenza è conclusa
+     * @brief Getter per gli attributi privati date e endTime
      * 
+     * @return Ritorna data e ora di fine dell'occorrenza
+     */
+    public LocalDateTime getEndDateTime()
+    {
+
+    }
+
+
+/*------------------METHODS------------------*/    
+
+
+    /**
+     * @brief Verifica se l'occorrenza è conclusa
      * 
-     * @param now           Data e ora del momento in cui è invocato il metodo
+     * @param[in] now Data e ora del momento in cui è invocato il metodo
      * 
-     * 
-     * @return              Ritorna true se è l'occorrenza si è conclusa, altrimenti false
+     * @return Ritorna true se è l'occorrenza si è conclusa, altrimenti false
      */
     public boolean isConcluded(LocalDateTime now){}
 
 
     /**
-     * @brief               Verifica se l'occorrenza è iniziata
+     * @brief Verifica se l'occorrenza è iniziata
      * 
      * 
-     * @param now           Data e ora del momento in cui è invocato il metodo
+     * @param now Data e ora del momento in cui è invocato il metodo
      * 
      * 
-     * @return              Ritorna true se è l'occorrenza è iniziata, altrimenti false
+     * @return Ritorna true se è l'occorrenza è iniziata, altrimenti false
      */
     public boolean hasStarted(LocalDateTime now){}
 
 
     /**
-     * @brief               Verifica se la occorrenza si sovrappone temporalmente a un'altra.
+     * @brief Verifica se la occorrenza si sovrappone temporalmente a un'altra.
      * 
      * 
-     * @param date          Data da confrontare
-     * @param start         Ora di inzio da confrontare
-     * @param end           Ora di fine da confrontare
+     * @param[in] date  Data da confrontare
+     * @param[in] start Ora di inzio da confrontare
+     * @param[in] end   Ora di fine da confrontare
      * 
      * 
-     * @return              Ritorna true se le due fasce orarie si sovrappongono
+     * @return Ritorna true se le due fasce orarie si sovrappongono
      */
     public boolean overlaps(LocalDate date, LocalTime start, LocalTime end){}
 
 
     /**
-     * @brief               Verifica se l'occorrenza è ricorrente
+     * @brief Verifica se l'occorrenza è ricorrente
      * 
      * 
-     * @return              Ritorna true se è ricorrente
+     * @return Ritorna true se è ricorrente
      */
     public boolean isRecurring(){}
 
 
     /**
-     * @brief               Verifica se due occorrenze sono uguali tramite l'identificativo, ovvero l'attributo id
+     * @brief Verifica se due occorrenze sono uguali tramite l'identificativo, ovvero l'attributo id
      * 
      * 
-     * @param other         Occorrenza da confrontare
+     * @param[in] other Occorrenza da confrontare
      * 
      * 
-     * @return              Un intero negativo se l'id di questa occorrenza precede lessicograficamente quello di other,
-     *                      0 se i due id sono uguali, 
-     *                      un intero positivo se l'id di questa occorrenza segue quello di other.
+     * @return Un intero negativo se l'id di questa occorrenza precede lessicograficamente quello di other,
+     *         0 se i due id sono uguali, 
+     *         un intero positivo se l'id di questa occorrenza segue quello di other.
      */
     public int compareTo(Booking other){}
+
+
 }
