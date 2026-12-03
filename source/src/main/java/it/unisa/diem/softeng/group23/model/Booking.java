@@ -23,7 +23,7 @@ public class Booking
     private LocalTime endTime;
 
     /**
-     * @brief Costruttore della classe per occorrenza ricorrente
+     * @brief               Costruttore della classe per occorrenza ricorrente
      * 
      * @param id            Identificativo della prenotazione
      * @param classroomId   Identificativo dell'aula
@@ -39,7 +39,7 @@ public class Booking
 
 
     /**
-     * @brief Costruttore della classe per occorrenza singola
+     * @brief               Costruttore della classe per occorrenza singola
      * 
      * @param id            Identificativo della prenotazione
      * @param classroomId   Identificativo dell'aula
@@ -54,77 +54,77 @@ public class Booking
 
 
     /**
-     * @brief   Getter per gli attributi privati date e startTime
+     * @brief               Getter per gli attributi privati date e startTime
      * 
-     * @return  Ritorna data e ora di inizio dell'occorrenza
+     * @return              Ritorna data e ora di inizio dell'occorrenza
      */
     public LocalDateTime getStartDateTime(){}
 
     /**
-     * @brief   Getter per gli attributi privati date e endTime
+     * @brief               Getter per gli attributi privati date e endTime
      * 
-     * @return  Ritorna data e ora di fine dell'occorrenza
+     * @return              Ritorna data e ora di fine dell'occorrenza
      */
     public LocalDateTime getEndDateTime(){}
 
 
     /**
-     * @brief           Verifica se l'occorrenza è conclusa
+     * @brief               Verifica se l'occorrenza è conclusa
      * 
      * 
-     * @param now       Data e ora del momento in cui è invocato il metodo
+     * @param now           Data e ora del momento in cui è invocato il metodo
      * 
      * 
-     * @return          Ritorna true se è l'occorrenza si è conclusa, altrimenti false
+     * @return              Ritorna true se è l'occorrenza si è conclusa, altrimenti false
      */
     public boolean isConcluded(LocalDateTime now){}
 
 
     /**
-     * @brief           Verifica se l'occorrenza è iniziata
+     * @brief               Verifica se l'occorrenza è iniziata
      * 
      * 
-     * @param now       Data e ora del momento in cui è invocato il metodo
+     * @param now           Data e ora del momento in cui è invocato il metodo
      * 
      * 
-     * @return          Ritorna true se è l'occorrenza è iniziata, altrimenti false
+     * @return              Ritorna true se è l'occorrenza è iniziata, altrimenti false
      */
     public boolean hasStarted(LocalDateTime now){}
 
 
     /**
-     * @brief           Verifica se la occorrenza si sovrappone temporalmente a un'altra.
+     * @brief               Verifica se la occorrenza si sovrappone temporalmente a un'altra.
      * 
      * 
-     * @param date      Data da confrontare
-     * @param start     Ora di inzio da confrontare
-     * @param end       Ora di fine da confrontare
+     * @param date          Data da confrontare
+     * @param start         Ora di inzio da confrontare
+     * @param end           Ora di fine da confrontare
      * 
      * 
-     * @return          Ritorna true se le due fasce orarie si sovrappongono
+     * @return              Ritorna true se le due fasce orarie si sovrappongono
      */
     public boolean overlaps(LocalDate date, LocalTime start, LocalTime end){}
 
 
     /**
-     * @brief           Verifica se l'occorrenza è ricorrente
+     * @brief               Verifica se l'occorrenza è ricorrente
      * 
      * 
-     * @return          Ritorna true se è ricorrente
+     * @return              Ritorna true se è ricorrente
      */
     public boolean isRecurring(){}
 
 
     /**
-     * @brief           Verifica se due occorrenze sono uguali tramite l'identificativo, ovvero l'attributo id
+     * @brief               Verifica se due occorrenze sono uguali tramite l'identificativo, ovvero l'attributo id
      * 
      * 
-     * @param other     Occorrenza da confrontare
+     * @param other         Occorrenza da confrontare
      * 
      * 
-     * @return          Un intero negativo se l'id di questa occorrenza precede lessicograficamente quello di other,
-     *                  0 se i due id sono uguali, 
-     *                  un intero positivo se l'id di questa occorrenza segue quello di other.
+     * @return              Un intero negativo se l'id di questa occorrenza precede lessicograficamente quello di other,
+     *                      0 se i due id sono uguali, 
+     *                      un intero positivo se l'id di questa occorrenza segue quello di other.
      */
     public int compareTo(Booking other){}
 }
