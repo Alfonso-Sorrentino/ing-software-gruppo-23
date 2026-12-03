@@ -26,12 +26,12 @@ public final class Constraints
     /// Codice aula: 1-10 caratteri tra lettere maiuscole, cifre e trattino, che non può essere né il primo né l'ultimo carattere (es. A, F1, LAB-01)   
     public static final Pattern CLASSROOM_CODE = Pattern.compile("^[A-Z0-9](?:[A-Z0-9-]{0,8}[A-Z0-9])?$");
 
-    public static final String EMAIL_DOMAIN = "unisa.it";                               ///< Dominio email consentito
+    public static final String EMAIL_DOMAIN = "unisa.it";   ///< Dominio email consentito
 
-    public static final int SLOT_MINUTES = 30;                                          ///< Durata in minuti dello slot
-    public static final int MIN_FLOOR = -3;                                             ///< Piano minimo consentito
-    public static final int MAX_FLOOR = 20;                                             ///< Piano massimo consentito
-    public static final int MAX_CAPACITY = 1000;                                        ///< Capienza massima consentita
+    public static final int SLOT_MINUTES = 30;              ///< Durata in minuti dello slot
+    public static final int MIN_FLOOR = -3;                 ///< Piano minimo consentito
+    public static final int MAX_FLOOR = 20;                 ///< Piano massimo consentito
+    public static final int MAX_CAPACITY = 1000;            ///< Capienza massima consentita
 
 
     /**
