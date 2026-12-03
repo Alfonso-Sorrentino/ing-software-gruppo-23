@@ -22,15 +22,15 @@ public class Booking
     /**
      * @brief Costruttore della classe per occorrenza ricorrente
      * 
-     * @param[id] id            Identificativo della prenotazione
-     * @param[id] classroomId   Identificativo dell'aula
-     * @param[id] lecturerId    Identificativo docente
-     * @param[id] seriesId      Identificativo della serie
-     * @param[id] type          Tipo di occorrenza che verrà  svolta
-     * @param[id] title         Titolo dell'occorrenza
-     * @param[id] date          Data dell'occorrenza
-     * @param[id] startTime     Orario di inizio dell'occorrenza
-     * @param[id] endTime       Orario di fine dell'occorrenza
+     * @param[in] id            Identificativo della prenotazione
+     * @param[in] classroomId   Identificativo dell'aula
+     * @param[in] lecturerId    Identificativo docente
+     * @param[in] seriesId      Identificativo della serie
+     * @param[in] type          Tipo di occorrenza che verrà  svolta
+     * @param[in] title         Titolo dell'occorrenza
+     * @param[in] date          Data dell'occorrenza
+     * @param[in] startTime     Orario di inizio dell'occorrenza
+     * @param[in] endTime       Orario di fine dell'occorrenza
     */
     public Booking(String id, String classroomId, String lecturerId, String seriesId, ActivityType type, String title, LocalDate date, LocalTime startTime, LocalTime endTime){}
 

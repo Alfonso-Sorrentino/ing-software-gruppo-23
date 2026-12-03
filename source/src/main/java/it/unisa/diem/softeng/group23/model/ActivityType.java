@@ -4,9 +4,7 @@
  * @brief Tipi di attività ammessi e relative etichette
  */
 
-
 package it.unisa.diem.softeng.group23.model;
-
 
 
 public enum ActivityType 
@@ -22,7 +20,6 @@ public enum ActivityType
 
     /**
     * @brief Costruttore per l'inizializzazione della label
-     * 
      * 
      * @param label Parametro per l'assegnazione della label
      */
