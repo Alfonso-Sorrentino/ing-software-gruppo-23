@@ -30,7 +30,7 @@ public class Lecturer implements Comparable<Lecturer>
   }
     
 
-/*------------------GETTER------------------*/
+/*------------------GETTER------------------*/ 
 
 
   /**
