@@ -13,6 +13,8 @@ import it.unisa.diem.softeng.group23.model.Booking;
  * 
  * Sulla base dei dati forniti in una BookingRequest, calcola e genera la lista di oggetti Booking 
  * con cadenza settimanale a partire dalla data iniziale fino alla data di termine (seriesEnd) inclusa.
+ * 
+ * @see BookingRequest
  */
 public class RecurrenceGenerator
 {
