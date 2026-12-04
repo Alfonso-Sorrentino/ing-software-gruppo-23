@@ -150,7 +150,6 @@ public class Booking implements Comparable<Booking>
         throw new UnsupportedOperationException("Da implementare");
     } 
 
-
     /**
      * @brief Restituisce l'identificativo della serie di prenotazioni a cui appartiene l'evento.
      * @return ID della serie. Restituisce `null` se la prenotazione non appartiene a una serie
