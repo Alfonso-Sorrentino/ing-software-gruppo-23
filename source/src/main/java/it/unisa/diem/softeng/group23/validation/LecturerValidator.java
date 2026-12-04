@@ -7,7 +7,7 @@
 package it.unisa.diem.softeng.group23.validation;
 
 import it.unisa.diem.softeng.group23.exception.ValidationException;
-import it.unisa.diem.softeng.group23.service;
+import it.unisa.diem.softeng.group23.service.LecturerInput;
 
 public class LecturerValidator 
 {
@@ -20,7 +20,7 @@ public class LecturerValidator
     /**
      * @brief       Il metodo controlla i vincoli che deve rispettare il docente, e nel caso non li rispettano, lo normalizza
      * 
-     * @param       input I dati del docente, così come inseriti nel modulo, da controllare
+     * @param[in]   input I dati del docente, così come inseriti nel modulo, da controllare
      * 
      * @return      Ritorna la versione del docente in input con i dati normalizzati
      * 

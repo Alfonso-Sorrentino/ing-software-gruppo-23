@@ -7,7 +7,7 @@
 package it.unisa.diem.softeng.group23.validation;
 
 import it.unisa.diem.softeng.group23.exception.ValidationException;
-import it.unisa.diem.softeng.group23.service;
+import it.unisa.diem.softeng.group23.service.ClassroomInput;
 
 public class ClassroomValidator 
 {
@@ -18,13 +18,13 @@ public class ClassroomValidator
 
 
     /**
-     * @brief           Il metodo controlla i vincoli che deve rispettare l'aula, e nel caso non li rispettano, la normalizza
+     * @brief       Il metodo controlla i vincoli che deve rispettare l'aula, e nel caso non li rispettano, la normalizza
      * 
-     * @param           input I dati dell'aula, così come inseriti nel modulo, da controllare
+     * @param[in]   input I dati dell'aula, così come inseriti nel modulo, da controllare
      * 
-     * @return          Restituisce la versione dell'aula in input con i dati normalizzati
+     * @return      Restituisce la versione dell'aula in input con i dati normalizzati
      *          
-     * @throws          ValidationException se uno o più campi non rispettano i vincoli; l'eccezione associa a ogni campo errato il relativo messaggio
+     * @throws      ValidationException se uno o più campi non rispettano i vincoli; l'eccezione associa a ogni campo errato il relativo messaggio
      */
     public ClassroomInput validate(ClassroomInput input) throws ValidationException{}
 }
