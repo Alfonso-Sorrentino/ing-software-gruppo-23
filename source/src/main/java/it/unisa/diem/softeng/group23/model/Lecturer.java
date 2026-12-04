@@ -106,10 +106,10 @@ public class Lecturer implements Comparable<Lecturer>
    * 
    * @param[in] email nuovo nome da assegnare al docente
   */
- public void setFirstName(String firstName)
- {
-  
- }
+  public void setFirstName(String firstName)
+  {
+
+  }
 
 
  /**
@@ -117,10 +117,10 @@ public class Lecturer implements Comparable<Lecturer>
    * 
    * @param[in] email nuovo cognome da assegnare al docente
   */
- public void setLastName(String lastName)
- {
+  public void setLastName(String lastName)
+  {
 
- }
+  }
 
 
  /**
@@ -132,10 +132,10 @@ public class Lecturer implements Comparable<Lecturer>
   *         0 se i due id sono uguali, 
   *         un intero positivo se l'id di questa occorrenza segue quello di other.e
   */
- @Override 
- int compareTo(Lecturer other)
- {
+  @Override 
+  int compareTo(Lecturer other)
+  {
 
- }
+  }
   
 }
