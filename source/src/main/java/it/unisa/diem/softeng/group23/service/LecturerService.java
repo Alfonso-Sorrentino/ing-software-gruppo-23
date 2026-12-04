@@ -16,13 +16,15 @@ import it.unisa.diem.softeng.group23.model.Lecturer;
  * Gestisce l'unicità dell'e-mail tramite isEmailInUse(), 
  * verifica l'integrità referenziale del docente e 
  * coordina le operazioni di persistenza nell'archivio
+ * 
+ * @see ArchiveStore
+ * @see LecturerValidator
  */
 public class LecturerService
 {
     private ArchiveStore store;             ///< Archivio corrente per la modifica, il salvataggio atomico e la notifica dei dati
     private LecturerValidator validator;    ///< Validatore dei dati inseriti nei moduli per i docenti
     private Clock clock;                    ///< Fornitore del tempo di sistema per il controllo delle date e delle prenotazioni attive
-
 
     /**
      * @brief Costruttore del servizio LecturerService 
@@ -33,7 +35,7 @@ public class LecturerService
      */
     public LecturerService(ArchiveStore store, LecturerValidator validator, Clock clock)
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -67,7 +69,7 @@ public class LecturerService
      */
     public Lecturer add(LecturerInput input)
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -80,7 +82,7 @@ public class LecturerService
      */
     public Lecturer update(String id, LecturerInput input)
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -93,21 +95,23 @@ public class LecturerService
      */
     public int countActiveBookings(String id)
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
+
 
     /**
      * @brief Elimina un docente dall'archivio garantendo l'integrità referenziale del sistema.
      * 
      * @param[in] id Identificativo univoco del docente da rimuovere.
      * 
-     * @return Il numero di record eliminati (1 se l'eliminazione ha avuto successo, 0 altrimenti).
+     * @return `true` se l'eliminazione ha avuto successo, `false` altrimenti.
      */
-    public int delete(String id)
+    public boolean delete(String id)
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
     
+
     /**
      * @brief Verifica l'unicità dell'indirizzo e-mail all'interno dell'archivio.
      * 
@@ -118,6 +122,6 @@ public class LecturerService
      */
     private boolean isEmailInUse(String email, String excludedId)
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
 }
