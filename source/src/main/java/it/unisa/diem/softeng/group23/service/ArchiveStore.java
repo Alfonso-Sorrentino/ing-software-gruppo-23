@@ -7,6 +7,7 @@
 package it.unisa.diem.softeng.group23.service;
 
 import it.unisa.diem.softeng.group23.model.Archive;
+import it.unisa.diem.softeng.group23.exception.PersistenceException;
 
 import java.util.List;
 import java.util.function.Consumer;
