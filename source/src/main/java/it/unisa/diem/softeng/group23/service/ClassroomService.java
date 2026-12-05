@@ -31,8 +31,8 @@ import java.time.Clock;
  * 
  * L'istante corrente è letto da un Clock passato al costruttore, per rendere i test riproducibili.
  * 
- * @see ArchiveStore
  * @see ClassroomValidator
+ * @see ArchiveStore
  */
 public class ClassroomService 
 {
@@ -58,8 +58,8 @@ public class ClassroomService
     
     
     /**
-     * @brief Restituisce tutte le aule dell'archivio
-     * @return Ritorna la lista delle aule ordinata per codice. Vuota se non ci sono aule registrate
+     * @brief Restituisce tutte le aule in archivio
+     * @return Lista delle aule ordinata per codice. Vuota se non ci sono aule registrate
      */
     public List<Classroom> getAll()
     {
@@ -76,7 +76,7 @@ public class ClassroomService
      * @param[in] code          Testo da cercare nel codice 
      * @param[in] minCapacity   Capacità minima richiesta 
      * 
-     * @return Lista delle aule che rispettano tutti i criteri, ordinata per codice, vuota se non ce ne sono
+     * @return Lista delle aule che rispettano tutti i criteri, ordinate per codice, vuota se non ce ne sono
      */
     public List<Classroom> search(String name, String code, int minCapacity)
     {
@@ -90,14 +90,14 @@ public class ClassroomService
      * Controlla che il codice non sia già utilizzato da un'altra aula.
      * Genera l'identificativo e registra l'aula con un'unica modifica dell'archivio.
      * 
-     * @param[in] input Parametro che contiene i dati dell'aula inseriti
+     * @param[in] input Dati dell'aula inseriti nel modulo
      * 
      * @throws ValidationException   Se i dati non rispettano i vincoli o il codice è già in uso
      * @throws PersistenceException  Se il salvataggio dell'archivio fallisce
      * 
      * @return Aula registrata con l'identificativo generato
      */
-    public Classroom add(ClassroomInput input)
+    public Classroom add(ClassroomInput input) throws ValidationException, PersistenceException
     {
         throw new UnsupportedOperationException("Da implementare");
     }

@@ -1,71 +1,98 @@
 /**
  * @file LecturerService.java
  * 
- * @brief Definisce il servizio per l'ntegrità dei docenti.
+ * @brief Servizio applicativo per la gestione dei docenti
  */
+
 package it.unisa.diem.softeng.group23.service;
-import java.time.Clock;
-import java.util.List;
 
 import it.unisa.diem.softeng.group23.model.Lecturer;
+import it.unisa.diem.softeng.group23.validation.LecturerValidator;
+
+import it.unisa.diem.softeng.group23.exception.ValidationException;
+import it.unisa.diem.softeng.group23.exception.PersistenceException;
+import it.unisa.diem.softeng.group23.exception.ReferentialIntegrityException;
+
+import java.util.List;
+import java.time.Clock;
 
 /**
  * @class LecturerService
- * @brief Classe di servizio per la gestione dei docenti
+ * @brief Realizza i casi d'uso relativi ai docenti
  * 
- * Gestisce l'unicità dell'e-mail tramite isEmailInUse(), 
- * verifica l'integrità referenziale del docente e 
- * coordina le operazioni di persistenza nell'archivio
+ * Gestisce la visualizzazione, la ricerca, l'inserimento, la modifica e la cancellazione dei docenti.
+ * I dati inseriti sono verificati e normalizzati da LecturerValidator. 
+ * Il servizio controlla le regole che richiedono l'archivio: l'unicità dell'e-mail e l'integrità
+ * referenziale, cioè l'assenza di prenotazioni attive alla cancellazione.
+ * Ogni modifica passa da `ArchiveStore.commit()`.
+ * Il docente mantiene il proprio identificativo quando è modificato, quindi le prenotazioni restano valide.
  * 
- * @see ArchiveStore
+ * L'istante corrente è letto da un Clock passato al costruttore, per rendere i test riproducibili.
+ * 
  * @see LecturerValidator
+ * @see ArchiveStore
  */
 public class LecturerService
 {
-    private ArchiveStore store;             ///< Archivio corrente per la modifica, il salvataggio atomico e la notifica dei dati
-    private LecturerValidator validator;    ///< Validatore dei dati inseriti nei moduli per i docenti
-    private Clock clock;                    ///< Fornitore del tempo di sistema per il controllo delle date e delle prenotazioni attive
+    private final ArchiveStore store;             ///< Archivio corrente per la modifica, il salvataggio atomico e la notifica dei dati
+    private final LecturerValidator validator;    ///< Validatore dei dati inseriti nei moduli per i docenti
+    private final Clock clock;                    ///< Riferimento temporale sull'istante corrente
+
 
     /**
      * @brief Costruttore del servizio LecturerService 
      * 
-     * @param[in] store Archivio corrente per la gestione della persistenza e notifica dei cambiamenti
-     * @param[in] validator Validatore per la verifica della correttezza dei dati del docenti
-     * @param[in] clock Fornitore del tempo di sistema per le verifiche temporali
+     * @param[in] store     Archivio corrente su cui leggere e applicare le modifiche
+     * @param[in] validator Validatore dei dai delle aule
+     * @param[in] clock     Riferimento temporale da cui ricavare data e ora correnti
      */
     public LecturerService(ArchiveStore store, LecturerValidator validator, Clock clock)
     {
         throw new UnsupportedOperationException("Da implementare");
     }
 
+
+    /*------------------METHODS------------------*/
+
+
     /**
-     * @brief Restituisce la lista completa di tutti i docenti salvati nell'archivio.
-     * 
-     * @return Una lista contenente tutti gli oggetti Lecturer registrati.
+     * @brief Restituisce tutti i docenti in archivio
+     * @return Lista dei docenti ordinata per cognome e nome. Vuota se non ci sono docenti registrati
      */
     public List<Lecturer> getAll()
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
-     * @brief Effettua una ricerca tra i docenti in base a un testo di filtro.
+     * @brief Ricerca i docenti combinando tutti i criteri di ricerca indicati
      * 
-     * @param[in] text Stringa di ricerca utilizzata per filtrare i docenti (es. per nome, cognome o e-mail).
+     * Entrambi i criteri ammettono una corrispondenza parziale, senza distinzione di maiuscole e minuscole.
+     * Un criterio `null` o vuoto non è applicato.
      * 
-     * @return Una lista di docenti che soddisfano i criteri di ricerca.
+     * @param[in] lastName      Testo da cercare nel cognome
+     * @param[in] email         Testo da cercare nell'email 
+     * 
+     * @return Lista dei docenti che rispettano tutti i criteri, ordinati per cognome e nome, vuota se non ce ne sono
      */ 
-    public List<Lecturer> search(String text)
+    public List<Lecturer> search(String lastName, String email)
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
-     * @brief Aggiunge un nuovo docente al sistema previa validazione e controllo unicità e-mail.
+     * @brief Inserisce un nuovo docente
      * 
-     * @param[in] input Oggetto valore (LecturerInput) contenente i dati inseriti nei moduli dell'interfaccia.
+     * Verifica e normalizza i dati tramite il validatore.
+     * Controlla che l'email non sia già utilizzato da un altro docente.
+     * Genera l'identificativo e registra il docente con un'unica modifica dell'archivio.
      * 
-     * @return L'oggetto Lecturer appena creato e memorizzato nell'archivio.
+     * @param[in] input Dati del docente inseriti nel modulo
+     * 
+     * @throws ValidationException   Se i dati non rispettano i vincoli o l'email è già in uso
+     * @throws PersistenceException  Se il salvataggio dell'archivio fallisce
+     * 
+     * @return Docente registrato con l'identificativo generato
      */
     public Lecturer add(LecturerInput input)
     {
@@ -73,52 +100,64 @@ public class LecturerService
     }
 
     /**
-     * @brief Aggiorna i dati di un docente esistente preservandone l'integrità referenziale.
+     * @brief Modifica i dati di un docente
      * 
-     * @param[in] id    Identificativo univoco del docente da modificare.
-     * @param[in] input Oggetto valore (LecturerInput) contenente i nuovi dati aggiornati.
+     * Il docente mantiene lo stesso identificativo, quindi le prenotazioni restano valide.
+     * L'email è rifiutata solo se appartiene a un altro docente.
      * 
-     * @return L'oggetto Lecturer aggiornato.
+     * @param[in] id      Identificativo del docente da modificare
+     * @param[in] input   Nuovi dati del docente inseriti nel modulo
+     * 
+     * @throws IllegalArgumentException   Se nessun docente ha l'identificativo indicato
+     * @throws ValidationException        Se i dati non rispettano i vincoli o l'email appartiene a un altro docente
+     * @throws PersistenceException       Se il salvataggio dell'archivio fallisce
+     * 
+     * @return Docente aggiornato.
      */
-    public Lecturer update(String id, LecturerInput input)
+    public Lecturer update(String id, LecturerInput input) throws ValidationException, PersistenceException
     {
         throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
-     * @brief Calcola il numero di prenotazioni attive associate a un dato docente.
+     * @brief Conta le prenotazioni attive di un docente
      * 
-     * Utilizza il parametro clock per determinare quali prenotazioni risultano ancora in corso o future.
+     * Vengono considerate tutte le prenotazioni programmate (non ancora iniziate) 
+     * oppure attualmente in corso (non ancora concluse).
      * 
-     * @param[in] id Identificativo univoco del docente.
-     * @return Il numero di prenotazioni attive collegate al docente.
+     * @param[in] id Identificativo del docente
+     * 
+     * @throws IllegalArgumentException Se nessun docente ha l'identificativo indicato
+     * @return Numero di prenotazioni attive del docente
      */
     public int countActiveBookings(String id)
     {
         throw new UnsupportedOperationException("Da implementare");
     }
 
-
     /**
-     * @brief Elimina un docente dall'archivio garantendo l'integrità referenziale del sistema.
+     * @brief Cancella un docente e le sue prenotazioni concluse
      * 
-     * @param[in] id Identificativo univoco del docente da rimuovere.
+     * @param[in] id Identificativo del docente da cancellare
      * 
-     * @return `true` se l'eliminazione ha avuto successo, `false` altrimenti.
+     * @throws IllegalArgumentException        Se nessun docente ha l'identificativo indicato
+     * @throws ReferentialIntegrityException   Se il docente ha almeno una prenotazione attiva: viene indicato il numero di prenotazioni attive
+     * @throws PersistenceException            Se il salvataggio dell'archivio fallisce
+     *  
+     * @return `true` se l'operazione si è conclusa con successo, `false` altrimenti
      */
-    public boolean delete(String id)
+    public boolean delete(String id) throws ReferentialIntegrityException, PersistenceException
     {
         throw new UnsupportedOperationException("Da implementare");
     }
     
-
     /**
-     * @brief Verifica l'unicità dell'indirizzo e-mail all'interno dell'archivio.
+     * @brief Il metodo controlla se un'email è gia assegnato a un altro docente
      * 
-     * @param[in] email      L'indirizzo e-mail da sottoporre a verifica di unicità.
-     * @param[in] excludedId Identificativo del docente da escludere dal controllo (utilizzato in fase di update), oppure null per nuovi inserimenti.
+     * @param[in] email        Email da verificare
+     * @param[in] excludedId   Identificativo del docente da escludere dal controllo
      * 
-     * @return true se l'e-mail risulta già in uso da un altro docente, false altrimenti.
+     * @return `true` se esiste un docente diverso da `excludedId` con la stessa email, `false` altrimenti
      */
     private boolean isEmailInUse(String email, String excludedId)
     {
