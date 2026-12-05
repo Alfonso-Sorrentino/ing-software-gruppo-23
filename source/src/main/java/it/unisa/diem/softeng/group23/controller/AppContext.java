@@ -1,12 +1,30 @@
 /**
  * @file AppContext.java
  * 
- * @brief Definizione del contesto applicativo condiviso
+ * @brief Contenitore delle dipendenze condivise dai controller
  */
 package it.unisa.diem.softeng.group23.controller;
 
+import it.unisa.diem.softeng.group23.service.ArchiveStore;
+import it.unisa.diem.softeng.group23.service.BookingService;
+import it.unisa.diem.softeng.group23.service.ClassroomService;
+import it.unisa.diem.softeng.group23.service.LecturerService;
+
 import java.time.Clock;
 
+/**
+ * @class AppContext
+ * @brief Crea i controller dell'interfaccia fornendo loro i servizi di cui hanno bisogno.
+ *
+ * È creato una sola volta da App all'avvio, dopo il caricamento dell'archivio, e contiene
+ * le uniche istanze dell'ArchiveStore e dei servizi. ViewLoader lo usa come fabbrica dei
+ * controller durante il caricamento dei file FXML: in questo modo i controller ricevono le
+ * dipendenze dal costruttore invece di crearle da sé, e tutte
+ * le viste lavorano sullo stesso archivio.
+ *
+ * @see ViewLoader
+ * @see App
+ */
 public class AppContext
 {
     private final ArchiveStore store;                   ///< Archivio dei dati dell'applicazione  
@@ -16,7 +34,7 @@ public class AppContext
     private final Clock clock;                          ///< Orologio di riferimento dell'applicazione
     
     /**
-     * @brief Costruttore
+     * @brief Crea il contesto con le istanze condivise dell'applicazione
      *
      * @param[in] store Archivio dei dati dell'applicazione
      * @param[in] classroomService Servizio per la gestione delle aule
@@ -30,9 +48,9 @@ public class AppContext
     }
 
     /**
-     * @brief Crea il controller del tipo indicato
-     *
-     * @param[in] type Classe del controller da creare
+     * @brief Crea il controller del tipo richiesto dal file FXML
+     * 
+     * @param[in] type Classe del controller da creare, letta dal file FXML
      * 
      * @return Istanza del controller creato
      */
