@@ -1,13 +1,25 @@
-
 /**
  * @file ClassroomInput.java
  * 
  * @brief Definisce il value object ClassroomInput per l'acquisizione dei dati dell'aula.
  */
 
-
 package it.unisa.diem.softeng.group23.service;
 
+/**
+ * @class ClassroomInput
+ * @brief Dati di un'aula così come inseriti nel modulo
+ *
+ * Value object immutabile passato dal controller ai servizi e a ClassroomValidator.
+ * I valori non sono ancora validati né normalizzati: la verifica dei vincoli, la rimozione degli spazi e 
+ * la conversione del codice in maiuscolo spettano a ClassroomValidator.
+ * Piano e capienza sono testi perché provengono da campi di testo: il controllo del formato numerico e 
+ * dei limiti spetta al validatore.
+ * L'identificativo non è incluso, perché è generato dal servizio.
+ *
+ * @see ClassroomValidator
+ * @see ClassroomService
+ */
 public class ClassroomInput
 {
     private final String code;      ///< Codice dell'aula
@@ -27,64 +39,55 @@ public class ClassroomInput
      */
     public ClassroomInput(String code, String name, String building, String floor, String capacity)
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
 
 
-/*------------------GETTER------------------*/
+    /*------------------GETTER------------------*/
 
 
     /**
-     * @brief Restituisce il codice dell'aula
-     * 
-     * @return Il codice inserito in formato String
+     * @brief Restituisce il codice dell'aula 
+     * @return Codice aula inserito
      */
     public String getCode()
     {
-        
+        throw new UnsupportedOperationException("Da implementare");
     }
-
 
     /**
      * @brief Restituisce il nome dell'aula
-     * 
-     * @return Il nome inserito in formato String
+     * @return Nome aula inserito
      */
     public String getName()
     {
-     
+        throw new UnsupportedOperationException("Da implementare");
     }
-
 
     /**
      * @brief Restituisce l'edificio in cui risiede l'aula
-     * 
-     * @return L'edificio in cui risiede l'aula in formato String
+     * @return Edificio in cui risiede l'aula
      */
     public String getBuilding()
     {
-        
+        throw new UnsupportedOperationException("Da implementare");
     }
-
 
     /**
      * @brief Restituisce il piano dell'edificio in cui risiede l'aula
-     * 
-     * @return Il piano dell'edificio in cui risiede l'aula in formato String
+     * @return Piano dell'edificio in cui risiede l'aula
      */
     public String getFloor()
     {
-        
+        throw new UnsupportedOperationException("Da implementare");
     }
-
 
     /**
      * @brief Restituisce la capienza massima dell'aula
-     * 
      * @return Capienza massima dell'aula
      */
     public String getCapacity()
     {
-        
+        throw new UnsupportedOperationException("Da implementare");
     }
 }
