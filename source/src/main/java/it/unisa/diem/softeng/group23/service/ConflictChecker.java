@@ -44,6 +44,10 @@ public class ConflictChecker
         throw new UnsupportedOperationException("Da implementare");
     }
 
+
+    /*------------------METHODS------------------*/
+
+    
     /**
      * @brief Verifica che una nuova prenotazione non sia in conflitto con quelle esistenti
      * 

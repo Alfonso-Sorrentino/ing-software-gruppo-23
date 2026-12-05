@@ -1,41 +1,51 @@
 /**
  * @file RecurrenceGenerator.java
- * @brief Definisce il componente per la generazione delle occorrenze di prenotazioni ricorrenti.
+ * 
+ * @brief Definisce il componente per la generazione delle occorrenze di prenotazioni ricorrenti
  */
 
 package it.unisa.diem.softeng.group23.service;
-import java.util.List;
+
 import it.unisa.diem.softeng.group23.model.Booking;
+import java.util.List;
 
 /**
  * @class RecurrenceGenerator
- * @brief Generatore responsabile della creazione delle istanze di prenotazione per una serie ricorrente.
+ * @brief Genera le occorrenze settimanali di una prenotazione
  * 
- * Sulla base dei dati forniti in una BookingRequest, calcola e genera la lista di oggetti Booking 
- * con cadenza settimanale a partire dalla data iniziale fino alla data di termine (seriesEnd) inclusa.
+ * A partire dai dati di una BookingRequest, crea le prenotazioni della serie con cadenza
+ * settimanale fissa, dalla data iniziale alla data di termine inclusa e sempre nella stessa fascia oraria. 
+ *
+ * Non verifica i dati in quanto spetta al BookingValidator.
+ * Non verifica i conflitti con le prenotazioni esistenti in quanto spetta al ConflictChecker.
  * 
  * @see BookingRequest
+ * @see BookingValidator
+ * @see ConflictChecker
  */
 public class RecurrenceGenerator
 {
-    /**
-     * @brief Costruttore di default della classe RecurrenceGenerator.
-     */
+    /** @brief Crea un generatore di ricorrenze */
     public RecurrenceGenerator()
     {
         throw new UnsupportedOperationException("Da implementare");
     }
 
+
+    /*------------------METHODS------------------*/
+
+
     /**
-     * @brief Genera la lista delle prenotazioni della serie su base settimanale.
+     * @brief Genera le prenotazioni di una serie su base settimanale
      * 
-     * Esamina i parametri della richiesta di prenotazione (data di inizio, orari e seriesEnd) 
-     * e crea la sequenza di istanze Booking associate al medesimo identificativo di serie.
+     * Ogni prenotazione riceve un nuovo identificativo e lo stesso seriesId.
+     * L'ultima occorrenza è quella che cade alla data di termine o, se questa 
+     * non è nello stesso giorno della settimana, l'ultima precedente.
      * 
-     * @param[in] request  Oggetto valore (BookingRequest) contenente i dettagli temporali e i dati della prenotazione.
-     * @param[in] seriesId Identificativo univoco della serie (seriesId) da associare a ciascuna prenotazione generata.
+     * @param[in] request   Dati della prenotazione
+     * @param[in] seriesId  Identificativo della serie da assegnare ad ogni prenotazione generata. `null` per prenotazione singola
      * 
-     * @return Una lista di oggetti Booking rappresentanti le singole occorrenze della serie.
+     * @return Lista delle prenotazioni generate, ordinate per data
      */
     public List<Booking> generate(BookingRequest request, String seriesId)
     {

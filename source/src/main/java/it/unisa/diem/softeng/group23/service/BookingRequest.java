@@ -31,9 +31,10 @@ public class BookingRequest
     private final String classoroomId;      ///< Identificativo dell'aula prenotata
     private final String LecturerId;        ///< Identificativo del docente responsabile
     private final ActivityType type;        ///< Tipo di attività della prenotazione
+    private final String title;             ///< Denominazione dell'attività svolta
     private final LocalDate date;           ///< Data della prenotazione - Della prima occorrenza per prenotazione ricorrente
-    private final LocalTime start;          ///< Orario di inizio della prenotazione
-    private final LocalTime end;            ///< Orario di fine della prenotazione
+    private final LocalTime startTime;      ///< Orario di inizio della prenotazione
+    private final LocalTime endTime;        ///< Orario di fine della prenotazione
     private final LocalDate seriesEnd;      ///< Data termine della serie
 
 
@@ -45,11 +46,12 @@ public class BookingRequest
      * @param[in] classoroomId  Identificativo dell'aula
      * @param[in] lecturerId    Identificativo del docente
      * @param[in] type          Tipo di attività
+     * @param[in] title         Denominazione dell'attività
      * @param[in] date          Data della prenotazione
      * @param[in] startTime     Orario inizio prenotazione
      * @param[in] endTime       Orario fine prenotazione
      */
-    public BookingRequest(String classoroomId, String lecturerId, ActivityType type, LocalDate date, LocalTime startTime, LocalTime endTime)
+    public BookingRequest(String classoroomId, String lecturerId, ActivityType type, String title, LocalDate date, LocalTime startTime, LocalTime endTime)
     {
         throw new UnsupportedOperationException("Da implementare");
     }   
@@ -60,12 +62,13 @@ public class BookingRequest
      * @param[in] classoroomId  Identificativo dell'aula
      * @param[in] lecturerId    Identificativo del docente
      * @param[in] type          Tipo di attività
+     * @param[in] title         Denominazione dell'attività
      * @param[in] date          Data della prenotazione
      * @param[in] startTime     Orario inizio prenotazione
      * @param[in] endTime       Orario fine prenotazione
      * @param[in] seriesEnd     Data di fine della prenotazione ricorrente
      */
-    public BookingRequest(String classoroomId, String lecturerId, ActivityType type, LocalDate date, LocalTime startTime, LocalTime endTime, LocalDate seriesEnd)
+    public BookingRequest(String classoroomId, String lecturerId, ActivityType type, String title, LocalDate date, LocalTime startTime, LocalTime endTime, LocalDate seriesEnd)
     {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -97,6 +100,15 @@ public class BookingRequest
      * @return Tipo dell'attività da svolgere
      */
     public ActivityType getType()
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Restituisce la denominazione dell'attività
+     * @return Denominazione dell'attività
+     */
+    public String getTitle()
     {
         throw new UnsupportedOperationException("Da implementare");
     }
