@@ -10,13 +10,12 @@ package it.unisa.diem.softeng.group23.service;
  * @class LecturerInput
  * @brief Dati di un docente così come inseriti nel modulo
  *
- * Value object immutabile passato dal controller ai servizi e a LecturerValidator.
+ * Value object immutabile passato dal controller ai servizi e a {@ref LecturerValidator}.
  * I valori non sono ancora validati né normalizzati: la verifica di formato e dominio dell'e-mail, 
  * dei caratteri e delle lunghezze di nome e cognome, la rimozione degli spazi e la conversione 
  * dell'e-mail in minuscolo spettano a LecturerValidator.
  * L'identificativo non è incluso, perché è generato dal servizio.
  * 
- * @see LecturerValidator
  * @see LecturerService
  */
 public class LecturerInput
