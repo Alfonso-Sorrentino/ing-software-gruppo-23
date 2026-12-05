@@ -48,8 +48,10 @@ public class ConflictChecker {
      * @param[in] existing  Prenotazioni presenti nell'arcivio
      * @param[in] now       Data e ora corrente
      * 
-     * @throws ConflictException se candidate si sovrappone a una prenotazione attiva della stessa auala
-     *                           o dello stesso docente
+     * @throws ConflictException se candidate si sovrappone a una prenotazione attiva:
+     *                           con tipo ConflictKind::CLASSROOM se l'aula è occupata,
+     *                           ConflictKind::LECTURER se il docente è impegnato. L'eccezione
+     *                           contiene la prenotazione esistente in conflitto.
      */
     public void check(Booking candicate, List<Booking> existing, LocalDateTime now) throws ConflictException
     {
