@@ -6,30 +6,36 @@
 
 package it.unisa.diem.softeng.group23.model;
 
-
+/**
+ * @brief Tipi di attività per cui un'aula può essere prenotata
+ *
+ * Ogni valore ha un'etichetta in italiano da mostrare nell'interfaccia utente.
+ */
 public enum ActivityType 
 {
-    LECTURE("Lezione"),     
-    EXAM("Esame"),
-    SEMINAR("Seminario"),
-    LAB("Laboratorio"),
-    OTHER("Altro");
+    LECTURE("Lezione"),         ///< Lezione didattica
+    EXAM("Esame"),              ///< Prova d'esame
+    SEMINAR("Seminario"),       ///< Seminario
+    LAB("Laboratorio"),         ///< Attività di laboratorio
+    OTHER("Altro");             ///< Qualsiasi altra attività
 
-    private final String label;     ///< Label che conterrà il tipo dell'occorrenza
-
-
-    /**
-    * @brief Costruttore per l'inizializzazione della label
-     * 
-     * @param label Parametro per l'assegnazione della label
-     */
-    ActivityType(String label){}
-
+    private final String label;        ///< Etichetta in italiano mostrata nell'interfaccia utente
 
     /**
-     * @brief Getter per l'attributo privato label   
-     * 
-     * @return Ritorna il valore di label
+     * @brief Costruttore per l'inizializzazione dell'etichetta
+     * @param[in] label Etichetta da associare al tipo di attività
      */
-    public String getLabel(){}
+    ActivityType(String label)
+    {
+
+    }
+
+    /**
+     * @brief Getter per l'attributo privato `label`   
+     * @return Etichetta del tipo di attività, da mostrare nell'interfaccia utente
+     */
+    public String getLabel()
+    {
+        
+    }
 }
