@@ -10,13 +10,14 @@ package it.unisa.diem.softeng.group23.service;
  * @class ClassroomInput
  * @brief Dati di un'aula così come inseriti nel modulo
  *
- * Value object immutabile passato dal controller ai servizi e a {@ref ClassroomValidator}.
+ * Value object immutabile passato dal controller ai servizi e a ClassroomValidator.
  * I valori non sono ancora validati né normalizzati: la verifica dei vincoli, la rimozione degli spazi e 
  * la conversione del codice in maiuscolo spettano a ClassroomValidator.
  * Piano e capienza sono testi perché provengono da campi di testo: il controllo del formato numerico e 
  * dei limiti spetta al validatore.
  * L'identificativo non è incluso, perché è generato dal servizio.
  *
+ * @see ClassroomValidator
  * @see ClassroomService
  */
 public class ClassroomInput

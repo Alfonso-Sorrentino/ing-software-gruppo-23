@@ -1,118 +1,169 @@
 /**
- * @file    ClassroomService.java
+ * @file ClassroomService.java
  * 
- * @brief   Servizio applicativo per la gestione delle aule
+ * @brief Servizio applicativo per la gestione delle aule
  */
 
 package it.unisa.diem.softeng.group23.service;
 
-import java.time.Clock;
-import java.util.List;
-
 import it.unisa.diem.softeng.group23.model.Archive;
 import it.unisa.diem.softeng.group23.model.Classroom;
+
+import it.unisa.diem.softeng.group23.validation.ClassroomValidator;
+
+import it.unisa.diem.softeng.group23.exception.ValidationException;
+import it.unisa.diem.softeng.group23.exception.PersistenceException;
 import it.unisa.diem.softeng.group23.exception.ReferentialIntegrityException;
 
+import java.util.List;
+import java.time.Clock;
 
 /**
+ * @class ClassroomService
  * @brief Realizza i casi d'uso relativi alle aule
  * 
- * Gestisce la visualizzazione, la ricerca, l'inserimento, la modifica e la
- * cancellazione delle aule. Fa verificare i dati inseriti dal validatore,
- * controlla le regole che richiedono l'archivio (unicità del codice e
- * integrità referenziale).
+ * Gestisce la visualizzazione, la ricerca, l'inserimento, la modifica e la cancellazione delle aule.
+ * I dati inseriti sono verificati e normalizzati da ClassroomValidator.
+ * Il servizio controlla le regole che richiedono l'archivio: l'unicità del codice e l'integrità
+ * referenziale, cioè l'assenza di prenotazioni attive alla cancellazione.
+ * Ogni modifica passa da `ArchiveStore.commit()`.
+ * L'aula mantiene il proprio identificativo quando è modificata, quindi le prenotazioni restano valide.
+ * 
+ * L'istante corrente è letto da un Clock passato al costruttore, per rendere i test riproducibili.
  * 
  * @see ArchiveStore
  * @see ClassroomValidator
  */
 public class ClassroomService 
 {
-    private final ArchiveStore store;               ///< Accesso all'archivio
-    private final ClassroomValidator validator;     ///< Vincoli sui dati del modulo
+    private final ArchiveStore store;               ///< Archivio corrente per la lettura, la modifica, il salvataggio atomico e la notifica
+    private final ClassroomValidator validator;     ///< Validatore dei dati inseriti nei moduli per le aule
     private final Clock clock;                      ///< Riferimento temporale sull'istante corrente
 
 
     /**
-     * @brief         Costruttore della classe
+     * @brief Costruttore del servizio
      * 
-     * @param[in]     store utilizzato per inizializzare e assegnare l'attributo store
-     * @param[in]     validator utilizzato per inizializzare e assegnare l'attributo validator
-     * @param[in]     clock utilizzato per inizializzare e assegnare l'attributo clock
+     * @param[in] store     Archivio corrente su cui leggere e applicare le modifiche
+     * @param[in] validator Validatore dei dai delle aule
+     * @param[in] clock     Riferimento temporale da cui ricavare data e ora correnti
      */
-    public ClassroomService(Archive store, ClassroomValidator validator, Clock clock){}
+    public ClassroomService(Archive store, ClassroomValidator validator, Clock clock)
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 
+
+    /*------------------METHODS------------------*/
+    
+    
+    /**
+     * @brief Restituisce tutte le aule dell'archivio
+     * @return Ritorna la lista delle aule ordinata per codice. Vuota se non ci sono aule registrate
+     */
+    public List<Classroom> getAll()
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 
     /**
-     * @brief   Il metodo si occupa di fornire un elenco di tutte le aule, ordinato secondo il codice dell'aula
+     * @brief Ricerca le aule combinando tutti i criteri di ricerca indicati
      * 
-     * @return  Ritorna la lista delle aule
+     * Nome e codice ammettono una corrispondenza parziale, senza distinzione di maiuscole e minuscole.
+     * Un criterio `null` o vuoto non è applicato.
+     * 
+     * @param[in] name          Testo da cercare nel nome
+     * @param[in] code          Testo da cercare nel codice 
+     * @param[in] minCapacity   Capacità minima richiesta 
+     * 
+     * @return Lista delle aule che rispettano tutti i criteri, ordinata per codice, vuota se non ce ne sono
      */
-    public List<Classroom> getAll(){}
-
+    public List<Classroom> search(String name, String code, int minCapacity)
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 
     /**
-     * @brief       Ricerca con i criteri inseriti(come parametri del metodo)
+     * @brief Inserisce una nuova aula
      * 
-     * @param[in]   name Parametro nome per la ricerca
-     * @param[in]   code Parametro codice per la ricerca
-     * @param[in]   minCapacity Parametro capacità minima per la ricerca
+     * Verifica e normalizza i dati tramite il validatore.
+     * Controlla che il codice non sia già utilizzato da un'altra aula.
+     * Genera l'identificativo e registra l'aula con un'unica modifica dell'archivio.
      * 
-     * @return      Ritorna una lista formata da zero, una o più aulee che rispettano i criteri inseriti come parametri
+     * @param[in] input Parametro che contiene i dati dell'aula inseriti
+     * 
+     * @throws ValidationException   Se i dati non rispettano i vincoli o il codice è già in uso
+     * @throws PersistenceException  Se il salvataggio dell'archivio fallisce
+     * 
+     * @return Aula registrata con l'identificativo generato
      */
-    public List<Classroom> search(String name, String code, int minCapacity){}
-
+    public Classroom add(ClassroomInput input)
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 
     /**
-     * @brief       Il meotodo controlla l'unicità del codice, crea e salva l'aula
+     * @brief Modifica i dati di un'aula
      * 
-     * @param[in]   input Parametro che contiene i dati dell'aula inseriti
+     * L'aula mantiene lo stesso identificativo, quindi le prenotazioni restano valide.
+     * Il codice è rifiutato solo se appartiene a un'altra aula.
      * 
-     * @return      Restituisce l'aula risultante dai dati passati come parametro (input)
+     * @param[in] id      Identificativo dell'aula da modificare
+     * @param[in] input   Nuovi dati dell'aula inseriti nel modulo
+     * 
+     * @throws IllegalArgumentException   Se nessuna aula ha l'identificativo indicato
+     * @throws ValidationException        Se i dati non rispettano i vincoli o il codice appartiene a un'altra aula
+     * @throws PersistenceException       Se il salvataggio dell'archivio fallisce
+     * 
+     * @return Aula aggiornata
      */
-    public Classroom add(ClassroomInput input){}
-
+    public Classroom update(String id, ClassroomInput input) throws ValidationException, PersistenceException
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 
     /**
-     * @brief       Il metodo permette di aggiornare, e quindi modificare, un'aula
+     * @brief Conta le prenotazioni attive di un'aula
      * 
-     * @param[in]   id Parametro che indica l'identificativo dell'aula da modificare
-     * @param[in]   input Parametro che contiene le modifiche da apportare
+     * Vengono considerate tutte le prenotazioni programmate (non ancora iniziate) 
+     * oppure attualmente in corso (non ancora concluse).
      * 
-     * @return      Ritorna l'aula aggiornata
+     * @param[in] id Identificativo dell'aula
+     * 
+     * @throws IllegalArgumentException Se nessuna aula ha l'identificativo indicato
+     * @return Numero di prenotazioni attive dell'aula
      */
-    public Classroom update(String id, ClassroomInput input){}
-
+    public int countActiveBookings(String id)
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 
     /**
-     * @brief       Conta le occorrenze attive in quell'aula
+     * @brief Cancella l'aula e le sue prenotazioni concluse
      * 
-     * @param[in]   id Parametro che indica l'identificativo dell'aula in cui contare le occorrenze
+     * @param[in] id Identificativo dell'aula da cancellare
      * 
-     * @return      Ritorna quante occorrenze attive contiene l'aula
+     * @throws IllegalArgumentException        Se nessuna aula ha l'identificativo indicato
+     * @throws ReferentialIntegrityException   Se l'aula ha almeno una prenotazione attiva: viene indicato il numero di prenotazioni attive
+     * @throws PersistenceException            Se il salvataggio dell'archivio fallisce
+     *  
+     * @return `true` se l'operazione si è conclusa con successo, `false` altrimenti
      */
-    public int countActiveBookings(String id){}
-
+    public boolean delete(String id) throws ReferentialIntegrityException, PersistenceException
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 
     /**
-     * @brief       Cancella l'aula e le sue prenotazioni concluse
+     * @brief Il metodo controlla se un codice è gia assegnato a un'altra aula
      * 
-     * @param[in]   id Parametro che indica l'identificativo dell'aula da cancellare
+     * @param[in] code         Codice da verificare
+     * @param[in] excludedId   Identificativo dell'aula da escludere dal controllo
      * 
-     * @throws      ReferentialIntegrityException se l'aula ha almeno una prenotazione attiva: l'eccezione riporta il numero di 
-     *              prenotazioni attive e l'archivio non viene modificato
-     * 
-     * @return      true se l'operazione è andata a buon fine
+     * @return `true` se esiste un'aula diversa da `excludedId` con lo stesso codice, `false` altrimenti
      */
-    public boolean delete(String id) throws ReferentialIntegrityException{}
-
-
-    /**
-     * @brief       Il metodo controlla se un codice è gia assegnato a un'altra aula
-     * 
-     * @param[in]   code Codice da verificare
-     * @param[in]   excludedId Identificativo dell'aula da escludere dal controllo
-     * 
-     * @return      true se esiste un'aula diversa da excludedId con lo stesso codice, false altrimenti
-     */
-    private boolean isCodeInUse(String code, String excludedId){}
+    private boolean isCodeInUse(String code, String excludedId)
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 }

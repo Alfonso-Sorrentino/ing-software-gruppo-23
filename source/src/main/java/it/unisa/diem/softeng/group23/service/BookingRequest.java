@@ -14,7 +14,7 @@ import java.time.LocalTime;
  * @class BookingRequest
  * @brief Dati di una prenotazione, singola o ricorrente, così come inseriti nel modulo
  *
- * Value object immutabile passato dal controller ai servizi e a {@ref BookingValidator}.
+ * Value object immutabile passato dal controller ai servizi e a BookingValidator.
  * I valori non sono ancora validati: la verifica dei campi obbligatori, del giorno,
  * della fascia oraria e della data di termine della serie spetta a BookingValidator.
  * La fascia oraria è [start, end): l'orario di fine è escluso.
@@ -23,6 +23,7 @@ import java.time.LocalTime;
  * un'occorrenza settimanale dalla data iniziale alla data di termine inclusa.
  * Gli identificativi della prenotazione e della serie non sono inclusi, perché sono generati dal servizio.
  *
+ * @see BookingValidator
  * @see BookingService
  */
 public class BookingRequest
