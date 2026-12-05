@@ -1,6 +1,5 @@
 /**
  * @file BookingRequest.java
- * 
  * @brief Definisce il value object BookingRequest per l'acquisizione dei dati di una prenotazione.
  */
 

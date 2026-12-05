@@ -1,13 +1,12 @@
 /**
  * @file    ReferentialIntegrityException.java
- *
  * @brief   Definizione dell'eccezione per la violazione dell'integrità referenziale.
  */
+
 package it.unisa.diem.softeng.group23.exception;
 
 /**
  * @class   ReferentialIntegrityException
- *
  * @brief   Un'aula o un docente non può essere cancellato perché ha prenotazioni attive.
  *
  * Viene sollevata quando si tenta di cancellare un'aula o un docente
@@ -24,7 +23,7 @@ public class ReferentialIntegrityException extends AppException
     /**
      * @brief       Costruttore della classe
      *
-     * @param[in]   activeBookings  Numero di prenotazioni attive associate all'aula o al docente.
+     * @param[in] activeBookings  Numero di prenotazioni attive associate all'aula o al docente.
      */
     public ReferentialIntegrityException(int activeBookings)
     {
@@ -33,9 +32,9 @@ public class ReferentialIntegrityException extends AppException
     }
 
     /**
-     * @brief       Getter dell'attributo privato activeBookings
+     * @brief   Getter dell'attributo privato activeBookings
      *
-     * @return      Numero di prenotazioni attive che impediscono la cancellazione.
+     * @return  Numero di prenotazioni attive che impediscono la cancellazione.
      */
     public int getActiveBookings()
     {

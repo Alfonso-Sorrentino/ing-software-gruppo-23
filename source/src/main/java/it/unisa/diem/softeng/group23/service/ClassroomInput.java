@@ -1,6 +1,5 @@
 /**
  * @file ClassroomInput.java
- * 
  * @brief Definisce il value object ClassroomInput per l'acquisizione dei dati dell'aula.
  */
 

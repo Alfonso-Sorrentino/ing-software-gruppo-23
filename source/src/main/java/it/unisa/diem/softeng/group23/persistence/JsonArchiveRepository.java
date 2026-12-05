@@ -1,6 +1,5 @@
 /**
  * @file    JsonArchiveRepository.java
- *
  * @brief   Realizzazione di ArchiveRepository su file JSON locale.
  */
 
@@ -15,7 +14,6 @@ import java.nio.file.Path;
 
 /**
  * @class   JsonArchiveRepository
- * 
  * @brief   Carica e salva l'archivio in un file JSON tramite la libreria Gson.
  *
  * Il salvataggio scrive l'archivio su un file temporaneo nella stessa cartella
@@ -40,15 +38,19 @@ public class JsonArchiveRepository implements ArchiveRepository
      *
      * @param[in]   path    Percorso del file JSON dell'archivio.
      */
-    public JsonArchiveRepository(Path path){}
+    public JsonArchiveRepository(Path path)
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
 
     /**
      * @brief   Carica l'archivio dal file JSON.
      *
-     * @return  L'archivio letto dal file, oppure un archivio vuoto se il file non esiste.
-     *
      * @throws  PersistenceException se il file esiste ma non può essere letto
      *          o interpretato; il file originale è conservato in una copia di backup.
+     * 
+     * @return  L'archivio letto dal file, oppure un archivio vuoto se il file non esiste.
      */
     @Override
     public Archive load() throws PersistenceException
@@ -84,9 +86,9 @@ public class JsonArchiveRepository implements ArchiveRepository
     /**
      * @brief   Salva una copia del file dell'archivio danneggiato.
      *
-     * @return  Percorso della copia di backup creata.
-     *
      * @throws  IOException se la copia non può essere creata.
+    *
+     * @return  Percorso della copia di backup creata.
      */
     private Path backupCorruptedFile() throws IOException
     {

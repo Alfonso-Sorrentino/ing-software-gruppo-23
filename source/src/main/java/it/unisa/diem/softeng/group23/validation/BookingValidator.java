@@ -1,6 +1,5 @@
 /**
  * @file    BookingValidator.java
- * 
  * @brief   La classe controlla i vincoli che deve rispettare un'occorrenza
  */
 
@@ -14,13 +13,15 @@ public class BookingValidator
 {
     Clock clock;    ///< Riferimento temporale per il controllo
     
-    
+
     /**
      * @brief   Costruttore della classe
-     * 
      * @param[in]   clock utilizzato per l'inizializzazione e l'assegnazione dell'attributo privato clock
      */
-    public BookingValidator(Clock clock){}
+    public BookingValidator(Clock clock)
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 
 
     /**
@@ -33,11 +34,14 @@ public class BookingValidator
      * 
      * @param[in]   request è l'occorrenza da validare
      * 
-     * @return  Ritorna l'occorrenza normalizzata
-     * 
      * @throws ValidationException se uno o più campi non rispettano i vincoli; l'eccezione associa a ogni campo errato il relativo messaggio
+     * 
+     * @return  Ritorna l'occorrenza normalizzata
      */
-    public BookingRequest validate(BookingRequest request) throws ValidationException{}
+    public BookingRequest validate(BookingRequest request) throws ValidationException
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 
 
     /**
@@ -53,5 +57,8 @@ public class BookingValidator
      * 
      * @throws  ValidationException se uno o più campi non rispettano i vincoli; l'eccezione associa a ogni campo errato il relativo messaggio
      */
-    public void validateSlot(LocalDate date, LocalTime start, LocalTime end) throws ValidationException{}
+    public void validateSlot(LocalDate date, LocalTime start, LocalTime end) throws ValidationException
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 }

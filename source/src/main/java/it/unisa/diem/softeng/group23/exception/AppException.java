@@ -1,6 +1,5 @@
 /**
  * @file AppException.java
- * 
  * @brief Definizione della superclasse astratta AppException
  */
 
@@ -8,7 +7,6 @@ package it.unisa.diem.softeng.group23.exception;
 
 /**
  * @class AppException
- * 
  * @brief Superclasse astratta delle eccezioni controllate di sistema
  */
 public abstract class AppException extends Exception
@@ -34,4 +32,3 @@ public abstract class AppException extends Exception
         throw new UnsupportedOperationException("Da implementare");
     }
 }
-

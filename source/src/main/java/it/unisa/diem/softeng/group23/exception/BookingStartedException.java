@@ -1,14 +1,14 @@
 /**
  * @file    BookingStartedException.java
- *
  * @brief   Definizione dell'eccezione per le operazioni su prenotazioni già iniziate.
  */
+
 package it.unisa.diem.softeng.group23.exception;
+
 import it.unisa.diem.softeng.group23.model.Booking;
 
 /**
  * @class   BookingStartedException
- *
  * @brief   Una prenotazione già iniziata non può essere modificata o cancellata.
  *
  * Viene sollevata quando si tenta di modificare o cancellare una

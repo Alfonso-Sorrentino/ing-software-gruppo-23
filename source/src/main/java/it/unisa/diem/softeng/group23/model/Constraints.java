@@ -1,6 +1,5 @@
 /**
  * @file Constraints.java
- * 
  * @brief Classe di utilità contenente le costanti e i vincoli di sistema.
  */
 

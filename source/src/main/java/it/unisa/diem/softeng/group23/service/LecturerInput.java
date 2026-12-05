@@ -1,6 +1,5 @@
 /**
  * @file LecturerInput.java
- * 
  * @brief Definisce il value object LecturerInput per l'acquisizione dei dati di un docente.
  */
 

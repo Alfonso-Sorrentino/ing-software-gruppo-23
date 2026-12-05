@@ -1,6 +1,5 @@
 /**
  * @file ConflictChecker.java
- * 
  * @brief Controllo delle sovrapposizioni tra prenotazioni
  */
 

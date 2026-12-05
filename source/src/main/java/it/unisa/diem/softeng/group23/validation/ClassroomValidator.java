@@ -1,6 +1,5 @@
 /**
  * @file    ClassroomValidator.java
- * 
  * @brief   La classe implementa il controllo dei seguenti vincoli: formato e lunghezza del codice (convertita in minuscolo), lunghezza di nome ed edificio, piano e capienza 
  */
 
@@ -11,10 +10,11 @@ import it.unisa.diem.softeng.group23.service.ClassroomInput;
 
 public class ClassroomValidator 
 {
-    /**
-     * @brief Costruttore della classe
-     */
-    public ClassroomValidator(){}
+    /** @brief Costruttore della classe */
+    public ClassroomValidator()
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 
 
     /**
@@ -22,9 +22,12 @@ public class ClassroomValidator
      * 
      * @param[in]   input I dati dell'aula, così come inseriti nel modulo, da controllare
      * 
-     * @return      Restituisce la versione dell'aula in input con i dati normalizzati
-     *          
      * @throws      ValidationException se uno o più campi non rispettano i vincoli; l'eccezione associa a ogni campo errato il relativo messaggio
+     *          
+     * @return      Restituisce la versione dell'aula in input con i dati normalizzati
      */
-    public ClassroomInput validate(ClassroomInput input) throws ValidationException{}
+    public ClassroomInput validate(ClassroomInput input) throws ValidationException
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 }

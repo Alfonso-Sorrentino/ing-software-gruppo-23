@@ -1,14 +1,14 @@
 /**
  * @file    ConflictException.java
- * 
  * @brief   Definizione dell'eccezione per la sovrapposizione tra prenotazioni.
  */
+
 package it.unisa.diem.softeng.group23.exception;
+
 import it.unisa.diem.softeng.group23.model.Booking;
 
 /**
  * @class   ConflictException
- *
  * @brief   Una prenotazione si sovrappone a una già esistente per aula o docente.
  *
  * Viene sollevata quando la prenotazione da inserire o modificare occupa,

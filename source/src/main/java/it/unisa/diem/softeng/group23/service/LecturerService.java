@@ -1,6 +1,5 @@
 /**
  * @file LecturerService.java
- * 
  * @brief Servizio applicativo per la gestione dei docenti
  */
 

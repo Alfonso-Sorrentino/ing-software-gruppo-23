@@ -1,6 +1,5 @@
 /**
  * @file BookingService.java
- * 
  * @brief Servizio applicativo per la gestione delle prenotazioni
  */
 
@@ -9,11 +8,12 @@ package it.unisa.diem.softeng.group23.service;
 import it.unisa.diem.softeng.group23.model.Booking;
 import it.unisa.diem.softeng.group23.model.Classroom;
 
-import it.unisa.diem.softeng.group23.validator.Bookingvalidator;
+import it.unisa.diem.softeng.group23.validation.BookingValidator;
 
 import it.unisa.diem.softeng.group23.exception.ValidationException;
 import it.unisa.diem.softeng.group23.exception.PersistenceException;
 import it.unisa.diem.softeng.group23.exception.ConflictException;
+import it.unisa.diem.softeng.group23.exception.BookingStartedException;
 
 import java.util.List;
 import java.time.LocalTime;
@@ -152,7 +152,7 @@ public class BookingService
      * 
      * @return Occorrenze registrare ordinate per data con lo stesso identificativo di serie
      */
-    public List<Booking> addRecurring(BookingRequest request) throws ValidationException, ConflictException, PersistanceException
+    public List<Booking> addRecurring(BookingRequest request) throws ValidationException, ConflictException, PersistenceException
     {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -264,7 +264,7 @@ public class BookingService
      *
      * @return Numero di occorrenze rimosse.
      */
-    public int deleteFollowing(String id) throws BookingStartedException, PersistanceException
+    public int deleteFollowing(String id) throws BookingStartedException, PersistenceException
     {
         throw new UnsupportedOperationException("Da implementare");
     }

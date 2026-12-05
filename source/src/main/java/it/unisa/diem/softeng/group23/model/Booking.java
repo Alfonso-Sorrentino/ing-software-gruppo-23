@@ -1,6 +1,5 @@
 /**
  * @file Booking.java
- * 
  * @brief Prenotazione di un'aula, singola od occorrenza di una serie ricorrente, con la verifica del suo stato e delle sovrapposizioni
  */
 

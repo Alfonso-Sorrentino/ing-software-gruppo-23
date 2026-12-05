@@ -1,12 +1,12 @@
 /**
  * @file ArchiveStore.java
- *
  * @brief Archivio corrente in memoria, con salvataggio atomico e notifica delle modifiche
  */
 
 package it.unisa.diem.softeng.group23.service;
 
 import it.unisa.diem.softeng.group23.model.Archive;
+import it.unisa.diem.softeng.group23.persistence.ArchiveRepository;
 import it.unisa.diem.softeng.group23.exception.PersistenceException;
 
 import java.util.List;
@@ -31,7 +31,7 @@ public class ArchiveStore
 {
     private Archive archive;                    ///< Archivio corrente in memoria
     private ArchiveRepository repository;       ///< Repository per le operazioni di lettura e salvataggio dell'archivio su supporto di memoria
-    private List<ArchiveListerner> listeners;   ///< Componenti da notificare dopo ogni modifica riuscita dell'archivio
+    private List<ArchiveListener> listeners;   ///< Componenti da notificare dopo ogni modifica riuscita dell'archivio
     private LocalDateTime lastSave;             ///< Data e ora dell'ultimo salvataggio riuscito
 
     /**

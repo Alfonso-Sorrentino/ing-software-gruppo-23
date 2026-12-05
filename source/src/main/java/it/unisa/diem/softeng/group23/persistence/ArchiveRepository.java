@@ -1,8 +1,8 @@
 /**
  * @file        ArchiveRepository.java
- *
  * @brief       Interfaccia per il caricamento e il salvataggio dell'archivio.
  */
+
 package it.unisa.diem.softeng.group23.persistence;
 
 import it.unisa.diem.softeng.group23.exception.PersistenceException;
@@ -10,8 +10,7 @@ import it.unisa.diem.softeng.group23.model.Archive;
 import java.nio.file.Path;
 
 /**
- * @interface   ArchiveRepository
- * 
+ * @interface   ArchiveRepository 
  * @brief       Definisce le operazioni di persistenza richieste da ArchiveStore.
  *
  * Separa la logica applicativa dal formato e dal supporto di memorizzazione:
@@ -26,9 +25,9 @@ public interface ArchiveRepository
     /**
      * @brief   Carica l'archivio dal supporto di memorizzazione.
      *
-     * @return  L'archivio caricato, oppure un archivio vuoto se non esiste ancora.
-     *
      * @throws  PersistenceException se l'archivio esiste ma non può essere letto.
+     * 
+     * @return  L'archivio caricato, oppure un archivio vuoto se non esiste ancora.
      */
     Archive load() throws PersistenceException;
 
@@ -44,7 +43,6 @@ public interface ArchiveRepository
 
     /**
      * @brief   Restituisce la posizione in cui è memorizzato l'archivio.
-     *
      * @return  Percorso dell'archivio.
      */
     Path getLocation();

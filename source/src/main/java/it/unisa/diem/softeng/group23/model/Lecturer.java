@@ -1,6 +1,5 @@
 /**
  * @file Lecturer.java
- * 
  * @brief Definisce la classe Lecturer per la gestione dei docenti
  */
 

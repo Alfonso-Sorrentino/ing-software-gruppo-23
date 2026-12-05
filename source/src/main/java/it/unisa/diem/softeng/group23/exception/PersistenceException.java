@@ -1,13 +1,11 @@
 /**
  * @file    PersistenceException.java
- *
  * @brief   Definizione dell'eccezione per gli errori di accesso all'archivio.
  */
 package it.unisa.diem.softeng.group23.exception;
 
 /**
  * @class   PersistenceException
- *
  * @brief   Errore nella lettura o nella scrittura del file dell'archivio.
  *
  * Viene sollevata quando il salvataggio dell'archivio fallisce: in questo

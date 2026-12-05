@@ -1,23 +1,23 @@
 /**
  * @file    JavaTimeAdapters.java
- * 
  * @brief   Adattatori Gson per i tipi data e ora di java.time.
  */
+
 package it.unisa.diem.softeng.group23.persistence;
 
 import com.google.gson.GsonBuilder;
 
 /**
- * @class JavaTimeAdapters
- * 
- * @brief   Classe di utilità che registra gli adattatori Gson per LocalDate, LocalTime, LocalDateTime.   
+ * @class JavaTimeAdapters 
+ * @brief Classe di utilità che registra gli adattatori Gson per LocalDate, LocalTime, LocalDateTime.   
  */
 public final class JavaTimeAdapters 
 {
-    /**
-     * @brief   Costruttore privato della classe
-     */
-    private JavaTimeAdapters(){}
+    /** @brief Costruttore privato della classe */
+    private JavaTimeAdapters()
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 
 
     /**

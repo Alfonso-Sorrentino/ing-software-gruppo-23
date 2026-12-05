@@ -1,6 +1,5 @@
 /**
  * @file ArchiveListener.java
- * 
  * @brief Interfaccia degli oggetti da notificare dopo una modifica dell'archivio
  */
 

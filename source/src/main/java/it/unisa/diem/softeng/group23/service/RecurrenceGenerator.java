@@ -1,6 +1,5 @@
 /**
  * @file RecurrenceGenerator.java
- * 
  * @brief Definisce il componente per la generazione delle occorrenze di prenotazioni ricorrenti
  */
 

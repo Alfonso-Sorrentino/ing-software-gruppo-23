@@ -1,10 +1,10 @@
 /**
  * @file ValidationException.java
- * 
  * @brief Definizione dell'eccezione per la validazione dei dati
  */
 
 package it.unisa.diem.softeng.group23.exception;
+
 import java.util.Map;
 
 /**

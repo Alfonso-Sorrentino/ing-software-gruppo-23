@@ -1,6 +1,5 @@
 /**
  * @file ClassroomService.java
- * 
  * @brief Servizio applicativo per la gestione delle aule
  */
 
