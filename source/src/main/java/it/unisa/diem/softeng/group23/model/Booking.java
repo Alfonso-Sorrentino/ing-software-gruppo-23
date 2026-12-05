@@ -160,28 +160,28 @@ public class Booking implements Comparable<Booking>
     {
         throw new UnsupportedOperationException("Da implementare");
     }
-
-
-    /*------------------METHODS------------------*/    
-
-
+    
     /**
      * @brief Getter per gli attributi privati `date` e `startTime`
      * @return Ritorna data e ora di inizio dell'occorrenza
      */
     public LocalDateTime getStartDateTime()
     {
-        throw new UnsupportedOperationException("Da implementare");
+       throw new UnsupportedOperationException("Da implementare");
     }    
-
+    
     /**
      * @brief Getter per gli attributi privati `date` e `endTime`
      * @return Ritorna data e ora di fine dell'occorrenza
      */
     public LocalDateTime getEndDateTime()
     {
-        throw new UnsupportedOperationException("Da implementare");
+       throw new UnsupportedOperationException("Da implementare");
     }
+    
+    
+    /*------------------METHODS------------------*/    
+
 
     /**
      * @brief Verifica se l'occorrenza è conclusa
