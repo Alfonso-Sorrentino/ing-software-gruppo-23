@@ -51,7 +51,7 @@ public final class Dialogs
      * 
      * @return La scelta effettuata dall'utente.
      */
-    public static SeriesChoice(Window owner, String operation)
+    public static SeriesChoice chooseSeriesChoice(Window owner, String operation)
     {
         throw new UnsupportedOperationException("Da implementare");
     }
