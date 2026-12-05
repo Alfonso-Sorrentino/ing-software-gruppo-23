@@ -9,16 +9,16 @@ import java.util.function.Consumer;
 import javafx.fxml.FXMLLoader;
 import javafx.stage.Window;
 
-public class ViewLoader
+public final class ViewLoader
 {
 
     /**
-     * @brief Carica una vista FXML associandola al contesto applicativo.
+     * @brief Carica una vista FXML associandola al contesto applicativo
      *
-     * @param[in] fxml Percorso della risorsa FXML da caricare.
-     * @param[in] context Contesto applicativo da rendere disponibile alla vista.
+     * @param[in] fxml Percorso della risorsa FXML da caricare
+     * @param[in] context Contesto applicativo da rendere disponibile alla vista
      * 
-     * @return Il loader FXML configurato per la vista indicata.
+     * @return Il loader FXML configurato per la vista indicata
      */
     public static FXMLLoader load(String fxml, AppContext context)
     {
