@@ -36,6 +36,7 @@ public class Booking implements Comparable<Booking>
     private final LocalTime endTime;        ///< Ora di fine dell'occorrenza
     private final String seriesId;          ///< Identificativo della serie
 
+    
     /**
      * @brief Costruttore della classe per occorrenza singola
      * 

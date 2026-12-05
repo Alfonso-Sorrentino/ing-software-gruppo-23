@@ -25,6 +25,7 @@ public class Classroom
     private int floor;          ///< Piano dell'edificio in cui si trova l'aula
     private int capacity;       ///< Capienza massima di posti dell'aula
 
+    
     /**
      * @brief Costruttore della classe Classroom
      *
