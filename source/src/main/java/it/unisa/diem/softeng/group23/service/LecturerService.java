@@ -34,8 +34,8 @@ import java.time.Clock;
  */
 public class LecturerService
 {
-    private final ArchiveStore store;             ///< Archivio corrente per la modifica, il salvataggio atomico e la notifica dei dati
-    private final LecturerValidator validator;    ///< Validatore dei dati inseriti nei moduli per i docenti
+    private final ArchiveStore store;             ///< Archivio corrente per la lettura, la modifica, il salvataggio atomico e la notifica
+    private final LecturerValidator validator;    ///< Validatore dei dati inseriti nel modulo per i docenti
     private final Clock clock;                    ///< Riferimento temporale sull'istante corrente
 
 
@@ -45,6 +45,8 @@ public class LecturerService
      * @param[in] store     Archivio corrente su cui leggere e applicare le modifiche
      * @param[in] validator Validatore dei dai delle aule
      * @param[in] clock     Riferimento temporale da cui ricavare data e ora correnti
+     * 
+     * @throws NullPointerException Se uno dei parametri è `null`
      */
     public LecturerService(ArchiveStore store, LecturerValidator validator, Clock clock)
     {
@@ -128,6 +130,7 @@ public class LecturerService
      * @param[in] id Identificativo del docente
      * 
      * @throws IllegalArgumentException Se nessun docente ha l'identificativo indicato
+     * 
      * @return Numero di prenotazioni attive del docente
      */
     public int countActiveBookings(String id)

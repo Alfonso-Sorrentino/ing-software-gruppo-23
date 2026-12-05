@@ -37,7 +37,7 @@ import java.time.Clock;
 public class ClassroomService 
 {
     private final ArchiveStore store;               ///< Archivio corrente per la lettura, la modifica, il salvataggio atomico e la notifica
-    private final ClassroomValidator validator;     ///< Validatore dei dati inseriti nei moduli per le aule
+    private final ClassroomValidator validator;     ///< Validatore dei dati inseriti nel modulo per le aule
     private final Clock clock;                      ///< Riferimento temporale sull'istante corrente
 
 
@@ -47,6 +47,8 @@ public class ClassroomService
      * @param[in] store     Archivio corrente su cui leggere e applicare le modifiche
      * @param[in] validator Validatore dei dai delle aule
      * @param[in] clock     Riferimento temporale da cui ricavare data e ora correnti
+     * 
+     * @throws NullPointerException Se uno dei parametri è `null`
      */
     public ClassroomService(Archive store, ClassroomValidator validator, Clock clock)
     {
