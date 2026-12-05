@@ -26,6 +26,7 @@ public class ValidationException extends AppException
      */
     public ValidationException(Map<Field, String> errors)
     {
+        super(null);
         throw new UnsupportedOperationException("Da implementare");
     }
     
@@ -46,7 +47,7 @@ public class ValidationException extends AppException
      * 
      * @return `true` se esiste un errore associato al campo, `false` altrimenti
      */
-    public boolean hasErrors(Field field)
+    public boolean hasError(Field field)
     {
         throw new UnsupportedOperationException("Da implementare");
     }
