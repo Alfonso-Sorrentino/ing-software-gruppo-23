@@ -8,6 +8,8 @@ package it.unisa.diem.softeng.group23.persistence;
 import com.google.gson.GsonBuilder;
 
 /**
+ * @class JavaTimeAdapters
+ * 
  * @brief   Classe di utilità che registra gli adattatori Gson per LocalDate, LocalTime, LocalDateTime.   
  */
 public final class JavaTimeAdapters 
@@ -21,7 +23,7 @@ public final class JavaTimeAdapters
     /**
      * @brief   Registra sul builder gli adattatori per LocalDate, LocalTime e LocalDateTime.
      * 
-     * @param   builder Parametro su cui registrare gli adattatori.
+     * @param[in]   builder Parametro su cui registrare gli adattatori.
      * 
      * @return  Ritorna lo stesso builder ma aggiornato.
      */
