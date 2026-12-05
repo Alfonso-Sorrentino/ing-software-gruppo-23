@@ -3,7 +3,6 @@
  *
  * @brief       Interfaccia per il caricamento e il salvataggio dell'archivio.
  */
-
 package it.unisa.diem.softeng.group23.persistence;
 
 import it.unisa.diem.softeng.group23.exception.PersistenceException;
