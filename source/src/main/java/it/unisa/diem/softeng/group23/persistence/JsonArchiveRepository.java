@@ -28,6 +28,7 @@ import java.nio.file.Path;
  *
  * @see     ArchiveRepository
  * @see     Archive
+ * @see     JavaTimeAdapters
  */
 public class JsonArchiveRepository implements ArchiveRepository
 {
