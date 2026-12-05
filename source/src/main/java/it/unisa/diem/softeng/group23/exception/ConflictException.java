@@ -23,15 +23,15 @@ import it.unisa.diem.softeng.group23.model.Booking;
  */
 public class ConflictException extends AppException
 {
-    private final ConflictKind kind;    ///< Risorsa contesa: aula o docente
-    private final Booking existing;     ///< Prenotazione esistente in conflitto
+    private final ConflictKind kind;    ///< Tipologia che genera il conflitto
+    private final Booking existing;     ///< Prenotazione esistente che causa sovrapposizione
 
 
     /**
-     * @brief       Costruttore della classe
+     * @brief Costruttore della classe
      * 
-     * @param[in]   kind Parametro per l'inizializzazione e assegnazione dell'attributo privato kind
-     * @param[in]   existing Parametro per l'inizializzazione e assegnazione dell'attributo privato existing
+     * @param[in] kind  Tipologia che genera il conflitto
+     * @param[in] existing Prenotazione esistente che causa sovrapposizione
      */
     public ConflictException(ConflictKind kind, Booking existing)
     {
@@ -40,21 +40,21 @@ public class ConflictException extends AppException
     }
 
 
+    /*------------------GETTER------------------*/
+
+
     /**
-     * @brief       Getter dell'attributo privato kind
-     * 
-     * @return      Ritorna il valore di kind
+     * @brief Restituisce la tipologia di conflitto riscontrato
+     * @return Tipologia di conflitto riscontrato
      */
     public ConflictKind getKind()
     {
         throw new UnsupportedOperationException("Da implementare");
     }
 
-
     /**
-     * @brief       Getter dell'attributo privato existing
-     * 
-     * @return      Ritorna il valore di existing
+     * @brief Restituisce la prenotazione preesistente in conflitto
+     * @return Prenotazione preesistente in conflitto
      */
     public Booking getExisting()
     {

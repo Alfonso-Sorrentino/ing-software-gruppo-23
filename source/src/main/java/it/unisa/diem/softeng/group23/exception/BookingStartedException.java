@@ -21,12 +21,12 @@ import it.unisa.diem.softeng.group23.model.Booking;
  */
 public class BookingStartedException extends AppException
 {
-    private final Booking booking;      ///< Prenotazione già iniziata oggetto dell'operazione
+    private final Booking booking; ///< Prenotazione già iniziata oggetto dell'operazione
 
     /**
-     * @brief       Costruttore della classe
+     * @brief Costruttore della classe
      *
-     * @param[in]   booking Prenotazione già iniziata che non può essere modificata o cancellata.
+     * @param[in] booking Prenotazione già iniziata che non può essere modificata o cancellata.
      */
     public BookingStartedException(Booking booking)
     {
@@ -34,10 +34,13 @@ public class BookingStartedException extends AppException
         throw new UnsupportedOperationException("Da implementare");
     }
 
+
+    /*------------------GETTER------------------*/
+
+    
     /**
-     * @brief       Getter dell'attributo privato booking
-     *
-     * @return      Prenotazione già iniziata oggetto dell'operazione.
+     * @brief Restituisce i dettagli della prenotazione già iniziata oggetto dell'operazione
+     * @return Prenotazione già iniziata oggetto dell'operazione.
      */
     public Booking getBooking()
     {

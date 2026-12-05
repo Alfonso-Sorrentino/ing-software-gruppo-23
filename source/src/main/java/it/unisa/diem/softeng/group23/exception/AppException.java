@@ -1,20 +1,20 @@
 /**
  * @file AppException.java
- * @brief Definizione della superclasse astratta AppException
+ * @brief Definizione della superclasse astratta AppException.
  */
 
 package it.unisa.diem.softeng.group23.exception;
 
 /**
  * @class AppException
- * @brief Superclasse astratta delle eccezioni controllate di sistema
+ * @brief Superclasse astratta delle eccezioni controllate di sistema.
  */
 public abstract class AppException extends Exception
 {
     /**
      * @brief Costruttore con solo messaggio
      * 
-     * @param[in] message Messaggio descrittivo dell'errore
+     * @param[in] message Messaggio descrittivo dell'errore.
      */
     protected AppException(String message)
     {
