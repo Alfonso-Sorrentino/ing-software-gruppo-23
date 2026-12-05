@@ -18,7 +18,7 @@ package it.unisa.diem.softeng.group23.model;
  */
 public class Classroom
 {
-    private final String id;    ///< Identificativo univoco dell'aula
+    private final String id;    ///< Identificativo univoco dell'aula. Non modificabile
     private String code;        ///< Codice identificativo dell'aula
     private String name;        ///< Nome dell'aula
     private String building;    ///< Edificio in cui si trova l'aula

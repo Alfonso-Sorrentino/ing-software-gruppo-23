@@ -234,10 +234,10 @@ public class Booking implements Comparable<Booking>
      * 
      * Ordina per data e ora di inizio. A parità, viene valutato l'identificativo secondo l'ordine lessicografico.
      * 
-     * @param[in] other Prenotazione da confrontare
+     * @param[in] other Prenotazione con cui effettuare il confronto
      * 
      * @return -1 se questa prenotazione precede `other`
-     * @return 0 le due prenotazioni hanno lo stesso `id`  
+     * @return 0 le due prenotazioni hanno lo stesso id
      * @return 1 se questa prenotazione segue `other`
      */
     @Override 
