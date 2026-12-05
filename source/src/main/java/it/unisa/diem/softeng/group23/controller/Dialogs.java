@@ -6,6 +6,8 @@
 
 package it.unisa.diem.softeng.group23.controller;
 
+import javafx.stage.Window;
+
 public final class Dialogs
 {
     /**

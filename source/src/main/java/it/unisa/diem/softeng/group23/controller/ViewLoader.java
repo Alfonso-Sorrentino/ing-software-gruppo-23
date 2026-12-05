@@ -6,6 +6,7 @@
 package it.unisa.diem.softeng.group23.controller;
 
 import java.util.function.Consumer;
+
 import javafx.fxml.FXMLLoader;
 import javafx.stage.Window;
 
@@ -22,7 +23,7 @@ public final class ViewLoader
      */
     public static FXMLLoader load(String fxml, AppContext context)
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
     
     /**
@@ -37,6 +38,6 @@ public final class ViewLoader
      */ 
     public static <T> T openModal(String fxml, Window owner, Consumer<T> init)
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
 }
