@@ -10,6 +10,7 @@ import it.unisa.diem.softeng.group23.validation.BookingValidator;
 import java.time.*;
 
 /**
+ * @class Booking
  * @brief Prenotazione di un'aula da parte di un docente in una fascia oraria di un giorno
  *
  * È una prenotazione singola (`seriesId = null`) oppure un'occorrenza di una serie ricorrente (`seriesId != null`).

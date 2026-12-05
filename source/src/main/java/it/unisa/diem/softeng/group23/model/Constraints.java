@@ -11,6 +11,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
+ * @class Constraints
  * @brief Costanti e vincoli di sistema
  *
  * Classe di sola utilità: non è istanziabile. Raccoglie orari e giorni di prenotazione,

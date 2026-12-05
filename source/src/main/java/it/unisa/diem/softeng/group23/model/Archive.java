@@ -9,6 +9,7 @@ package it.unisa.diem.softeng.group23.model;
 import java.util.*;
 
 /**
+ * @class Archive
  * @brief Archivio in memoria di aule, docenti e prenotazioni
  *
  * Contiene i dati dell'applicazione e ne consente la ricerca per identificativo.

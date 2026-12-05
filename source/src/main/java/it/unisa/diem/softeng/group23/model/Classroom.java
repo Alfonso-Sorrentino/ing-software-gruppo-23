@@ -7,6 +7,7 @@
 package it.unisa.diem.softeng.group23.model;
 
 /**
+ * @class Classroom
  * @brief Aula dell'ateneo
  *
  * L'id è un UUID generato dal sistema e immutabile, pertanto tutti gli altri campi sono modificabili.
