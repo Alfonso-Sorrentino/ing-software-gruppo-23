@@ -7,6 +7,8 @@
 package it.unisa.diem.softeng.group23.exception;
 
 /**
+ * @enum    Field
+ * 
  * @brief   Identifica il campo del modulo a cui si riferisce un errore.
  *
  * @see     ValidationException
