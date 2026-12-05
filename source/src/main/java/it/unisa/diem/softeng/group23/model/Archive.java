@@ -1,17 +1,31 @@
 /**
- * @file    Archive.java
+ * @file Archive.java
  * 
- * @brief   Rappresenta una collezione di aule, docenti e prenotazioni, con operazioni di ricerca  e modifica
-*/
-
+ * @brief Archivio in memoria di aule, docenti e prenotazioni, con operazioni di ricerca per identificativo e di copia
+ */
 
 package it.unisa.diem.softeng.group23.model;
+
 import java.util.*;
 
+/**
+ * @brief Archivio in memoria di aule, docenti e prenotazioni
+ *
+ * Contiene i dati dell'applicazione e ne consente la ricerca per identificativo.
+ * Non applica regole applicative (validazione, conflitti, integrità referenziale), che invece spettano ai servizi.
+ * Non accede al file, che spetta al repository di persistenza.
+ * Le modifiche sono eseguite solo tramite `ArchiveStore.commit()`, che si serve di `copy()` per ripristinare lo stato precedente se il salvataggio fallisce.
+ * I getter restituiscono le liste interne dell'archivio, non copie.
+ *
+ * @see Classroom
+ * @see Lecturer
+ * @see Booking
+ * @see ArchiveStore
+ */
 public class Archive 
 {
     private List<Classroom> classrooms;     ///< Lista delle aule presenti nell'archivio 
-    private List<Lecturer> lecturers;       ///< Lista dei doventi presenti nell'archivio
+    private List<Lecturer> lecturers;       ///< Lista dei docenti presenti nell'archivio
     private List<Booking> bookings;         ///< Lista delle prenotazioni presenti nell'archivio
 
 
@@ -20,68 +34,74 @@ public class Archive
      * 
      * Crea un'istanza di Archive vuota, inizializzando le collezioni interne vuote
      * in modo da garantire uno stato valido dell'oggetto
-    */
+     */
     public Archive()
     {
-
+        
     }
 
     /**
      * @brief Costruttore per l'inizializzazione dell'archivio
      * 
-     * Crea un'isranza di Archive popolando le collezioni interne con i dati forniti in ingresso
+     * Crea un'isranza di Archive popolando le collezioni interne con i dati forniti in ingresso.
+     * Le liste ricevute sono copiate: modifiche successive alle liste originali non influiscono sull'archivio.
      * In caso di paramentri nulli, le rispettive liste vengono instanziate vuote.
      * 
-     * @param[in] classrooms   ///> Lista delle classi da salvare nell'archivio
-     * @param[in] lecturers    ///> Lista dei docenti da salvare nell'archivio
-     * @param[in] bookings     ///> Lista delle prenotazioni da salvare nell'archivio
-     * 
-    */
+     * @param[in] classrooms Lista delle aule da salvare nell'archivio
+     * @param[in] lecturers  Lista dei docenti da salvare nell'archivio
+     * @param[in] bookings   Lista delle prenotazioni da salvare nell'archivio
+     */
     public Archive(List<Classroom> classrooms, List<Lecturer> lecturers, List<Booking> bookings)
     {
 
     }
 
+
+    /*------------------GETTERS------------------*/
+
+
     /**
-     * @brief Restituisce la lista delle classi
-     * 
-     * @return Lista degli oggetti classi
+     * @brief Restituisce la lista delle aule
+     * @return Lista interna degli oggetti `Classroom`. Non una copia
      */
     public List<Classroom> getClassrooms() 
     {
-        
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
      * @brief Restituisce la lista dei docenti
-     * 
-     * @return lista degli oggetti docenti
+     * @return Lista interna degli oggetti `Lecturer`. Non una copia
      */
     public List<Lecturer> getLecturers() 
     {
-        
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
      * @brief Restituisce la lista delle prenotazioni
-     * 
-     * @return lista degli oggetti prenotazioni
+     * @return Lista interna degli oggetti `Booking`. Non una copia
      */
     public List<Booking> getBookings() 
     {
-        
+        throw new UnsupportedOperationException("Da implementare");
     }
+
+
+    /*------------------METHODS------------------*/
+
 
     /**
      * @brief Cerca un'aula all'interno dell'archivio tramite il suo identificativo
      * 
      * @param[in] id Identificativo univoco della classe da ricercare 
      * 
-     * @return Oggetto classe associato al parametro id, o null se non è presente alcuna corrispondenza
+     * @return Oggetto associato al parametro `id` inserito
+     * @return `null` Se non è presente alcuna corrispondenza
      */
     public Classroom findClassroom(String id)
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -89,11 +109,12 @@ public class Archive
      * 
      * @param[in] id Identificativo univoco del docente da ricercare 
      * 
-     * @return Oggetto docente associato al parametro id, o null se non è presente alcuna corrispondenza
+     * @return Oggetto associato al parametro `id` inserito
+     * @return `null` Se non è presente alcuna corrispondenza
      */
     public Lecturer findLecturer(String id)
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
@@ -101,20 +122,20 @@ public class Archive
      * 
      * @param[in] id Identificativo univoco della prenotazione da ricercare 
      * 
-     * @return Oggetto prenotazione associato al parametro id, o null se non è presente alcuna corrispondenza
+     * @return Oggetto associato al parametro `id`
+     * @return `null` Se non è presente alcuna corrispondenza
      */
     public Booking findBooking(String id)
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
 
     /**
      * @brief Crea una copia dell'archivio allo stato corrente
-     *  
-     * @return Nuova istanza di Archive con gli stessi elementi
+     * @return Nuova istanza di Archive con gli stessi dati
      */
     public Archive copy()
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
 }

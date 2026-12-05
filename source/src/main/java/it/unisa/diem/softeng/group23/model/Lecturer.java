@@ -1,16 +1,26 @@
 /**
- * @file  Lecturer.java
+ * @file Lecturer.java
  * 
  * @brief Definisce la classe Lecturer per la gestione dei docenti
-*/
-
+ */
 
 package it.unisa.diem.softeng.group23.model;
-import java.util.*;
 
+/**
+ * @brief Docente dell'ateneo
+ *
+ * L'id è un UUID generato dal sistema e immutabile, pertanto tutti gli altri campi sono modificabili.
+ * L'e-mail è univoca tra i docenti, in minuscolo e con dominio conforme a Constraints.EMAIL_DOMAIN.
+ * I valori si assumono già validati e normalizzati da {@ref LecturerValidator}: la classe non effettua controlli.
+ * Le prenotazioni referenziano il docente tramite id, quindi la modifica dell'e-mail non le invalida.
+ *
+ * L'ordinamento naturale è per cognome e nome.
+ *
+ * @see Constraints
+ */
 public class Lecturer implements Comparable<Lecturer>
 {
-  private final String id;    ///< Identificativo univoco del docente
+  private final String id;    ///< Identificativo univoco del docente. Non modificabile
   private String email;       ///< Indirizzo e-mail del docente
   private String firstName;   ///< Nome del docente
   private String lastName;    ///< Cognome del docente
@@ -19,123 +29,116 @@ public class Lecturer implements Comparable<Lecturer>
   /**
    * @brief Costruttore della classe Lecturer
    * 
-   * @param[in] id        Identificativo univoco del docente non modificabile dall'utente
-   * @param[in] email     e-mail del docente
-   * @param[in] firstName Nome del docente; lunghezza del nome compresa tra 1 e 50 caratteri
-   * @param[in] lastName  Cognome del docente; lunghezza del cognome compresa tra 1 e 50 caratteri
+   * @param[in] id        Identificativo univoco del docente, non modificabile dall'utente
+   * @param[in] email     E-mail del docente
+   * @param[in] firstName Nome del docente
+   * @param[in] lastName  Cognome del docente
    */
   public Lecturer(String id, String email, String firstName, String lastName) 
   {
-      
+    throw new UnsupportedOperationException("Da implementare");
   }
     
 
-/*------------------GETTER------------------*/ 
+  /*------------------GETTER------------------*/ 
 
 
   /**
    * @brief Restituisce l'identificativo univoco del docente
-   * 
-   * @return Id del docente come String
+   * @return Id del docente
    */
   public String getId() 
   {
-
+    throw new UnsupportedOperationException("Da implementare");
   }
 
   /**
    * @brief Restituisce l'e-mail del docente
-   * 
-   * @return E-mail del docente come String
+   * @return E-mail del docente
    */
   public String getEmail() 
   {
-
+    throw new UnsupportedOperationException("Da implementare");
   }
     
-
   /**
    * @brief Restituisce il nome del docente
-   * 
-   * @return Nome del docente come String
+   * @return Nome del docente
    */    
   public String getFirstName() 
   {
-
+    throw new UnsupportedOperationException("Da implementare");
   }
-   
 
   /**
    * @brief Restituisce il cognome del docente
-   * 
-   * @return Cognome del docente come String
+   * @return Cognome del docente
    */    
   public String getLastName()
   {
-
+    throw new UnsupportedOperationException("Da implementare");
   }
 
-
   /**
-   * @brief Restituisce la concatenazione del Nome e del Congme del docente.
-   *
-   * @return Il nome e cognome formattati (es. "Nome Cognome").
+   * @brief Restituisce la concatenazione del Nome e del Congnome del docente.
+   * @return Nome e cognome formattati (es. "Nome Cognome")
    */
   public String getFullName()
   {
-
+    throw new UnsupportedOperationException("Da implementare");
   }
 
    
-/*------------------SETTER------------------*/
+  /*------------------SETTER------------------*/
     
 
   /**
    * @brief Aggiorna l'e-mail del docente
-   * 
-   * @param[in] email nuova e-mail da assegnare al docente
+   * @param[in] email Nuova e-mail da assegnare al docente, già validata
    */
   public void setEmail(String email)
   {
-
+    throw new UnsupportedOperationException("Da implementare");
   }
 
 
- /**
+  /**
    * @brief Aggiorna il nome del docente
-   * 
-   * @param[in] email nuovo nome da assegnare al docente
-  */
+   * @param[in] firstName Nuovo nome da assegnare al docente
+   */
   public void setFirstName(String firstName)
   {
-
+    throw new UnsupportedOperationException("Da implementare");
   }
 
-
- /**
-   * @brief Aggiorna il congome del docente
-   * 
-   * @param[in] email nuovo cognome da assegnare al docente
-  */
+  /**
+   * @brief Aggiorna il congnome del docente
+   * @param[in] lastName Nuovo cognome da assegnare al docente
+   */
   public void setLastName(String lastName)
   {
-
+    throw new UnsupportedOperationException("Da implementare");
   }
 
 
- /**
-  * @brief Confronta l'oggetto corrente con un altro docente secondo il loro identificativo univoco
-  * 
-  * @param[in] other Altro oggetto Lecturer con cui effettuare il confronto
-  * 
-  * @return Un intero negativo se l'id di questa occorrenza precede lessicograficamente quello di other,
-  *         0 se i due id sono uguali, 
-  *         un intero positivo se l'id di questa occorrenza segue quello di other.e
-  */
-  @Override 
-  int compareTo(Lecturer other)
-  {
+  /*------------------METHODS------------------*/
 
-  }
   
+  /**
+   * @brief Confronta il docente con un altro per l'ordinamento dell'elenco
+   * 
+   * Ordina per cognome e poi per nome, senza distinzione di maiuscole e minuscole.
+   * A parità di entrambi, per identificativo (ordine lessicografico).
+   * 
+   * @param[in] other Docente con cui effettuare il confronto
+   * 
+   * @return -1 se questo docente precede `other`
+   * @return 0 i due docenti coincidono per cognome, nome e id  
+   * @return 1 se questo docente segue `other`
+   */
+  @Override 
+  public int compareTo(Lecturer other)
+  {
+    throw new UnsupportedOperationException("Da implementare");
+  } 
 }
