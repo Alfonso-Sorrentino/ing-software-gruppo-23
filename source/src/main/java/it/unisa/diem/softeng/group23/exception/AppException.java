@@ -13,7 +13,6 @@ package it.unisa.diem.softeng.group23.exception;
  */
 public abstract class AppException extends Exception
 {
-
     /**
      * @brief Costruttore con solo messaggio
      * 
@@ -33,7 +32,6 @@ public abstract class AppException extends Exception
     protected AppException(String message, Throwable cause)
     {
         throw new UnsupportedOperationException("Da implementare");
-
     }
 }
 
