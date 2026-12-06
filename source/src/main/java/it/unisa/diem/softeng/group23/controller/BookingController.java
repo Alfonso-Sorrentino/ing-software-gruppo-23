@@ -4,8 +4,6 @@
  */
 package it.unisa.diem.softeng.group23.controller;
 
-import javax.swing.text.TableView;
-
 import it.unisa.diem.softeng.group23.model.Booking;
 import it.unisa.diem.softeng.group23.model.Classroom;
 import it.unisa.diem.softeng.group23.model.Lecturer;

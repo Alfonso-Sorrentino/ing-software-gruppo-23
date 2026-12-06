@@ -12,7 +12,7 @@ import it.unisa.diem.softeng.group23.exception.ConflictException;
 import it.unisa.diem.softeng.group23.exception.Field;
 import it.unisa.diem.softeng.group23.exception.ValidationException;
 import it.unisa.diem.softeng.group23.model.Booking;
-import it.unisa.diem.softeng.group23.model.BookingRequest;
+import it.unisa.diem.softeng.group23.input.BookingRequest;
 import it.unisa.diem.softeng.group23.model.Classroom;
 import it.unisa.diem.softeng.group23.model.Lecturer;
 

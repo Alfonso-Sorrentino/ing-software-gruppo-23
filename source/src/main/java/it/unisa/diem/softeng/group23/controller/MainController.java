@@ -8,8 +8,12 @@ package it.unisa.diem.softeng.group23.controller;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.shape.Path;
 
 import java.time.LocalDateTime;
+
+import it.unisa.diem.softeng.group23.service.ArchiveListener;
+import it.unisa.diem.softeng.group23.service.ArchiveStore;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleGroup;
@@ -29,7 +33,7 @@ import javafx.scene.control.ToggleGroup;
  */
 public class MainController implements ArchiveListener
 {
-    private final ArchiveStore store                ///< Archivio corrente da cui vengono letti i dati per i contatori
+    private final ArchiveStore store;                ///< Archivio corrente da cui vengono letti i dati per i contatori
     private final Path archiveLocation;             ///< Percorso del file dell'archivio mostrato all'operatore
 
     @FXML
@@ -45,7 +49,7 @@ public class MainController implements ArchiveListener
     private Label archivePathLabel;                 ///< Etichetta per l'indicazione del percorso del file di archivio attualmente caricato
 
     @FXML 
-    private BookingController bookingController     ///< Controller dell'area prenotazioni
+    private BookingController bookingController;     ///< Controller dell'area prenotazioni
 
 
     /**
@@ -56,7 +60,7 @@ public class MainController implements ArchiveListener
      */
     public MainController(ArchiveStore store, Path archiveLocation)
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
 
 
