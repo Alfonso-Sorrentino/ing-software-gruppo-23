@@ -5,7 +5,7 @@
 package it.unisa.diem.softeng.group23.controller;
 
 import it.unisa.diem.softeng.group23.model.Lecturer;
-import javafx.fxml.FXML;
+
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
@@ -22,40 +22,28 @@ import javafx.scene.control.TextField;
 public class LecturerController
 {
     private TableView<Lecturer> table;  ///< Tabella per la visualizzazione dell'elenco dei docenti registrati
-
     private TextField searchField;      ///< Campo di testo per il filtraggio e la ricerca dei docenti
 
 
-    /*------------------METHODS------------------*/
-
-
-    /**
-     * @brief Apre il modulo di dialogo per l'inserimento di un nuovo docente.
-     */
+    /** @brief Apre il modulo di dialogo per l'inserimento di un nuovo docente. */
     public void onNew()
     {
         throw new UnsupportedOperationException("Da implementare");
     }
 
-    /**
-     * @brief Apre il modulo di dialogo per la modifica del docente attualmente selezionato nella tabella.
-     */
+    /** @brief Apre il modulo di dialogo per la modifica del docente attualmente selezionato nella tabella. */
     public void onEdit()
     {
         throw new UnsupportedOperationException("Da implementare");
     }
 
-    /**
-     * @brief Elimina il docente attualmente selezionato previa verifica dei vincoli d'integrità referenziale.
-     */
+    /** @brief Elimina il docente attualmente selezionato previa verifica dei vincoli d'integrità referenziale. */
     public void onDelete()
     {
         throw new UnsupportedOperationException("Da implementare");
     }
 
-    /**
-     * @brief Azzera il contenuto del campo di ricerca e ripristina la visualizzazione completa dei docenti.
-     */
+    /** @brief Azzera il contenuto del campo di ricerca e ripristina la visualizzazione completa dei docenti. */
     public void onClearSearch()
     {
         throw new UnsupportedOperationException("Da implementare");

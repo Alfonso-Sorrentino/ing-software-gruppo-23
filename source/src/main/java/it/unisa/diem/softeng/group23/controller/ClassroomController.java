@@ -6,6 +6,7 @@
 package it.unisa.diem.softeng.group23.controller;
 
 import it.unisa.diem.softeng.group23.model.Classroom;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -33,38 +34,27 @@ public class ClassroomController
     
     @FXML
     private TextField minCapacityFilter;    ///< Campo di testo per il filtraggio delle aule in base alla capienza minima
-
-
-    /*------------------METHODS------------------*/
     
 
-    /**
-     * @brief Apre il modulo di dialogo per l'inserimento di una nuova aula.
-     */
+    /** @brief Apre il modulo di dialogo per l'inserimento di una nuova aula. */
     public void onNew()
     {
         throw new UnsupportedOperationException("Da implementare");
     }
 
-    /**
-     * @brief Apre il modulo di dialogo per la modifica dell'aula attualmente selezionata nella tabella.
-     */
+    /** @brief Apre il modulo di dialogo per la modifica dell'aula attualmente selezionata nella tabella. */
     public void onEdit()
     {
         throw new UnsupportedOperationException("Da implementare");
     }
 
-    /**
-     * @brief Elimina l'aula attualmente selezionata previa verifica dei vincoli d'integrità.
-     */
+    /** @brief Elimina l'aula attualmente selezionata previa verifica dei vincoli d'integrità. */
     public void onDelete()
     {
 
     }
 
-    /**
-     * @brief Azzera il contenuto di tutti i campi dei filtri di ricerca e ripristina la vista completa.
-     */
+    /** @brief Azzera il contenuto di tutti i campi dei filtri di ricerca e ripristina la vista completa. */
     public void onClearFilters()
     {
         throw new UnsupportedOperationException("Da implementare");
@@ -81,7 +71,6 @@ public class ClassroomController
 
     /**
      * @brief Mostra un messaggio di errore all'utente relativo alla compilazione non valida dei filtri.
-     * 
      * @param[in] message Il messaggio descrittivo dell'errore da visualizzare nell'interfaccia.
      */
     private void showFilterError(String Message)
