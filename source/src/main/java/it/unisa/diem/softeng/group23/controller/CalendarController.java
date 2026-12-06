@@ -1,6 +1,5 @@
 /**
  * @file CalendarController.java
- * 
  * @brief Controller dell'area Calendario
  */
 
@@ -9,6 +8,7 @@ package it.unisa.diem.softeng.group23.controller;
 import it.unisa.diem.softeng.group23.service.ArchiveListener;
 import it.unisa.diem.softeng.group23.service.ArchiveStore;
 import it.unisa.diem.softeng.group23.service.BookingService;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.ToggleButton;
@@ -20,7 +20,6 @@ import java.time.LocalDateTime;
 
 /**
  * @class CalendarController
- * 
  * @brief Mostra l'occupazione delle aule in una vista giornaliera o settimanale, in sola consultazione.
  *
  * Per ogni aula è disegnata una riga con la linea temporale dalle 08:00 alle 20:00, su cui
@@ -34,18 +33,21 @@ import java.time.LocalDateTime;
  * @see BookingService
  * @see MainController
  */
-public class CalendarController implements ArchiveListener {
-
+public class CalendarController implements ArchiveListener
+{
     private final ArchiveStore store;               ///< Archivio corrente, da cui si leggono le aule da mostrare
     private final BookingService bookingService;    ///< Servizio da cui si leggono le prenotazioni del periodo visualizzato
     private final Clock clock;                      ///< Orologio da cui si ricava la data corrente
 
     @FXML
     private ToggleButton dayMode;                   ///< Selettore della vista: selezionato per la vista giornaliera, non selezionato per quella settimanale
+    
     @FXML
     private DatePicker datePicker;                  ///< Selettore della data di riferimento del periodo visualizzato
+    
     @FXML
     private VBox rowsBox;                           ///< Contenitore delle righe del calendario, una per aula
+
 
     /**
      * @brief Crea il controller con le dipendenze necessarie
@@ -54,9 +56,14 @@ public class CalendarController implements ArchiveListener {
      * @param bookingService Servizio delle prenotazioni
      * @param clock          Orologio dell'applicazione
      */
-    public CalendarController(ArchiveStore store, BookingService bookingService, Clock clock) {
+    public CalendarController(ArchiveStore store, BookingService bookingService, Clock clock) 
+    {
         throw new UnsupportedOperationException("Da implementare");
     }
+
+
+    /*------------------METHODS------------------*/
+
 
     /**
      * @brief Prepara la vista dopo il caricamento del file FXML

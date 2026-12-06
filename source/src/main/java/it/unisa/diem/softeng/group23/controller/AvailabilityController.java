@@ -37,13 +37,20 @@ import java.time.LocalTime;
  */
 public class AvailabilityController
 {
-    @FXML private DatePicker datePicker;            ///< Selettore del giorno della fascia
-    @FXML private ComboBox<LocalTime> startBox;     ///< Lista degli orari di inizio ammessi
-    @FXML private ComboBox<LocalTime> endBox;       ///< Lista degli orari di fine ammessi
-    @FXML private TableView<Classroom> table;       ///< Tabella delle aule libere nella fascia cercata
-
     private final BookingService bookingService;    ///< Servizio per la ricerca delle aule disponibili
     private final LecturerService lecturerService;  ///< Servizio per verificare che sia registrato almeno un docente
+
+    @FXML
+    private DatePicker datePicker;                  ///< Selettore del giorno della fascia
+    
+    @FXML
+    private ComboBox<LocalTime> startBox;           ///< Lista degli orari di inizio ammessi
+    
+    @FXML
+    private ComboBox<LocalTime> endBox;             ///< Lista degli orari di fine ammessi
+    
+    @FXML
+    private TableView<Classroom> table;             ///< Tabella delle aule libere nella fascia cercata
 
 
     /**

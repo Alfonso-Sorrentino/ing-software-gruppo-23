@@ -5,7 +5,10 @@
 
 package it.unisa.diem.softeng.group23.controller;
 
-import java.lang.classfile.Label;
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.ToggleGroup;
+
 import java.time.LocalDateTime;
 
 /**
@@ -16,23 +19,46 @@ import java.time.LocalDateTime;
  * monitora la barra di stato con le informazioni sull'archivio corrente e gestisce i contatori sintetici dei dati.
  *
  * @see AppContext
+ * @see CalendarController
+ * @see ClassroomController
+ * @see LecturerController
+ * @see BookingController
  */
-public class MainController
+public class MainController implements ArchiveListener
 {
-    @FXML
-    private ToggleGroup navGroup;           ///< Gruppo dei pulsanti di scelta per la navigazione tra le sotto-viste dell'interfaccia
+    private final ArchiveStore store                ///< Archivio corrente da cui vengono letti i dati per i contatori
+    private final Path archiveLocation;             ///< Percorso del file dell'archivio mostrato all'operatore
 
     @FXML
-    private label[] counts = new label[3];  ///< Array di etichette contenenti i contatori riepilogativi
+    private ToggleGroup navGroup;                   ///< Gruppo dei pulsanti di scelta per la navigazione tra le sotto-viste dell'interfaccia
 
     @FXML
-    private Label saveTime;                 ///< Etichetta per la visualizzazione della data e ora dell'ultimo salvataggio effettuato
+    private Label[] counts;                         ///< Array di etichette contenenti i contatori riepilogativi
 
     @FXML
-    private Label archivePath;              ///< Etichetta per l'indicazione del percorso del file di archivio attualmente caricato
+    private Label saveTime;                         ///< Etichetta per la visualizzazione della data e ora dell'ultimo salvataggio effettuato
+
+    @FXML
+    private Label archivePathLabel;                 ///< Etichetta per l'indicazione del percorso del file di archivio attualmente caricato
+
+    @FXML 
+    private BookingController bookingController     ///< Controller dell'area prenotazioni
+
+
+    /**
+     * @brief Crea il controller con le dipendenze necessarie; è invocato da AppContext
+     * 
+     * @param[in] store             Archivio corrente
+     * @param[in] archiveLocation   Percorso del file dell'archivio ottenuto da `ArchiveRepository.getLocation()`
+     */
+    public MainController(ArchiveStore store, Path archiveLocation)
+    {
+
+    }
 
 
     /*------------------METHODS------------------*/
+
 
     /**
      * @brief Inizializza il controller in seguito al completamento del caricamento della vista FXML.
@@ -49,6 +75,7 @@ public class MainController
      * 
      * @param[in] savedAt Data e ora (LocalDateTime) relative all'ultimo salvataggio (commit) eseguito con successo.
      */
+    @Override
     public void archiveChanged(LocalDateTime saveAt)
     {
         throw new UnsupportedOperationException("Da implementare");
@@ -69,5 +96,4 @@ public class MainController
     {
         throw new UnsupportedOperationException("Da implementare");
     }
-
 }

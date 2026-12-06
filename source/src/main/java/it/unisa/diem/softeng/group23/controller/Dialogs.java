@@ -23,12 +23,6 @@ import javafx.stage.Window;
  */
 public final class Dialogs
 {
-
-    private Dialogs() 
-    {
-
-    }
-
     /**
      * @brief Chiede conferma all'operatore
      * 

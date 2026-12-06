@@ -32,8 +32,8 @@ import java.time.LocalTime;
  */
 public class TimeRangePicker extends HBox
 {
-    private final ObjectProperty<LocalTime> start;  ///< Orario di inizio selezionato - Incluso. Vale `null` se non selezionato
-    private final ObjectProperty<LocalTime> end;    ///< Orario di fine selezionato - Escluso. Vale `null` se non selezionato
+    private final ObjectProperty<LocalTime> startTime;  ///< Orario di inizio selezionato - Incluso. Vale `null` se non selezionato
+    private final ObjectProperty<LocalTime> endTime;    ///< Orario di fine selezionato - Escluso. Vale `null` se non selezionato
 
 
     /**
@@ -54,7 +54,7 @@ public class TimeRangePicker extends HBox
      * @brief Restituisce la proprietà dell'orario di inizio selezionato
      * @return Proprietà osservabile dell'orario di inizio. Vale `null` se non selezionato
      */
-    public ObjectProperty<LocalTime> startProperty()
+    public ObjectProperty<LocalTime> startTimeProperty()
     {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -63,7 +63,7 @@ public class TimeRangePicker extends HBox
      * @brief Restituisce la proprietà dell'orario di fine selezionato
      * @return Proprietà osservabile dell'orario di fine. Vale `null` se non selezionato
      */
-    public ObjectProperty<LocalTime> endProperty()
+    public ObjectProperty<LocalTime> endTimeProperty()
     {
         throw new UnsupportedOperationException("Da implementare");
     }

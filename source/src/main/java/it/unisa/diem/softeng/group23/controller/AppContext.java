@@ -1,8 +1,8 @@
 /**
  * @file AppContext.java
- * 
  * @brief Contenitore delle dipendenze condivise dai controller
  */
+
 package it.unisa.diem.softeng.group23.controller;
 
 import it.unisa.diem.softeng.group23.service.ArchiveStore;
@@ -36,16 +36,20 @@ public class AppContext
     /**
      * @brief Crea il contesto con le istanze condivise dell'applicazione
      *
-     * @param[in] store Archivio dei dati dell'applicazione
-     * @param[in] classroomService Servizio per la gestione delle aule
-     * @param[in] lecturerService Servizio per la gestione dei docenti
-     * @param[in] bookingService Servizio per la gestione delle prenotazioni
-     * @param[in] clock Orologio di riferimento dell'applicazione
+     * @param[in] store             Archivio dei dati dell'applicazione
+     * @param[in] classroomService  Servizio per la gestione delle aule
+     * @param[in] lecturerService   Servizio per la gestione dei docenti
+     * @param[in] bookingService    Servizio per la gestione delle prenotazioni
+     * @param[in] clock             Orologio di riferimento dell'applicazione
      */
     public AppContext(ArchiveStore store, ClassroomService classroomService, LecturerService lecturerService, BookingService bookingService, Clock clock)
     {
         throw new UnsupportedOperationException("Da implementare");
     }
+
+
+    /*------------------METHODS------------------*/
+
 
     /**
      * @brief Crea il controller del tipo richiesto dal file FXML

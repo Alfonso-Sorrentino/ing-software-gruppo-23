@@ -1,6 +1,5 @@
 /**
  * @file ViewLoader.java
- * 
  * @brief Caricamento delle viste FXML e delle finestre
  */
 
@@ -24,12 +23,6 @@ import javafx.stage.Window;
  */
 public final class ViewLoader
 {
-
-    private ViewLoader()
-    {
-
-    }
-
     /**
      * @brief Carica una vista FXML e crea il relativo controller tramite il contesto
      *
