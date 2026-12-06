@@ -54,7 +54,7 @@ public class AvailabilityController
      */
     public AvailabilityController(BookingService bookingService, LecturerService lecturerService)
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
 
 
