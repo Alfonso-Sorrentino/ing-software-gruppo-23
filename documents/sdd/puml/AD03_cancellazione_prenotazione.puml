@@ -1,0 +1,51 @@
+@startuml AD03_cancellazione_prenotazione
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+skinparam activity {
+  BackgroundColor #F5F7FA
+  BorderColor #4A5A6A
+  DiamondBackgroundColor #EBF5FB
+  DiamondBorderColor #4A5A6A
+  StartColor #1B365D
+  EndColor #1B365D
+}
+
+start
+:Selezione della prenotazione e richiesta di cancellazione;
+if (Prenotazione già iniziata o conclusa?) then (sì)
+  :Segnalazione: cancellazione non consentita;
+  stop
+else (no)
+endif
+if (Appartiene a una serie?) then (sì)
+  :Scelta: solo questa occorrenza,\nanche le successive oppure annulla;
+  if (Scelta?) then (annulla)
+    :Nessuna modifica all'archivio;
+    stop
+  elseif () then (anche le successive)
+    :Conteggio delle occorrenze successive\nnon ancora iniziate;
+    :Richiesta di conferma con il numero di occorrenze;
+    if (Confermata?) then (no)
+      :Nessuna modifica all'archivio;
+      stop
+    else (sì)
+      :Rimozione dell'occorrenza selezionata\ne delle successive;
+    endif
+  else (solo questa)
+    :Rimozione della sola occorrenza selezionata;
+  endif
+else (no)
+  :Richiesta di conferma all'operatore;
+  if (Confermata?) then (no)
+    :Nessuna modifica all'archivio;
+    stop
+  else (sì)
+    :Rimozione della prenotazione;
+  endif
+endif
+:Salvataggio atomico dell'archivio;
+:Aggiornamento di elenco, calendario e contatori;
+@enduml

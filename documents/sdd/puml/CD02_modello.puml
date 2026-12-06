@@ -1,0 +1,142 @@
+@startuml CD02_modello
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+
+skinparam linetype ortho
+set separator none
+
+hide circle
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F5F7FA
+  BorderColor #4A5A6A
+  HeaderBackgroundColor #EBF5FB
+  FontStyle bold
+}
+skinparam package {
+  BackgroundColor transparent
+  BorderColor #181818
+  FontStyle bold
+}
+skinparam nodesep 40
+skinparam ranksep 150
+
+
+left to right direction
+package "it.unisa.diem.softeng.group23.model" {
+  class Archive {
+    - classrooms : List<Classroom>
+    - lecturers : List<Lecturer>
+    - bookings : List<Booking>
+    + Archive()
+    + Archive(classrooms : List<Classroom>, lecturers : List<Lecturer>, bookings : List<Booking>)
+    + getClassrooms() : List<Classroom>
+    + getLecturers() : List<Lecturer>
+    + getBookings() : List<Booking>
+    + findClassroom(id : String) : Classroom
+    + findLecturer(id : String) : Lecturer
+    + findBooking(id : String) : Booking
+    + copy() : Archive
+  }
+  class Classroom {
+    - id : String {readOnly}
+    - code : String
+    - name : String
+    - building : String
+    - floor : int
+    - capacity : int
+    + Classroom(id : String, code : String, name : String, building : String, floor : int, capacity : int)
+    + getId() : String
+    + getCode() : String
+    + getName() : String
+    + getBuilding() : String
+    + getFloor() : int
+    + getCapacity() : int
+    + setCode(code : String) : void
+    + setName(name : String) : void
+    + setBuilding(building : String) : void
+    + setFloor(floor : int) : void
+    + setCapacity(capacity : int) : void
+    + compareTo(other : Classroom) : int
+    + toString() : String
+  }
+  class Booking {
+    - id : String {readOnly}
+    - classroomId : String {readOnly}
+    - lecturerId : String {readOnly}
+    - type : ActivityType {readOnly}
+    - title : String {readOnly}
+    - date : LocalDate {readOnly}
+    - startTime : LocalTime {readOnly}
+    - endTime : LocalTime {readOnly}
+    - seriesId : String [0..1] {readOnly}
+    + Booking(id : String, classroomId : String, lecturerId : String, type : ActivityType, title : String, date : LocalDate, startTime : LocalTime, endTime : LocalTime, seriesId : String)
+    + Booking(id : String, classroomId : String, lecturerId : String, type : ActivityType, title : String, date : LocalDate, startTime : LocalTime, endTime : LocalTime)
+    + getId() : String
+    + getClassroomId() : String
+    + getLecturerId() : String
+    + getType() : ActivityType
+    + getTitle() : String
+    + getDate() : LocalDate
+    + getStartTime() : LocalTime
+    + getEndTime() : LocalTime
+    + getSeriesId() : String
+    + getStartDateTime() : LocalDateTime
+    + getEndDateTime() : LocalDateTime
+    + isConcluded(now : LocalDateTime) : boolean
+    + hasStarted(now : LocalDateTime) : boolean
+    + overlaps(date : LocalDate, startTime : LocalTime, endTime : LocalTime) : boolean
+    + isRecurring() : boolean
+    + compareTo(other : Booking) : int
+  }
+  class Lecturer {
+    - id : String {readOnly}
+    - email : String
+    - firstName : String
+    - lastName : String
+    + Lecturer(id : String, email : String, firstName : String, lastName : String)
+    + getId() : String
+    + getEmail() : String
+    + getFirstName() : String
+    + getLastName() : String
+    + getFullName() : String
+    + setEmail(email : String) : void
+    + setFirstName(firstName : String) : void
+    + setLastName(lastName : String) : void
+    + compareTo(other : Lecturer) : int
+  }
+  enum ActivityType {
+    LECTURE
+    EXAM
+    SEMINAR
+    LAB
+    OTHER
+    --
+    - label : String {readOnly}
+    - ActivityType(label : String)
+    + getLabel() : String
+  }
+  class Constraints <<utility>> {
+    {static} + OPENING_TIME : LocalTime = 08:00
+    {static} + CLOSING_TIME : LocalTime = 20:00
+    {static} + SLOT_MINUTES : int = 30
+    {static} + WORKING_DAYS : Set<DayOfWeek>
+    {static} + CLASSROOM_CODE : Pattern
+    {static} + EMAIL_DOMAIN : String = "unisa.it"
+    {static} + MIN_FLOOR : int = -3
+    {static} + MAX_FLOOR : int = 20
+    {static} + MIN_CAPACITY : int = 1
+    {static} + MAX_CAPACITY : int = 1000
+    - Constraints()
+  }
+}
+Archive "1" *-- "0..*" Classroom
+Archive "1" *-- "0..*" Booking
+Archive "1" *-- "0..*" Lecturer
+Booking "0..*" --> "1" Classroom : si svolge in
+Booking "0..*" --> "1" Lecturer : responsabile
+Booking --> "1" ActivityType
+@enduml

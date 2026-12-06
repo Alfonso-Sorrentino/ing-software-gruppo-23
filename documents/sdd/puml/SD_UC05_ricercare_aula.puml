@@ -1,0 +1,52 @@
+@startuml SD_UC05_ricercare_aula
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+skinparam sequence {
+  ParticipantBackgroundColor #F5F7FA
+  ParticipantBorderColor #4A5A6A
+  ActorBackgroundColor #F1F1F1
+  ActorBorderColor #181818
+  LifeLineBorderColor #4A5A6A
+  GroupBorderColor #4A5A6A
+  GroupHeaderFontStyle bold
+}
+
+actor "Operatore" as Op
+participant ":ClassroomController" as CC
+participant ":ClassroomService" as CS
+participant ":ArchiveStore" as ST
+Op -> CC : inserisce nome, codice e/o capienza minima
+CC -> CC : parseMinCapacity()
+alt capienza minima non numerica (1a)
+  CC -> CC : showFilterError("La capienza deve essere un numero intero")
+  note right : ricerca non eseguita
+else campo vuoto o numero intero
+  CC -> CS : search(name, code, minCapacity)
+  note right : minCapacity = null se il campo è vuoto
+  alt minCapacity < 1
+    CS --> CC : ValidationException(CAPACITY)
+    CC -> CC : showFilterError(e)
+  else criteri validi
+    CS -> ST : getArchive()
+    ST --> CS : archive
+    CS -> CS : filtra: nome e codice parziali, ignorando le maiuscole;\ncapienza >= minima; ordina per codice
+    CS --> CC : aule trovate
+    alt nessun risultato
+      CC -> CC : lista vuota con messaggio
+    else risultati presenti
+      CC -> CC : mostra le aule trovate
+    end
+  end
+end
+opt l'operatore svuota i criteri
+  Op -> CC : Pulisci filtri
+  CC -> CC : onClearFilters()
+  CC -> CS : getAll()
+  CS --> CC : tutte le aule (UC-04)
+end
+@enduml

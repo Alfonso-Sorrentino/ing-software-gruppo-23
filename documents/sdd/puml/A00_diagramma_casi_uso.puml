@@ -1,0 +1,80 @@
+@startuml A00_Diagramma_Casi_d_Uso
+
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+left to right direction
+
+skinparam usecase {
+  BackgroundColor #F5F7FA
+  BorderColor #4A5A6A
+}
+skinparam ArrowColor #4A5A6A
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 70
+
+actor "Operatore di\nDipartimento" as Operatore
+
+rectangle "Sistema di Prenotazione Aule Universitarie" {
+
+  package "Gestione Aule" {
+    usecase "UC-01\nInserire un'aula" as UC01
+    usecase "UC-02\nModificare un'aula" as UC02
+    usecase "UC-03\nCancellare un'aula" as UC03
+    usecase "UC-04\nVisualizzazione lista aule" as UC04
+    usecase "UC-05\nRicerca aula" as UC05
+  }
+
+  package "Gestione Docenti" {
+    usecase "UC-06\nInserimento docente" as UC06
+    usecase "UC-07\nModificare un docente" as UC07
+    usecase "UC-08\nCancellazione di un docente" as UC08
+    usecase "UC-09\nVisualizzazione lista docenti" as UC09
+    usecase "UC-10\nRicerca del docente" as UC10
+  }
+
+  package "Gestione Prenotazioni" {
+    usecase "UC-11\nRicerca aule disponibili" as UC11
+    usecase "UC-12\nInserimento prenotazione singola" as UC12
+    usecase "UC-13\nInserimento prenotazione ricorrente" as UC13
+    usecase "UC-14\nVisualizzazione delle prenotazioni" as UC14
+    usecase "UC-15\nCancellare una singola prenotazione" as UC15
+    usecase "UC-16\nCancellazione occorrenze\nsuccessive di una serie" as UC16
+    usecase "UC-17\nConsultazione calendario delle prenotazioni" as UC17
+    usecase "UC-18\nModificare una singola prenotazione" as UC18
+    usecase "UC-19\nModificare le occorrenze successive di una serie" as UC19
+  }
+}
+
+' --- Associazioni attore / casi d'uso ---
+Operatore -- UC01
+Operatore -- UC02
+Operatore -- UC03
+Operatore -- UC04
+Operatore -- UC05
+Operatore -- UC06
+Operatore -- UC07
+Operatore -- UC08
+Operatore -- UC09
+Operatore -- UC10
+Operatore -- UC11
+Operatore -- UC12
+Operatore -- UC13
+Operatore -- UC14
+Operatore -- UC15
+Operatore -- UC16
+Operatore -- UC17
+Operatore -- UC18
+Operatore -- UC19
+
+
+UC02 .[norank].> UC05 : <<extend>>
+UC03 .[norank].> UC05 : <<extend>>
+UC07 .[norank].> UC10 : <<extend>>
+UC08 .[norank].> UC10 : <<extend>>
+UC12 .[norank].> UC11 : <<extend>>
+UC16 .[norank].> UC15 : <<extend>>
+UC19 .[norank].> UC18 : <<extend>>
+
+@enduml

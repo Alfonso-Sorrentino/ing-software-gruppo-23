@@ -1,0 +1,41 @@
+@startuml SD_UC08_cancellare_docente
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+skinparam sequence {
+  ParticipantBackgroundColor #F5F7FA
+  ParticipantBorderColor #4A5A6A
+  ActorBackgroundColor #F1F1F1
+  ActorBorderColor #181818
+  LifeLineBorderColor #4A5A6A
+  GroupBorderColor #4A5A6A
+  GroupHeaderFontStyle bold
+}
+
+actor "Operatore" as Op
+participant ":LecturerController" as LC
+participant "Dialogs" as DL
+participant ":LecturerService" as LS
+participant ":ArchiveStore" as ST
+Op -> LC : seleziona un docente e preme Elimina
+LC -> LC : onDelete()
+LC -> LS : countActiveBookings(id)
+LS --> LC : n
+alt n > 0
+  LC -> DL : error("Docente con n prenotazioni attive")
+else n = 0
+  LC -> DL : confirm("Eliminare il docente?")
+  DL --> LC : conferma
+  opt operatore conferma
+    LC -> LS : delete(id)
+    LS -> ST : commit(rimuove docente e prenotazioni concluse)
+    ST -> LC : archiveChanged(savedAt)
+    LS --> LC : prenotazioni storiche rimosse
+    LC -> LC : aggiorna la tabella
+  end
+end
+@enduml

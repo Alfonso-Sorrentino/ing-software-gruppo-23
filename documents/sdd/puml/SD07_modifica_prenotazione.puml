@@ -1,0 +1,79 @@
+@startuml SD07_modifica_prenotazione
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+skinparam sequence {
+  ParticipantBackgroundColor #F5F7FA
+  ParticipantBorderColor #4A5A6A
+  ActorBackgroundColor #F1F1F1
+  ActorBorderColor #181818
+  LifeLineBorderColor #4A5A6A
+  GroupBorderColor #4A5A6A
+  GroupHeaderFontStyle bold
+}
+
+actor "Operatore" as Op
+participant ":BookingController" as BC
+participant "Dialogs" as DL
+participant ":BookingFormController" as FC
+participant ":BookingService" as BS
+participant ":BookingValidator" as BV
+participant ":RecurrenceGenerator" as RG
+participant ":ConflictChecker" as CK
+participant ":ArchiveStore" as ST
+Op -> BC : seleziona una prenotazione e preme Modifica
+BC -> BC : onEdit()
+alt la prenotazione è già iniziata o conclusa
+  BC -> DL : error("Prenotazione già iniziata: modifica non consentita")
+else prenotazione modificabile
+  opt la prenotazione appartiene a una serie (con CANCEL nessuna modifica)
+    BC -> DL : chooseSeriesScope("modifica")
+    DL --> BC : scelta (ONLY_THIS / THIS_AND_FOLLOWING / CANCEL)
+  end
+  BC -> FC : ViewLoader.openModal("BookingFormView.fxml")
+  BC -> FC : setBooking(booking, scelta)
+  Op -> FC : modifica i campi e conferma
+  FC -> FC : onConfirm()
+  FC -> FC : buildRequest()
+  alt singola prenotazione o ONLY_THIS (UC-18)
+    FC -> BS : update(id, request)
+    BS -> BV : validate(request)
+    BV --> BS : request normalizzata
+    BS -> BS : new Booking(id, ..., seriesId)
+    BS -> CK : check(prenotazione, prenotazioni, {id}, now)
+  else THIS_AND_FOLLOWING (UC-19)
+    FC -> BS : previewFollowing(id, request)
+    BS -> BV : validate(request)
+    BV --> BS : request normalizzata
+    BS -> RG : generate(request, seriesId)
+    RG --> BS : nuove occorrenze
+    BS --> FC : nuove occorrenze
+    FC -> BS : countFollowing(id)
+    BS --> FC : n occorrenze sostituite
+    FC -> DL : confirm("n sostituite, m risultanti")
+    DL --> FC : conferma
+    FC -> BS : updateFollowing(id, request)
+    loop per ogni nuova occorrenza
+      BS -> CK : check(occorrenza, prenotazioni, idSostituiti, now)
+    end
+  end
+  alt vincoli §4.3 violati o data non valida
+    BS --> FC : ValidationException(errors)
+    FC -> FC : showErrors(e)
+  else sovrapposizione rilevata
+    CK --> BS : ConflictException(kind, existing)
+    BS --> FC : ConflictException
+    FC -> FC : showConflict(e)
+  else nessun errore
+    BS -> ST : commit(sostituisce le prenotazioni)
+    ST --> BS : salvataggio atomico eseguito
+    ST -> BC : archiveChanged(savedAt)
+    BS --> FC : prenotazioni aggiornate
+    FC -> FC : chiude la finestra
+  end
+end
+@enduml

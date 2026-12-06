@@ -1,0 +1,64 @@
+@startuml CD01_package
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+hide circle
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F5F7FA
+  BorderColor #4A5A6A
+  HeaderBackgroundColor #EBF5FB
+  FontStyle bold
+}
+skinparam package {
+  BackgroundColor transparent
+  BorderColor #181818
+  FontStyle bold
+}
+skinparam nodesep 40
+skinparam ranksep 50
+
+skinparam linetype ortho
+
+skinparam packageStyle folder
+package "it.unisa.diem.softeng.group23" as root {
+}
+package "it.unisa.diem.softeng.group23.controller" as controller {
+}
+package "it.unisa.diem.softeng.group23.service" as service {
+}
+package "it.unisa.diem.softeng.group23.validation" as validation {
+}
+package "it.unisa.diem.softeng.group23.input" as input {
+}
+package "it.unisa.diem.softeng.group23.persistence" as persistence {
+}
+package "it.unisa.diem.softeng.group23.exception" as exception {
+}
+package "it.unisa.diem.softeng.group23.model" as model {
+}
+package "resources/it/unisa/diem/softeng/group23/view" as view {
+}
+controller ..> view : <<load FXML>>
+root ..> controller
+root ..> service
+root ..> persistence
+controller ..> service
+controller ..> model
+controller ..> exception
+controller ..> input
+service ..> validation
+service ..> model
+service ..> persistence
+service ..> exception
+service ..> input
+validation ..> model
+validation ..> exception
+validation ..> input
+input ..> model
+persistence ..> model
+persistence ..> exception
+exception ..> model
+@enduml

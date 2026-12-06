@@ -1,0 +1,46 @@
+@startuml SD_UC17_consultare_calendario
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+skinparam sequence {
+  ParticipantBackgroundColor #F5F7FA
+  ParticipantBorderColor #4A5A6A
+  ActorBackgroundColor #F1F1F1
+  ActorBorderColor #181818
+  LifeLineBorderColor #4A5A6A
+  GroupBorderColor #4A5A6A
+  GroupHeaderFontStyle bold
+}
+
+actor "Operatore" as Op
+participant ":MainController" as MC
+participant ":CalendarController" as CA
+participant ":BookingService" as BS
+participant ":ArchiveStore" as ST
+Op -> MC : apre l'area Calendario
+MC -> CA : mostra la vista giornaliera della data corrente
+CA -> CA : refresh()
+CA -> ST : getArchive().getClassrooms()
+ST --> CA : aule
+alt nessuna aula registrata
+  CA -> CA : messaggio che invita a inserire un'aula
+else aule presenti
+  CA -> BS : getBetween(from, to)
+  BS --> CA : prenotazioni del periodo
+  CA -> CA : una riga per aula sulla linea 08:00-20:00;\naule libere senza occupazioni
+end
+loop finché l'operatore naviga
+  alt cambia vista
+    Op -> CA : Giorno / Settimana
+  else cambia data
+    Op -> CA : onPrevious() / onNext() / onToday()
+  end
+  CA -> CA : refresh()
+  CA -> BS : getBetween(from, to)
+  BS --> CA : prenotazioni del nuovo periodo
+end
+@enduml

@@ -1,0 +1,98 @@
+@startuml CD03_eccezioni
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+hide circle
+
+skinparam linetype ortho
+set separator none
+
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F5F7FA
+  BorderColor #4A5A6A
+  HeaderBackgroundColor #EBF5FB
+  FontStyle bold
+}
+skinparam package {
+  BackgroundColor transparent
+  BorderColor #181818
+  FontStyle bold
+}
+skinparam nodesep 100
+skinparam ranksep 150
+
+left to right direction
+package "it.unisa.diem.softeng.group23.exception" {
+  abstract class AppException <<exception>> {
+    # AppException(message : String)
+    # AppException(message : String, cause : Throwable)
+  }
+  class ValidationException <<exception>> {
+    - errors : Map<Field, String> {readOnly}
+    + ValidationException(errors : Map<Field, String>)
+    + getErrors() : Map<Field, String>
+    + hasError(field : Field) : boolean
+  }
+  class ConflictException <<exception>> {
+    - kind : ConflictKind {readOnly}
+    - existing : Booking {readOnly}
+    + ConflictException(kind : ConflictKind, existing : Booking)
+    + getKind() : ConflictKind
+    + getExisting() : Booking
+  }
+  class ReferentialIntegrityException <<exception>> {
+    - activeBookings : int {readOnly}
+    + ReferentialIntegrityException(activeBookings : int)
+    + getActiveBookings() : int
+  }
+  class PersistenceException <<exception>> {
+    + PersistenceException(message : String, cause : Throwable)
+  }
+  class BookingStartedException <<exception>> {
+    - booking : Booking {readOnly}
+    + BookingStartedException(booking : Booking)
+    + getBooking() : Booking
+  }
+  enum Field {
+    CODE
+    NAME
+    BUILDING
+    FLOOR
+    CAPACITY
+    EMAIL
+    FIRST_NAME
+    LAST_NAME
+    CLASSROOM
+    LECTURER
+    TYPE
+    TITLE
+    DATE
+    START
+    END
+    SERIES_END
+    GENERAL
+  }
+  enum ConflictKind {
+    CLASSROOM
+    LECTURER
+  }
+}
+package "it.unisa.diem.softeng.group23.model" {
+  class Booking {
+  }
+}
+class Exception <<external>>
+ValidationException --|> AppException
+ConflictException --|> AppException
+ReferentialIntegrityException --|> AppException
+PersistenceException --|> AppException
+BookingStartedException --|> AppException
+ValidationException --> "1..*" Field
+ConflictException --> "1" ConflictKind
+ConflictException --> "1" Booking : existing
+BookingStartedException --> "1" Booking : booking
+AppException --|> Exception
+@enduml
