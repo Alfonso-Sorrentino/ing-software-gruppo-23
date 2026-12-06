@@ -1,6 +1,6 @@
 /**
- * @file    ConflictException.java
- * @brief   Definizione dell'eccezione per la sovrapposizione tra prenotazioni.
+ * @file ConflictException.java
+ * @brief Definizione dell'eccezione per la sovrapposizione tra prenotazioni.
  */
 
 package it.unisa.diem.softeng.group23.exception;
@@ -8,30 +8,34 @@ package it.unisa.diem.softeng.group23.exception;
 import it.unisa.diem.softeng.group23.model.Booking;
 
 /**
- * @class   ConflictException
- * @brief   Una prenotazione si sovrappone a una già esistente per aula o docente.
+ * @class ConflictException
+ * @brief Una prenotazione si sovrappone a una già esistente per aula o per docente
  *
- * Viene sollevata quando la prenotazione da inserire o modificare occupa,
- * nella stessa data e in una fascia oraria intersecante,
- * un'aula già occupata o un docente già impegnato. Indica il tipo di
- * conflitto e la prenotazione esistente con cui si sovrappone, così che
- * l'operatore sappia quale prenotazione blocca l'operazione.
+ * Viene sollevata da `ConflictChecker` quando la prenotazione da inserire o modificare cade nella stessa
+ * data e in una fascia oraria che interseca quella di una prenotazione attiva (programmata o in
+ * corso) che occupa la stessa aula o impegna lo stesso docente. 
+ * Le fasce sono intervalli [inizio, fine): due fasce adiacenti non sono in conflitto.
  *
- * @see     AppException
- * @see     ConflictKind
- * @see     Booking
+ * Indica il tipo di conflitto e la prenotazione esistente con cui si sovrappone, così che
+ * l'operatore sappia quale prenotazione blocca l'operazione. Per una serie segnala la prima
+ * occorrenza in conflitto e nessuna occorrenza è registrata o modificata.
+ * L'operazione è annullata senza modifiche all'archivio e l'errore è mostrato in una finestra di dialogo.
+ *
+ * @see AppException
+ * @see ConflictKind
+ * @see Booking
  */
 public class ConflictException extends AppException
 {
-    private final ConflictKind kind;    ///< Tipologia che genera il conflitto
-    private final Booking existing;     ///< Prenotazione esistente che causa sovrapposizione
+    private final ConflictKind kind;    ///< Risorsa in conflitto
+    private final Booking existing;     ///< Prenotazione esistente con cui si sovrappone la prenotazione verificata
 
 
     /**
      * @brief Costruttore della classe
      * 
-     * @param[in] kind  Tipologia che genera il conflitto
-     * @param[in] existing Prenotazione esistente che causa sovrapposizione
+     * @param[in] kind      Risorsa in conflitto
+     * @param[in] existing  Prenotazione esistente con cui si sovrappone la prenotazione verificata
      */
     public ConflictException(ConflictKind kind, Booking existing)
     {
@@ -44,8 +48,8 @@ public class ConflictException extends AppException
 
 
     /**
-     * @brief Restituisce la tipologia di conflitto riscontrato
-     * @return Tipologia di conflitto riscontrato
+     * @brief Restituisce la risorsa in conflitto che è stata riscontrata
+     * @return Risorsa in conflitto
      */
     public ConflictKind getKind()
     {
@@ -53,8 +57,8 @@ public class ConflictException extends AppException
     }
 
     /**
-     * @brief Restituisce la prenotazione preesistente in conflitto
-     * @return Prenotazione preesistente in conflitto
+     * @brief Restituisce la prenotazione esistente con cui si sovrappone la prenotazione verificata
+     * @return Prenotazione esistente causa del conflitto
      */
     public Booking getExisting()
     {
