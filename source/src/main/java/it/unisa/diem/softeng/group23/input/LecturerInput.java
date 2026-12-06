@@ -3,7 +3,9 @@
  * @brief Definisce il value object LecturerInput per l'acquisizione dei dati di un docente.
  */
 
-package it.unisa.diem.softeng.group23.service;
+package it.unisa.diem.softeng.group23.input;
+
+import it.unisa.diem.softeng.group23.service.LecturerService;
 
 /**
  * @class LecturerInput

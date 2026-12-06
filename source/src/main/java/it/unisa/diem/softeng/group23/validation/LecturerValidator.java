@@ -6,7 +6,7 @@
 package it.unisa.diem.softeng.group23.validation;
 
 import it.unisa.diem.softeng.group23.exception.ValidationException;
-import it.unisa.diem.softeng.group23.service.LecturerInput;
+import it.unisa.diem.softeng.group23.input.LecturerInput;
 import it.unisa.diem.softeng.group23.service.LecturerService;
 
 /**

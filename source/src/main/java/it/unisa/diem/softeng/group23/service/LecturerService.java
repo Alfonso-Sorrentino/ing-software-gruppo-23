@@ -9,6 +9,7 @@ import it.unisa.diem.softeng.group23.model.Lecturer;
 import it.unisa.diem.softeng.group23.validation.LecturerValidator;
 
 import it.unisa.diem.softeng.group23.exception.ValidationException;
+import it.unisa.diem.softeng.group23.input.LecturerInput;
 import it.unisa.diem.softeng.group23.exception.PersistenceException;
 import it.unisa.diem.softeng.group23.exception.ReferentialIntegrityException;
 

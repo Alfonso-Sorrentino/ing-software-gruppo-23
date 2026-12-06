@@ -3,9 +3,11 @@
  * @brief Definisce il value object BookingRequest per l'acquisizione dei dati di una prenotazione.
  */
 
-package it.unisa.diem.softeng.group23.service;
+package it.unisa.diem.softeng.group23.input;
 
 import it.unisa.diem.softeng.group23.model.ActivityType;
+import it.unisa.diem.softeng.group23.service.BookingService;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -125,7 +127,7 @@ public class BookingRequest
      * @brief Restituisce l'orario di inizio della prenotazione
      * @return Orario di inizio della prenotazione
      */
-    public LocalTime getStart()
+    public LocalTime getStartTime()
     {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -134,7 +136,7 @@ public class BookingRequest
      * @brief Restituisce l'orario di fine della prenotazione 
      * @return Orario di fine della prenotazione
      */
-    public LocalTime getEnd()
+    public LocalTime getEndTime()
     {
         throw new UnsupportedOperationException("Da implementare");
     }

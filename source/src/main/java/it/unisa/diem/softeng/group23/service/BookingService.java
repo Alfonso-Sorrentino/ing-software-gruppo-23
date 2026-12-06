@@ -11,6 +11,7 @@ import it.unisa.diem.softeng.group23.model.Classroom;
 import it.unisa.diem.softeng.group23.validation.BookingValidator;
 
 import it.unisa.diem.softeng.group23.exception.ValidationException;
+import it.unisa.diem.softeng.group23.input.BookingRequest;
 import it.unisa.diem.softeng.group23.exception.PersistenceException;
 import it.unisa.diem.softeng.group23.exception.ConflictException;
 import it.unisa.diem.softeng.group23.exception.BookingStartedException;

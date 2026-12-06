@@ -11,6 +11,7 @@ import it.unisa.diem.softeng.group23.model.Classroom;
 import it.unisa.diem.softeng.group23.validation.ClassroomValidator;
 
 import it.unisa.diem.softeng.group23.exception.ValidationException;
+import it.unisa.diem.softeng.group23.input.ClassroomInput;
 import it.unisa.diem.softeng.group23.exception.PersistenceException;
 import it.unisa.diem.softeng.group23.exception.ReferentialIntegrityException;
 

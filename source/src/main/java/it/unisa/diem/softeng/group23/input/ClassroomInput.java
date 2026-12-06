@@ -3,7 +3,9 @@
  * @brief Definisce il value object ClassroomInput per l'acquisizione dei dati dell'aula.
  */
 
-package it.unisa.diem.softeng.group23.service;
+package it.unisa.diem.softeng.group23.input;
+
+import it.unisa.diem.softeng.group23.service.ClassroomService;
 
 /**
  * @class ClassroomInput
@@ -24,8 +26,8 @@ public class ClassroomInput
     private final String code;      ///< Codice dell'aula
     private final String name;      ///< Nome dell'aula
     private final String building;  ///< Edificio in cui si trova l'aula
-    private final String floor;     ///< Piano dell'edificio in cui si trova l'aula
-    private final String capacity;  ///< Capienza massima dell'aula
+    private final int floor;        ///< Piano dell'edificio in cui si trova l'aula
+    private final int capacity;     ///< Capienza massima dell'aula
 
     /**
      * @brief Costruttore del Value Object ClassroomInput
@@ -36,7 +38,7 @@ public class ClassroomInput
      * @param[in] floor     Piano dell'edificio in cui si trova l'aula
      * @param[in] capacity  Capienza massima dell'aula
      */
-    public ClassroomInput(String code, String name, String building, String floor, String capacity)
+    public ClassroomInput(String code, String name, String building, int floor, int capacity)
     {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -76,7 +78,7 @@ public class ClassroomInput
      * @brief Restituisce il piano dell'edificio in cui risiede l'aula
      * @return Piano dell'edificio in cui risiede l'aula
      */
-    public String getFloor()
+    public int getFloor()
     {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -85,7 +87,7 @@ public class ClassroomInput
      * @brief Restituisce la capienza massima dell'aula
      * @return Capienza massima dell'aula
      */
-    public String getCapacity()
+    public int getCapacity()
     {
         throw new UnsupportedOperationException("Da implementare");
     }

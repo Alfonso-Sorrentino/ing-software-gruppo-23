@@ -5,6 +5,7 @@
 
 package it.unisa.diem.softeng.group23.service;
 
+import it.unisa.diem.softeng.group23.input.BookingRequest;
 import it.unisa.diem.softeng.group23.model.Booking;
 import java.util.List;
 
