@@ -34,9 +34,8 @@ public class JsonArchiveRepository implements ArchiveRepository
     private final Gson gson;    ///< Convertitore tra oggetti Java e JSON, configurato con gli adattatori per java.time
 
     /**
-     * @brief   Costruttore della classe
-     *
-     * @param[in]   path    Percorso del file JSON dell'archivio.
+     * @brief Crea un nuovo archivio in formato JSON
+     * @param[in] path Percorso del file JSON dell'archivio.
      */
     public JsonArchiveRepository(Path path)
     {
@@ -61,7 +60,7 @@ public class JsonArchiveRepository implements ArchiveRepository
     /**
      * @brief   Salva l'archivio nel file JSON in modo atomico.
      *
-     * @param[in]   archive Archivio da salvare.
+     * @param[in] archive Archivio da salvare.
      *
      * @throws  PersistenceException se la scrittura del file temporaneo o lo
      *          spostamento falliscono; il file originale non viene modificato.
@@ -74,7 +73,6 @@ public class JsonArchiveRepository implements ArchiveRepository
 
     /**
      * @brief   Restituisce il percorso del file in cui è memorizzato l'archivio.
-     *
      * @return  Percorso del file JSON dell'archivio.
      */
     @Override
@@ -85,12 +83,9 @@ public class JsonArchiveRepository implements ArchiveRepository
 
     /**
      * @brief   Salva una copia del file dell'archivio danneggiato.
-     *
-     * @throws  IOException se la copia non può essere creata.
-    *
      * @return  Percorso della copia di backup creata.
      */
-    private Path backupCorruptedFile() throws IOException
+    private Path backupCorruptedFile()
     {
         throw new UnsupportedOperationException("Non ancora implementato");
     }

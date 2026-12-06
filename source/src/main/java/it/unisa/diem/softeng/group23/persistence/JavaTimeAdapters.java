@@ -1,6 +1,6 @@
 /**
- * @file    JavaTimeAdapters.java
- * @brief   Adattatori Gson per i tipi data e ora di java.time.
+ * @file JavaTimeAdapters.java
+ * @brief Adattatori Gson per i tipi data e ora di java.time
  */
 
 package it.unisa.diem.softeng.group23.persistence;
@@ -21,11 +21,11 @@ public final class JavaTimeAdapters
 
 
     /**
-     * @brief   Registra sul builder gli adattatori per LocalDate, LocalTime e LocalDateTime.
+     * @brief Registra sul builder gli adattatori per LocalDate, LocalTime e LocalDateTime.
      * 
-     * @param[in]   builder Parametro su cui registrare gli adattatori.
+     * @param[in] builder Parametro su cui registrare gli adattatori
      * 
-     * @return  Ritorna lo stesso builder ma aggiornato.
+     * @return Builder aggiornato
      */
     public static GsonBuilder register(GsonBuilder builder)
     {
