@@ -57,8 +57,6 @@ public class BookingService
      * @param[in] checker       Componente per il controllo dei conflitti
      * @param[in] generator     Generatore delle occorrenze delle prenotazioni ricorrenti
      * @param[in] clock         Riferimento temporale da cui ricavare data e ora correnti
-     * 
-     * @throws NullPointerException Se uno dei parametri è `null`
      */
     public BookingService(ArchiveStore store, BookingValidator validator, ConflictChecker checker, RecurrenceGenerator generator, Clock clock)
     {
@@ -109,14 +107,14 @@ public class BookingService
      * selezionare le aulee che non hanno prenotazioni attive sovrappose alla fascia.
      * 
      * @param[in] date      Giorno della fascia, dal lunedì al sabato e non nel passato
-     * @param[in] start     Ora di inzio
-     * @param[in] end       Ora di fine
+     * @param[in] startTime Ora di inzio
+     * @param[in] endTime   Ora di fine
      * 
      * @throws ValidationException Se la fascia oraria inserita non rispetta i vincoli
      * 
      * @return Lista delle aulee disponibili, ordinate per codice. Vuota se non ce ne sono
      */
-    public List<Classroom> findAvailableClassrooms(LocalDate date, LocalTime start, LocalTime end) throws ValidationException
+    public List<Classroom> findAvailableClassrooms(LocalDate date, LocalTime startTime, LocalTime endTime) throws ValidationException
     {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -167,7 +165,6 @@ public class BookingService
      * @param[in] id        Identificativo della prenotazione da modificare
      * @param[in] request   Nuovi dati della prenotazione
      * 
-     * @throws IllegalArgumentException   Se nessuna prenotazione ha l'identificativo indicato
      * @throws BookingStartedException    Se la prenotazione è già iniziata o conclusa
      * @throws ValidationException        Se i nuovi dati non rispettano i vincoli
      * @throws ConflictException          Se l'aula o il docente sono occupati nel nuovo intervallo
@@ -189,7 +186,6 @@ public class BookingService
      * @param[in] id        Identificativo dell'occorrenza da cui parte la modifica
      * @param[in] request   Nuovi dati, compresa la data di termine della serie
      *
-     * @throws IllegalArgumentException Se l'identificativo non esiste o la prenotazione non appartiene a una serie
      * @throws BookingStartedException  Se l'occorrenza selezionata è già iniziata o conclusa
      * @throws ValidationException      Se i dati non rispettano i vincoli o se la nuova data non è successiva all'ultima occorrenza non modificata
      * 
@@ -210,7 +206,6 @@ public class BookingService
      * @param[in] id        Identificativo dell'occorrenza da cui parte la modifica
      * @param[in] request   Nuovi dati, compresa la data di termine della serie
      *
-     * @throws IllegalArgumentException  Se l'identificativo non esiste o la prenotazione non appartiene a una serie
      * @throws BookingStartedException   Se l'occorrenza selezionata è già iniziata o conclusa
      * @throws ValidationException       Se i dati non rispettano i vincoli o se la nuova data non è valida
      * @throws ConflictException         Alla prima nuova occorrenza in conflitto per aula o docente
@@ -228,7 +223,6 @@ public class BookingService
      *
      * @param[in] id Identificativo della prenotazione da cancellare
      *
-     * @throws IllegalArgumentException   Se nessuna prenotazione ha l'identificativo indicato
      * @throws BookingStartedException    Se la prenotazione è già iniziata o conclusa
      * @throws PersistenceException       Se il salvataggio dell'archivio fallisce
      */
@@ -244,8 +238,6 @@ public class BookingService
      * che non esistono occorrenze successive.
      *
      * @param[in] id Identificativo dell'occorrenza selezionata
-     *
-     * @throws IllegalArgumentException se nessuna prenotazione ha l'identificativo indicato.
      * 
      * @return Numero di occorrenze della serie non ancora iniziate, a partire da quella selezionata
      */
@@ -259,7 +251,6 @@ public class BookingService
      *
      * @param[in] id Identificativo dell'occorrenza da cui parte la cancellazione
      *
-     * @throws IllegalArgumentException   Se l'identificativo non esiste o la prenotazione non appartiene a una serie
      * @throws BookingStartedException    Se l'occorrenza selezionata è già iniziata o conclusa
      * @throws PersistenceException       Se il salvataggio dell'archivio fallisce
      *
@@ -275,8 +266,6 @@ public class BookingService
      *
      * @param[in] from  Primo giorno del periodo
      * @param[in] to    Ultimo giorno del periodo
-     *
-     * @throws IllegalArgumentException Se `to` è precedente a `from`
      *
      * @return Lista delle prenotazioni, ordinate per data e ora di inizio
      */

@@ -29,13 +29,13 @@ import java.time.LocalDateTime;
  */
 public class ArchiveStore
 {
-    private Archive archive;                    ///< Archivio corrente in memoria
-    private ArchiveRepository repository;       ///< Repository per le operazioni di lettura e salvataggio dell'archivio su supporto di memoria
-    private List<ArchiveListener> listeners;   ///< Componenti da notificare dopo ogni modifica riuscita dell'archivio
-    private LocalDateTime lastSave;             ///< Data e ora dell'ultimo salvataggio riuscito
+    private final Archive archive;                    ///< Archivio corrente in memoria
+    private final ArchiveRepository repository;       ///< Repository per le operazioni di lettura e salvataggio dell'archivio su supporto di memoria
+    private final List<ArchiveListener> listeners;    ///< Componenti da notificare dopo ogni modifica riuscita dell'archivio
+    private final LocalDateTime lastSave;             ///< Data e ora dell'ultimo salvataggio riuscito
 
     /**
-     * @brief Costruttore della classe
+     * @brief Crea un nuovo gestore dell'archivio in memoria
      * 
      *  Non ci sono listener registrati e l'ora dell'ultimo salvataggio non è impostata.
      * 
@@ -44,7 +44,7 @@ public class ArchiveStore
      */
     public ArchiveStore(Archive archive, ArchiveRepository repository)
     {
-
+        throw new UnsupportedOperationException("Da implementare");
     }
 
 

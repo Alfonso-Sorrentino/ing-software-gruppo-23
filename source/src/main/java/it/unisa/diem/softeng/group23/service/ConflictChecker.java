@@ -50,7 +50,7 @@ public class ConflictChecker
     /**
      * @brief Verifica che una nuova prenotazione non sia in conflitto con quelle esistenti
      * 
-     * @param[in] candicate  Prenotazione da verificare, non ancora prensente nell'archivio
+     * @param[in] candidate  Prenotazione da verificare, non ancora prensente nell'archivio
      * @param[in] existing   Prenotazioni presenti nell'arcivio
      * @param[in] now        Data e ora corrente
      * 
@@ -58,7 +58,7 @@ public class ConflictChecker
      *                           - `ConflictKind.CLASSROOM` se l'aula è occupata
      *                           - `ConflictKind.LECTURER` se il docente è impegnato
      */
-    public void check(Booking candicate, List<Booking> existing, LocalDateTime now) throws ConflictException
+    public void check(Booking candidate, List<Booking> existing, LocalDateTime now) throws ConflictException
     {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -92,14 +92,14 @@ public class ConflictChecker
      *
      * @param[in] classroomId   Identificativo dell'aula
      * @param[in] date          Giorno della fascia
-     * @param[in] start         Ora di inizio della fascia
-     * @param[in] end           Ora di fine della fascia
+     * @param[in] startTime     Ora di inizio della fascia
+     * @param[in] endTime       Ora di fine della fascia
      * @param[in] existing      Prenotazioni presenti nell'archivio
      * @param[in] now           Data e ora corrente
      *
      * @return `true` se nessuna prenotazione attiva dell'aula si sovrappone alla fascia, `false` altrimenti
      */
-    public boolean isFree(String classroomId, LocalDate date, LocalTime start, LocalTime end, List<Booking> existing, LocalDateTime now)
+    public boolean isFree(String classroomId, LocalDate date, LocalTime startTime, LocalTime endTime, List<Booking> existing, LocalDateTime now)
     {
         throw new UnsupportedOperationException("Da implementare");
     }

@@ -47,10 +47,8 @@ public class ClassroomService
      * @param[in] store     Archivio corrente su cui leggere e applicare le modifiche
      * @param[in] validator Validatore dei dai delle aule
      * @param[in] clock     Riferimento temporale da cui ricavare data e ora correnti
-     * 
-     * @throws NullPointerException Se uno dei parametri è `null`
      */
-    public ClassroomService(Archive store, ClassroomValidator validator, Clock clock)
+    public ClassroomService(ArchiveStore store, ClassroomValidator validator, Clock clock)
     {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -113,7 +111,6 @@ public class ClassroomService
      * @param[in] id      Identificativo dell'aula da modificare
      * @param[in] input   Nuovi dati dell'aula inseriti nel modulo
      * 
-     * @throws IllegalArgumentException   Se nessuna aula ha l'identificativo indicato
      * @throws ValidationException        Se i dati non rispettano i vincoli o il codice appartiene a un'altra aula
      * @throws PersistenceException       Se il salvataggio dell'archivio fallisce
      * 
@@ -132,7 +129,6 @@ public class ClassroomService
      * 
      * @param[in] id Identificativo dell'aula
      * 
-     * @throws IllegalArgumentException Se nessuna aula ha l'identificativo indicato
      * @return Numero di prenotazioni attive dell'aula
      */
     public int countActiveBookings(String id)
@@ -145,13 +141,10 @@ public class ClassroomService
      * 
      * @param[in] id Identificativo dell'aula da cancellare
      * 
-     * @throws IllegalArgumentException        Se nessuna aula ha l'identificativo indicato
      * @throws ReferentialIntegrityException   Se l'aula ha almeno una prenotazione attiva: viene indicato il numero di prenotazioni attive
      * @throws PersistenceException            Se il salvataggio dell'archivio fallisce
-     *  
-     * @return `true` se l'operazione si è conclusa con successo, `false` altrimenti
      */
-    public boolean delete(String id) throws ReferentialIntegrityException, PersistenceException
+    public void delete(String id) throws ReferentialIntegrityException, PersistenceException
     {
         throw new UnsupportedOperationException("Da implementare");
     }

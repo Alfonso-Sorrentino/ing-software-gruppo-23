@@ -45,8 +45,6 @@ public class LecturerService
      * @param[in] store     Archivio corrente su cui leggere e applicare le modifiche
      * @param[in] validator Validatore dei dai delle aule
      * @param[in] clock     Riferimento temporale da cui ricavare data e ora correnti
-     * 
-     * @throws NullPointerException Se uno dei parametri è `null`
      */
     public LecturerService(ArchiveStore store, LecturerValidator validator, Clock clock)
     {
@@ -72,8 +70,8 @@ public class LecturerService
      * Entrambi i criteri ammettono una corrispondenza parziale, senza distinzione di maiuscole e minuscole.
      * Un criterio `null` o vuoto non è applicato.
      * 
-     * @param[in] lastName      Testo da cercare nel cognome
-     * @param[in] email         Testo da cercare nell'email 
+     * @param[in] lastName  Testo da cercare nel cognome
+     * @param[in] email     Testo da cercare nell'email 
      * 
      * @return Lista dei docenti che rispettano tutti i criteri, ordinati per cognome e nome, vuota se non ce ne sono
      */ 
@@ -96,7 +94,7 @@ public class LecturerService
      * 
      * @return Docente registrato con l'identificativo generato
      */
-    public Lecturer add(LecturerInput input)
+    public Lecturer add(LecturerInput input) throws ValidationException, PersistenceException
     {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -110,11 +108,10 @@ public class LecturerService
      * @param[in] id      Identificativo del docente da modificare
      * @param[in] input   Nuovi dati del docente inseriti nel modulo
      * 
-     * @throws IllegalArgumentException   Se nessun docente ha l'identificativo indicato
-     * @throws ValidationException        Se i dati non rispettano i vincoli o l'email appartiene a un altro docente
-     * @throws PersistenceException       Se il salvataggio dell'archivio fallisce
+     * @throws ValidationException  Se i dati non rispettano i vincoli o l'email appartiene a un altro docente
+     * @throws PersistenceException Se il salvataggio dell'archivio fallisce
      * 
-     * @return Docente aggiornato.
+     * @return Docente aggiornato
      */
     public Lecturer update(String id, LecturerInput input) throws ValidationException, PersistenceException
     {
@@ -129,8 +126,6 @@ public class LecturerService
      * 
      * @param[in] id Identificativo del docente
      * 
-     * @throws IllegalArgumentException Se nessun docente ha l'identificativo indicato
-     * 
      * @return Numero di prenotazioni attive del docente
      */
     public int countActiveBookings(String id)
@@ -143,13 +138,10 @@ public class LecturerService
      * 
      * @param[in] id Identificativo del docente da cancellare
      * 
-     * @throws IllegalArgumentException        Se nessun docente ha l'identificativo indicato
      * @throws ReferentialIntegrityException   Se il docente ha almeno una prenotazione attiva: viene indicato il numero di prenotazioni attive
      * @throws PersistenceException            Se il salvataggio dell'archivio fallisce
-     *  
-     * @return `true` se l'operazione si è conclusa con successo, `false` altrimenti
      */
-    public boolean delete(String id) throws ReferentialIntegrityException, PersistenceException
+    public void delete(String id) throws ReferentialIntegrityException, PersistenceException
     {
         throw new UnsupportedOperationException("Da implementare");
     }

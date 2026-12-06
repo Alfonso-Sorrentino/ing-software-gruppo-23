@@ -30,12 +30,12 @@ public interface ArchiveListener
     /**
      * @brief Notifica che l'archivio è stato modificato e salvato
      *
-     * Viene invocato da ArchiveStore al termine di ArchiveStore.commit().
+     * Viene invocato da ArchiveStore al termine di `ArchiveStore.commit()`.
      * Le implementazioni devono limitarsi ad aggiornare la vista: non devono invocare
-     * {@ref ArchiveStore#commit} e non devono lanciare eccezioni che impedirebbero 
+     * `ArchiveStore.commit()` e non devono lanciare eccezioni che impedirebbero 
      * la notifica agli altri ascoltatori.
      *
-     * @param savedAt Momento in cui l'archivio è stato aggiornato
+     * @param savedAt Istante in cui l'archivio è stato aggiornato
      */
     void archiveChanged(LocalDateTime savedAt);
 }
