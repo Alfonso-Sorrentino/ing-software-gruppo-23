@@ -59,7 +59,6 @@ public class TimeRangePicker extends HBox
         throw new UnsupportedOperationException("Da implementare");
     }
 
-
     /**
      * @brief Restituisce la proprietà dell'orario di fine selezionato
      * @return Proprietà osservabile dell'orario di fine. Vale `null` se non selezionato
