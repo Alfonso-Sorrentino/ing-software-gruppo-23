@@ -1,6 +1,5 @@
 /**
  * @file Classoroom.java
- * 
  * @brief Definisce la classe Classroom per la gestione delle aule
  */
 
@@ -17,7 +16,7 @@ package it.unisa.diem.softeng.group23.model;
  *
  * @see Constraints
  */
-public class Classroom
+public class Classroom implements Comparable<Classroom>
 {
     private final String id;    ///< Identificativo univoco dell'aula. Non modificabile
     private String code;        ///< Codice identificativo dell'aula
@@ -152,6 +151,23 @@ public class Classroom
 
     /*------------------METHODS------------------*/
 
+
+    /**
+    * @brief Confronta l'aula con un'altra per l'ordinamento dell'elenco
+    * 
+    * Ordina per codice (ordine lessicografico), senza distinzione di maiuscole e minuscole.
+    * 
+    * @param[in] other Aula con cui effettuare il confronto
+    * 
+    * @return -1 se questa aula precede `other`
+    * @return 0 le due aule coincidono per codice  
+    * @return 1 se questa aula segue `other`
+    */
+    @Override 
+    public int compareTo(Classroom other)
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 
     /**
      * @brief Restituisce tutte le informazioni di un'aula sottoforma di stringa. 

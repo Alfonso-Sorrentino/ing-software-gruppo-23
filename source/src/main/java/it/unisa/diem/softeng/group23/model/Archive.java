@@ -1,6 +1,5 @@
 /**
  * @file Archive.java
- * 
  * @brief Archivio in memoria di aule, docenti e prenotazioni, con operazioni di ricerca per identificativo e di copia
  */
 

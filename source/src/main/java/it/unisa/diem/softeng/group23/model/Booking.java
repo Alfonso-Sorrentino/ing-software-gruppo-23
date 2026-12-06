@@ -1,6 +1,5 @@
 /**
  * @file Booking.java
- * 
  * @brief Prenotazione di un'aula, singola od occorrenza di una serie ricorrente, con la verifica del suo stato e delle sovrapposizioni
  */
 
@@ -61,14 +60,14 @@ public class Booking implements Comparable<Booking>
      * @param[in] id            Identificativo della prenotazione
      * @param[in] classroomId   Identificativo dell'aula
      * @param[in] lecturerId    Identificativo docente
-     * @param[in] seriesId      Identificativo della serie
      * @param[in] type          Tipo di occorrenza che verrà  svolta
      * @param[in] title         Titolo dell'occorrenza
      * @param[in] date          Data dell'occorrenza
      * @param[in] startTime     Orario di inizio dell'occorrenza
      * @param[in] endTime       Orario di fine dell'occorrenza
+     * @param[in] seriesId      Identificativo della serie
     */
-    public Booking(String id, String classroomId, String lecturerId, String seriesId, ActivityType type, String title, LocalDate date, LocalTime startTime, LocalTime endTime)
+    public Booking(String id, String classroomId, String lecturerId, ActivityType type, String title, LocalDate date, LocalTime startTime, LocalTime endTime, String seriesId)
     {
         throw new UnsupportedOperationException("Da implementare");
     }
@@ -160,28 +159,28 @@ public class Booking implements Comparable<Booking>
     {
         throw new UnsupportedOperationException("Da implementare");
     }
-
-
-    /*------------------METHODS------------------*/    
-
-
+    
     /**
      * @brief Getter per gli attributi privati `date` e `startTime`
      * @return Ritorna data e ora di inizio dell'occorrenza
      */
     public LocalDateTime getStartDateTime()
     {
-        throw new UnsupportedOperationException("Da implementare");
+       throw new UnsupportedOperationException("Da implementare");
     }    
-
+    
     /**
      * @brief Getter per gli attributi privati `date` e `endTime`
      * @return Ritorna data e ora di fine dell'occorrenza
      */
     public LocalDateTime getEndDateTime()
     {
-        throw new UnsupportedOperationException("Da implementare");
+       throw new UnsupportedOperationException("Da implementare");
     }
+    
+    
+    /*------------------METHODS------------------*/    
+
 
     /**
      * @brief Verifica se l'occorrenza è conclusa

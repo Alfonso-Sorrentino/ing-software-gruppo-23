@@ -1,6 +1,5 @@
 /**
  * @file ActivityType.java
- * 
  * @brief Tipi di attività ammessi e relative etichette
  */
 
