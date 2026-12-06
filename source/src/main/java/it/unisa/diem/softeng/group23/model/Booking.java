@@ -60,14 +60,14 @@ public class Booking implements Comparable<Booking>
      * @param[in] id            Identificativo della prenotazione
      * @param[in] classroomId   Identificativo dell'aula
      * @param[in] lecturerId    Identificativo docente
-     * @param[in] seriesId      Identificativo della serie
      * @param[in] type          Tipo di occorrenza che verrà  svolta
      * @param[in] title         Titolo dell'occorrenza
      * @param[in] date          Data dell'occorrenza
      * @param[in] startTime     Orario di inizio dell'occorrenza
      * @param[in] endTime       Orario di fine dell'occorrenza
+     * @param[in] seriesId      Identificativo della serie
     */
-    public Booking(String id, String classroomId, String lecturerId, String seriesId, ActivityType type, String title, LocalDate date, LocalTime startTime, LocalTime endTime)
+    public Booking(String id, String classroomId, String lecturerId, ActivityType type, String title, LocalDate date, LocalTime startTime, LocalTime endTime, String seriesId)
     {
         throw new UnsupportedOperationException("Da implementare");
     }

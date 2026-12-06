@@ -6,6 +6,8 @@
 package it.unisa.diem.softeng.group23.model;
 
 import java.time.*;
+import java.util.Collections;
+import java.util.EnumSet;
 import java.util.Set;
 import java.util.regex.Pattern;
 
@@ -23,13 +25,8 @@ public final class Constraints
     public static final LocalTime CLOSING_TIME = LocalTime.of(20, 0);      ///< Orario di chiusura
     public static final int SLOT_MINUTES = 30;                                          ///< Durata minima della prenotazione: inizio e fine sono multipli di questo valore
 
-    public static final Set<DayOfWeek> WORKING_DAYS = Set.of(                           ///< Giorni della settimana in cui è possibile prenotare (Lunedì ➔ Sabato)
-        DayOfWeek.MONDAY, 
-        DayOfWeek.TUESDAY, 
-        DayOfWeek.WEDNESDAY, 
-        DayOfWeek.THURSDAY, 
-        DayOfWeek.FRIDAY,
-        DayOfWeek.SATURDAY
+    public static final Set<DayOfWeek> WORKING_DAYS = Collections.unmodifiableSet(      ///< Giorni della settimana in cui è possibile prenotare (Lunedì ➔ Sabato)
+        EnumSet.range(DayOfWeek.MONDAY, DayOfWeek.SATURDAY)
     );
 
     /// Codice aula: 1-10 caratteri tra lettere maiuscole, cifre e trattino, che non può essere né il primo né l'ultimo carattere (es. A, F1, LAB-01)   
