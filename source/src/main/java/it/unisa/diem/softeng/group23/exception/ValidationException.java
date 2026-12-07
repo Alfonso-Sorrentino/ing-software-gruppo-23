@@ -5,7 +5,7 @@
 
 package it.unisa.diem.softeng.group23.exception;
 
-import java.util.Map;
+import java.util.*;
 
 /**
  * @class ValidationException
@@ -33,8 +33,14 @@ public class ValidationException extends AppException
      */
     public ValidationException(Map<Field, String> errors)
     {
-        super(null);
-        throw new UnsupportedOperationException("Da implementare");
+        super("Dati non validi: " + String.join("; ", errors.values()));
+
+        if (errors.isEmpty())
+        {
+            throw new IllegalArgumentException("La mappa degli errori deve contenere almeno un errore");
+        }
+
+        this.errors = Map.copyOf(errors);
     }
 
 
@@ -47,7 +53,7 @@ public class ValidationException extends AppException
      */
     public Map<Field, String> getErrors()
     {
-        throw new UnsupportedOperationException("Da implementare");   
+        return errors;   
     }
 
 
@@ -63,6 +69,6 @@ public class ValidationException extends AppException
      */
     public boolean hasError(Field field)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return errors.containsKey(field);
     }
 }
