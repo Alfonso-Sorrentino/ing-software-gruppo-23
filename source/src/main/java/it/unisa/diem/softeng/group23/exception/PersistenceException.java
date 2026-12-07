@@ -31,7 +31,6 @@ public class PersistenceException extends AppException
      */
     public PersistenceException(String message, Throwable cause)
     {
-        super(null);
-        throw new UnsupportedOperationException("Da implementare");
+        super(message, cause);
     }
 }
