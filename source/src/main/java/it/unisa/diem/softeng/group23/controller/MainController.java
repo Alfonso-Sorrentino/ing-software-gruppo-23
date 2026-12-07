@@ -89,14 +89,6 @@ public class MainController implements ArchiveListener
     }
 
     /**
-     * @brief Mostra l'interfaccia di dialogo o il modulo per l'inserimento di una nuova prenotazione.
-     */
-    public void showNewBooking()
-    {
-        throw new UnsupportedOperationException("Da implementare");
-    }
-
-    /**
      * @brief Aggiorna i valori numerici visualizzati all'interno delle etichette dei contatori riepilogativi.
      */
     public void updateCounts()
