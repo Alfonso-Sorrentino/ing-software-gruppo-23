@@ -30,7 +30,7 @@ public abstract class AppException extends Exception
      */
     protected AppException(String message)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        super(message);
     }
 
     /**
@@ -41,6 +41,6 @@ public abstract class AppException extends Exception
      */
     protected AppException(String message, Throwable cause)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        super(message, cause);
     }
 }
