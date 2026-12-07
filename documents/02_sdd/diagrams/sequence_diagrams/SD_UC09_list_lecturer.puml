@@ -1,0 +1,38 @@
+@startuml SD_UC09_elenco_docenti
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+skinparam sequence {
+  ParticipantBackgroundColor #F5F7FA
+  ParticipantBorderColor #4A5A6A
+  ActorBackgroundColor #F1F1F1
+  ActorBorderColor #181818
+  LifeLineBorderColor #4A5A6A
+  GroupBorderColor #4A5A6A
+  GroupHeaderFontStyle bold
+}
+
+actor "Operatore" as Op
+participant ":MainController" as MC
+participant ":LecturerController" as LC
+participant ":LecturerService" as LS
+participant ":ArchiveStore" as ST
+participant ":Lecturer" as LE
+Op -> MC : apre l'area Docenti
+MC -> LC : mostra la scheda
+LC -> LS : getAll()
+LS -> ST : getArchive()
+ST --> LS : archive
+LS -> LE : sort con compareTo()
+note right : ordinamento per cognome e nome
+LS --> LC : docenti
+alt nessun docente registrato
+  LC -> LC : lista vuota con invito a inserire un docente
+else almeno un docente
+  LC -> LC : mostra cognome, nome ed e-mail
+end
+@enduml

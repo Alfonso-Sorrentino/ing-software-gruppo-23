@@ -1,0 +1,66 @@
+@startuml SD_UC19_modificare_occorrenze_successive
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+skinparam sequence {
+  ParticipantBackgroundColor #F5F7FA
+  ParticipantBorderColor #4A5A6A
+  ActorBackgroundColor #F1F1F1
+  ActorBorderColor #181818
+  LifeLineBorderColor #4A5A6A
+  GroupBorderColor #4A5A6A
+  GroupHeaderFontStyle bold
+}
+
+actor "Operatore" as Op
+participant ":BookingController" as BC
+participant ":BookingFormController" as FC
+participant "Dialogs" as DL
+participant ":BookingService" as BS
+participant ":BookingValidator" as BV
+participant ":RecurrenceGenerator" as RG
+participant ":ConflictChecker" as CK
+participant ":ArchiveStore" as ST
+Op -> BC : sceglie "questa e le successive"
+BC -> FC : ViewLoader.openModal("BookingFormView.fxml")
+BC -> FC : setBooking(booking, THIS_AND_FOLLOWING)
+FC -> FC : precompila la data di termine con l'ultima occorrenza
+Op -> FC : modifica i campi e conferma
+FC -> FC : onConfirm()
+FC -> FC : buildRequest()
+FC -> BS : previewFollowing(id, request)
+BS -> BV : validate(request)
+alt vincoli §4.3 violati, data di termine non valida\no nuova data non successiva all'ultima occorrenza invariata
+  BV --> BS : ValidationException(errors)
+  BS --> FC : ValidationException(errors)
+  FC -> FC : showErrors(e)
+else richiesta valida
+  BS -> RG : generate(request, seriesId)
+  RG --> BS : nuove occorrenze
+  BS --> FC : nuove occorrenze (m)
+  FC -> BS : countFollowing(id)
+  BS --> FC : occorrenze sostituite (n)
+  FC -> DL : confirm("n sostituite, m risultanti")
+  DL --> FC : conferma
+  opt operatore conferma
+    FC -> BS : updateFollowing(id, request)
+    loop per ogni nuova occorrenza, fino al primo conflitto
+      BS -> CK : check(occorrenza, prenotazioni, idSostituiti, now)
+    end
+    alt conflitto rilevato
+      CK --> BS : ConflictException(kind, existing)
+      BS --> FC : ConflictException
+      FC -> FC : showConflict(e): nessuna modifica
+    else nessun conflitto
+      BS -> ST : commit(rimuove le sostituite, aggiunge le nuove)
+      ST -> BC : archiveChanged(savedAt)
+      BS --> FC : occorrenze aggiornate
+      FC -> FC : chiude la finestra
+    end
+  end
+end
+@enduml

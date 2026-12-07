@@ -1,0 +1,152 @@
+@startuml CD05_servizi
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+hide circle
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F5F7FA
+  BorderColor #4A5A6A
+  HeaderBackgroundColor #EBF5FB
+  FontStyle bold
+}
+skinparam package {
+  BackgroundColor transparent
+  BorderColor #181818
+  FontStyle bold
+}
+skinparam nodesep 150
+skinparam ranksep 150
+
+set separator none
+skinparam linetype ortho
+
+left to right direction
+package "it.unisa.diem.softeng.group23.service" {
+  class ClassroomService {
+    - store : ArchiveStore {readOnly}
+    - validator : ClassroomValidator {readOnly}
+    - clock : Clock {readOnly}
+    + ClassroomService(store : ArchiveStore, validator : ClassroomValidator, clock : Clock)
+    + getAll() : List<Classroom>
+    + search(name : String, code : String, minCapacity : Integer [0..1]) : List<Classroom>
+    + add(input : ClassroomInput) : Classroom
+    + update(id : String, input : ClassroomInput) : Classroom
+    + countActiveBookings(id : String) : int
+    + delete(id : String) : void
+    - isCodeInUse(code : String, excludedId : String) : boolean
+  }
+  class LecturerService {
+    - store : ArchiveStore {readOnly}
+    - validator : LecturerValidator {readOnly}
+    - clock : Clock {readOnly}
+    + LecturerService(store : ArchiveStore, validator : LecturerValidator, clock : Clock)
+    + getAll() : List<Lecturer>
+    + search(lastName : String, email : String) : List<Lecturer>
+    + add(input : LecturerInput) : Lecturer
+    + update(id : String, input : LecturerInput) : Lecturer
+    + countActiveBookings(id : String) : int
+    + delete(id : String) : void
+    - isEmailInUse(email : String, excludedId : String) : boolean
+  }
+  class BookingService {
+    - store : ArchiveStore {readOnly}
+    - validator : BookingValidator {readOnly}
+    - checker : ConflictChecker {readOnly}
+    - generator : RecurrenceGenerator {readOnly}
+    - clock : Clock {readOnly}
+    + BookingService(store : ArchiveStore, validator : BookingValidator, checker : ConflictChecker, generator : RecurrenceGenerator, clock : Clock)
+    + getAll() : List<Booking>
+    + filterByClassroom(id : String) : List<Booking>
+    + filterByLecturer(id : String) : List<Booking>
+    + findAvailableClassrooms(date : LocalDate, startTime : LocalTime, endTime : LocalTime) : List<Classroom>
+    + addSingle(request : BookingRequest) : Booking
+    + addRecurring(request : BookingRequest) : List<Booking>
+    + update(id : String, request : BookingRequest) : Booking
+    + previewFollowing(id : String, request : BookingRequest) : List<Booking>
+    + updateFollowing(id : String, request : BookingRequest) : List<Booking>
+    + delete(id : String) : void
+    + countFollowing(id : String) : int
+    + deleteFollowing(id : String) : int
+    + getBetween(from : LocalDate, to : LocalDate) : List<Booking>
+  }
+  class ArchiveStore {
+    - archive : Archive {readOnly}
+    - repository : ArchiveRepository {readOnly}
+    - listeners : List<ArchiveListener> {readOnly}
+    - lastSave : LocalDateTime {readOnly}
+    + ArchiveStore(archive : Archive, repository : ArchiveRepository)
+    + getArchive() : Archive
+    + commit(change : Consumer<Archive>) : void
+    + addListener(listener : ArchiveListener) : void
+    + getLastSave() : LocalDateTime
+  }
+  interface ArchiveListener <<interface>> {
+    + archiveChanged(savedAt : LocalDateTime) : void
+  }
+  class ConflictChecker {
+    + ConflictChecker()
+    + check(candidate : Booking, existing : List<Booking>, now : LocalDateTime) : void
+    + check(candidate : Booking, existing : List<Booking>, excludedIds : Set<String>, now : LocalDateTime) : void
+    + isFree(classroomId : String, date : LocalDate, startTime : LocalTime, endTime : LocalTime, existing : List<Booking>, now : LocalDateTime) : boolean
+  }
+  class RecurrenceGenerator {
+    + RecurrenceGenerator()
+    + generate(request : BookingRequest, seriesId : String) : List<Booking>
+  }
+}
+package "it.unisa.diem.softeng.group23.exception" {
+  class PersistenceException <<exception>> {
+    + PersistenceException(message : String, cause : Throwable)
+  }
+  class ValidationException <<exception>> {
+    - errors : Map<Field, String> {readOnly}
+    + ValidationException(errors : Map<Field, String>)
+    + getErrors() : Map<Field, String>
+    + hasError(field : Field) : boolean
+  }
+  class ReferentialIntegrityException <<exception>> {
+    - activeBookings : int {readOnly}
+    + ReferentialIntegrityException(activeBookings : int)
+    + getActiveBookings() : int
+  }
+  class ConflictException <<exception>> {
+    - kind : ConflictKind {readOnly}
+    - existing : Booking {readOnly}
+    + ConflictException(kind : ConflictKind, existing : Booking)
+    + getKind() : ConflictKind
+    + getExisting() : Booking
+  }
+  enum ConflictKind {
+    CLASSROOM
+    LECTURER
+  }
+  class BookingStartedException <<exception>> {
+    - booking : Booking {readOnly}
+    + BookingStartedException(booking : Booking)
+    + getBooking() : Booking
+  }
+}
+ClassroomService -r-> "1" ArchiveStore
+ClassroomService..> ValidationException: «throws»
+ClassroomService..> PersistenceException: «throws»
+LecturerService -r-> "1" ArchiveStore
+BookingService --> "1" ArchiveStore
+ArchiveStore "1" o-- "0..*" ArchiveListener : notifica
+ArchiveStore ..> PersistenceException : «throws»
+ClassroomService ..> ReferentialIntegrityException : «throws»
+LecturerService ..> ValidationException: «throws»
+LecturerService ..> PersistenceException: «throws»
+LecturerService ..> ReferentialIntegrityException: «throws»
+
+BookingService -l-> "1" ConflictChecker
+BookingService -l-> "1" RecurrenceGenerator
+BookingService ..> ConflictException : «throws»
+BookingService ..> BookingStartedException : «throws»
+BookingService ..> ValidationException : «throws» 
+BookingService ..> PersistenceException: «throws» 
+ConflictChecker ..> ConflictException : «throws»
+ConflictException --> "1" ConflictKind
+@enduml
