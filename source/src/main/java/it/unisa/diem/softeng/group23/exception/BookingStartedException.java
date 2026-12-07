@@ -32,8 +32,8 @@ public class BookingStartedException extends AppException
      */
     public BookingStartedException(Booking booking)
     {
-        super(null);
-        throw new UnsupportedOperationException("Da implementare");
+        super("La prenotazione è già iniziata o conclusa: non può essere modificata o cancellata.");
+        this.booking = booking;
     }
 
 
@@ -46,6 +46,6 @@ public class BookingStartedException extends AppException
      */
     public Booking getBooking()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return booking;
     }
 }
