@@ -39,8 +39,9 @@ public class ConflictException extends AppException
      */
     public ConflictException(ConflictKind kind, Booking existing)
     {
-        super(null);
-        throw new UnsupportedOperationException("Da implementare");
+        super(kind == ConflictKind.CLASSROOM ? "L'aula è già occupata nella fascia richiesta" : "Il docente è già impegnato nella fascia richiesta");
+        this.kind = kind;
+        this.existing = existing;
     }
 
 
@@ -53,7 +54,7 @@ public class ConflictException extends AppException
      */
     public ConflictKind getKind()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return kind;
     }
 
     /**
@@ -62,6 +63,6 @@ public class ConflictException extends AppException
      */
     public Booking getExisting()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return existing;
     }
 }
