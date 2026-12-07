@@ -44,6 +44,11 @@ import javafx.util.Duration;
  */
 public class MainController implements ArchiveListener
 {
+    private static final DateTimeFormatter SAVE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");       ///< Formato dell'ora dell'ultimo salvataggio
+    private static final String SAVED_CAPTION = "Ultimo salvataggio";                                                   ///< Didascalia mostrata dopo almeno un salvataggio
+    private static final String NOT_SAVED_CAPTION = "Archivio non ancora modificato";                                   ///< Didascalia mostrata prima del primo salvataggio
+    private static final Duration PULSE_DURATION = Duration.seconds(1.5);                                               ///< Durata di un ciclo dell'animazione dell'indicatore di stato
+
     private final ArchiveStore store;                               ///< Archivio corrente da cui vengono letti i dati per i contatori
     private final ClassroomService classroomService;                ///< Servizio da cui leggere il numero di aule
     private final LecturerService lecturerService;                  ///< Servizio da cui leggere il numero di docenti
@@ -89,6 +94,9 @@ public class MainController implements ArchiveListener
      */
     public MainController(ArchiveStore store, ClassroomService classroomService, LecturerService lecturerService, BookingService bookingService, Path archiveLocation)
     {
+        if(store == null || classroomService == null || lecturerService == null || bookingService == null || archiveLocation == null)
+            throw new IllegalArgumentException("Main Controller dependencies cannot be null");
+
         this.store = store;
         this.classroomService = classroomService;
         this.lecturerService = lecturerService;
@@ -182,13 +190,13 @@ public class MainController implements ArchiveListener
     /** @brief Avvia l'animazione continua dell'indicatore di stato */
     private void startStatusPulse()
     {
-        ScaleTransition grow = new ScaleTransition(Duration.seconds(1.5), statusPulse);
+        ScaleTransition grow = new ScaleTransition(PULSE_DURATION, statusPulse);
         grow.setFromX(1.0);
         grow.setFromY(1.0);
         grow.setToX(2.5);
         grow.setToY(2.5);
 
-        FadeTransition fade = new FadeTransition(Duration.seconds(1.5), statusPulse);
+        FadeTransition fade = new FadeTransition(PULSE_DURATION, statusPulse);
         fade.setFromValue(1.0);
         fade.setToValue(0.0);
 
@@ -205,13 +213,13 @@ public class MainController implements ArchiveListener
     {
         if(savedAt == null)
         {
-            saveCaption.setText("Archivio non ancora modificato");
+            saveCaption.setText(NOT_SAVED_CAPTION);
             saveTime.setText("");
         }
         else
         {
-            saveCaption.setText("Ultimo salvataggio: ");
-            saveTime.setText(savedAt.format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")));
+            saveCaption.setText(SAVED_CAPTION);
+            saveTime.setText(savedAt.format(SAVE_FORMAT));
         }
     }
 }

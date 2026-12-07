@@ -5,15 +5,43 @@
 
 package it.unisa.diem.softeng.group23.controller;
 
+import it.unisa.diem.softeng.group23.model.Classroom;
+import it.unisa.diem.softeng.group23.model.Booking;
+import it.unisa.diem.softeng.group23.model.Constraints;
 import it.unisa.diem.softeng.group23.service.BookingService;
 import it.unisa.diem.softeng.group23.service.ClassroomService;
 
+import java.util.List;
+import java.util.Locale;
 import java.time.Clock;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.LocalDateTime;
+import java.time.DayOfWeek;
+import java.time.temporal.ChronoUnit;
+import java.time.format.DateTimeFormatter;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.DatePicker;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.Tooltip;
 import javafx.scene.control.ToggleButton;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.DateCell;
+import javafx.scene.control.Label;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.Priority;
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.util.Duration;
+
+import javafx.beans.binding.DoubleBinding;
 
 /**
  * @class CalendarController
@@ -33,13 +61,36 @@ import javafx.scene.layout.VBox;
  */
 public class CalendarController
 {
-    private final ClassroomService classroomService;        ///< Servizio da cui si leggono le aule da mostrare
-    private final BookingService bookingService;            ///< Servizio da cui si leggono le prenotazioni del periodo visualizzato
-    private final Clock clock;                              ///< Riferimento temporale sull'istante corrente
+    private static final Locale LOCALE = Locale.ITALIAN;            ///< Lingua di date e giorni
 
-    @FXML private ToggleButton dayMode;                     ///< Selettore della vista: selezionato per la vista giornaliera, non selezionato per quella settimanale
-    @FXML private DatePicker datePicker;                    ///< Selettore della data di riferimento del periodo visualizzato
-    @FXML private VBox rowsBox;                             ///< Contenitore delle righe del calendario, una per aula
+    private static final DateTimeFormatter DAY_TITLE = DateTimeFormatter.ofPattern("EEEE d MMMM yyyy", LOCALE);     ///< Titolo della vista giornaliera
+    private static final DateTimeFormatter WEEK_FROM = DateTimeFormatter.ofPattern("d MMMM", LOCALE);               ///< Primo giorno nel titolo della vista settimanale
+    private static final DateTimeFormatter WEEK_TO = DateTimeFormatter.ofPattern("d MMMM yyyy", LOCALE);            ///< Ultimo giorno nel titolo della vista settimanale
+    private static final DateTimeFormatter DAY_NAME = DateTimeFormatter.ofPattern("EEE", LOCALE);                   ///< Nome del giorno nell'intestazione settimanale
+    private static final DateTimeFormatter DAY_NUMBER = DateTimeFormatter.ofPattern("d");                           ///< Numero del giorno nell'intestazione settimanale
+    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");                        ///< Data nei dettagli di una prenotazione
+    private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm");                             ///< Formattazione orari
+    
+    private static final int WEEK_LENGTH = 6;                       ///< Giorni mostrati nella vista settimanale
+    private static final double ROOM_COLUMN_WIDTH = 170;            ///< Larghezza della colonna delle aule
+    private static final double DAY_COLUMN_WIDTH = 80;              ///< Larghezza di partenza delle colonne dei giorni
+
+    private static final double TRACK_HEIGHT = 48;                  ///< Altezza della linea temporale di un'aula
+    private static final double OPENING_MINUTES = ChronoUnit.MINUTES.between(Constraints.OPENING_TIME, Constraints.CLOSING_TIME);   ///< Durata della fascia di apertura in minuti
+
+    private final ClassroomService classroomService;                ///< Servizio da cui leggere le aule da mostrare
+    private final BookingService bookingService;                    ///< Servizio da cui leggere le prenotazioni del periodo visualizzato
+    private final Clock clock;                                      ///< Riferimento temporale sull'istante corrente
+
+    @FXML private ToggleGroup viewMode;                             ///< Gruppo dei selettori della vista
+    @FXML private ToggleButton dayMode;                             ///< Selettore della vista giornaliera
+    @FXML private ToggleButton weekMode;                            ///< Selettore della vista settimanale
+
+    @FXML private DatePicker datePicker;                            ///< Selettore della data di riferimento del periodo visualizzato
+    @FXML private Label dayTitle;                                   ///< Titolo con il giorno o la settimana visualizzati
+    @FXML private Label summaryLabel;                               ///< Riepilogo del numero di prenotazioni e di aule occupate nel periodo visualizzato
+
+    @FXML private VBox rowsBox;                                     ///< Contenitore delle righe del calendario, una per aula
 
 
     /**
@@ -51,7 +102,12 @@ public class CalendarController
      */
     public CalendarController(ClassroomService classroomService, BookingService bookingService, Clock clock) 
     {
-        throw new UnsupportedOperationException("Da implementare");
+        if(classroomService == null || bookingService == null || clock == null)
+            throw new IllegalArgumentException("Calendar Controller dependencies cannot be null");
+
+        this.classroomService = classroomService;
+        this.bookingService = bookingService;
+        this.clock = clock;
     }
 
 
@@ -64,11 +120,40 @@ public class CalendarController
      * Invocato automaticamente da `FXMLLoader`. Seleziona la vista giornaliera e la data
      * corrente, collega a `refresh()` i cambiamenti di vista e di data scelti dall'operatore 
      * e disegna il calendario iniziale.
+     * 
+     * Avvia inoltre un aggiornamento automatico ogni minuto, che sposta l'indicatore dell'ora 
+     * corrente e aggiorna lo stato delle prenotazioni concluse.
      */
     @FXML
     public void initialize()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        datePicker.setEditable(false);
+        datePicker.setDayCellFactory(picker -> new DateCell()
+        {
+            @Override
+            public void updateItem(LocalDate date, boolean empty)
+            {
+                super.updateItem(date, empty);
+                setDisable(empty || !isWorkingDay(date));
+            }
+        });
+
+        viewMode.selectToggle(dayMode);
+        onToday();
+
+        viewMode.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> {
+            if(newToggle == null)
+                viewMode.selectToggle(oldToggle);
+            else
+                refresh();
+        });
+        datePicker.valueProperty().addListener((obs, oldDate, newDate) -> refresh());
+
+        Timeline minuteTimer = new Timeline(new KeyFrame(Duration.minutes(1), event -> refresh()));
+        minuteTimer.setCycleCount(Animation.INDEFINITE);
+        minuteTimer.play();
+
+        refresh();
     }
 
     /**
@@ -80,7 +165,7 @@ public class CalendarController
     @FXML
     public void onPrevious()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        shiftDate(-1);
     }
 
     /**
@@ -92,18 +177,51 @@ public class CalendarController
     @FXML
     public void onNext()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        shiftDate(1);
     }
 
-    /**
-     * @brief Riporta la vista alla data corrente, ricavata dall'orologio dell'applicazione
-     *
-     * Mantiene la vista scelta (giornaliera o settimanale)
-     */
+    /** @brief Riporta la vista alla data corrente, ricavata dal riferimento remporale */
     @FXML
     public void onToday()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        LocalDate today = LocalDate.now(clock);
+        datePicker.setValue(isWorkingDay(today) ? today : today.plusDays(1));
+    }
+
+    /**
+     * @brief Sposta la data selezionata avanti o indietro di un periodo
+     *
+     * Nella vista settimanale si sposta di una settimana; in quella giornaliera di un giorno,
+     * saltando la domenica.
+     *
+     * @param[in] step -1 per tornare indietro, 1 per andare avanti
+     */
+    private void shiftDate(int step)
+    {
+        LocalDate date = datePicker.getValue();
+
+        if(weekMode.isSelected())
+            date = date.plusWeeks(step);
+        else
+        {
+            date = date.plusDays(step);
+            if(!isWorkingDay(date))
+                date = date.plusDays(step);
+        }
+
+        datePicker.setValue(date);
+    }
+
+    /**
+     * @brief Indica se una data cade in un giorno lavorativo
+     *
+     * @param[in] date Data da verificare
+     *
+     * @return `true` se la data cade in un giorno lavorativo, `false` altrimenti
+     */
+    private boolean isWorkingDay(LocalDate date)
+    {
+        return Constraints.WORKING_DAYS.contains(date.getDayOfWeek());
     }
 
     /**
@@ -112,13 +230,272 @@ public class CalendarController
      * Invocato da `MainController` dopo ogni modifica salvata nell'archivio e dai cambi di
      * vista e di data scelti dall'operatore.
      * 
-     * Calcola il periodo da mostrare, legge le prenotazioni con BookingService e crea una riga 
-     * per ogni aula, ordinate per codice. 
-     * Le aule senza prenotazioni nel periodo sono mostrate senza occupazioni.
+     * Legge le aule, ordinate per codice, e le prenotazioni del periodo selezionato, poi 
+     * disegna la vista giornaliera o quella settimanale.
      * Se l'archivio non contiene aule mostra un messaggio che invita a inserirne una.
      */
     public void refresh()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        LocalDate date = datePicker.getValue();
+        boolean week = weekMode.isSelected();
+        LocalDate from = week ? date.with(DayOfWeek.MONDAY) : date;
+        LocalDate to = week ? from.plusDays(WEEK_LENGTH - 1) : date;
+
+        String dayText = from.format(DAY_TITLE);
+        dayTitle.setText(week ? "Settimana dal " + from.format(WEEK_FROM) + " al " + to.format(WEEK_TO) : Character.toUpperCase(dayText.charAt(0)) + dayText.substring(1));
+
+        rowsBox.getChildren().clear();
+        
+        List<Classroom> classrooms = classroomService.getAll();
+        if(classrooms.isEmpty())
+        {
+            summaryLabel.setText("");
+            Label empty = new Label("Nessuna aula registrata: inserire un'aula per consultarne le prenotazioni");
+            empty.getStyleClass().add("cal-empty");
+            rowsBox.getChildren().add(empty);
+            return;
+        }
+
+        List<Booking> bookings = bookingService.getBetween(from, to);
+        summaryLabel.setText("Prenotazioni per il periodo indicato: " + bookings.size());
+
+        if(week)
+            showWeek(from, classrooms, bookings);
+        else
+            showDay(classrooms, bookings);
+    }
+
+    /**
+     * @brief Disegna la vista giornaliera: una linea temporale dalle 08:00 alle 20:00 per ogni aula
+     *
+     * Ogni prenotazione è posizionata in proporzione al proprio orario e la sua larghezza
+     * si adatta alla larghezza della finestra.
+     *
+     * @param[in] classrooms  Aule da mostrare
+     * @param[in] bookings    Prenotazioni del giorno visualizzato
+     */
+    private void showDay(List<Classroom> classrooms, List<Booking> bookings)
+    {
+        VBox content = new VBox();
+
+        Label corner = new Label("Aula");
+        corner.getStyleClass().add("week-corner");
+        corner.setMinWidth(ROOM_COLUMN_WIDTH);
+
+        HBox header = new HBox(corner);
+        header.getStyleClass().addAll("cal-axis", "cal-header-row");
+
+        for(LocalTime hour = Constraints.OPENING_TIME; hour.isBefore(Constraints.CLOSING_TIME); hour = hour.plusHours(1))
+        {
+            Label label = new Label(hour.format(TIME));
+            label.getStyleClass().add("cal-hour-label");
+            label.setPrefWidth(0);
+            label.setMaxWidth(Double.MAX_VALUE);
+            HBox.setHgrow(label, Priority.ALWAYS);
+
+            header.getChildren().add(label);
+        }
+
+        content.getChildren().add(header);
+
+        for(Classroom classroom : classrooms)
+        {
+            Pane track = new Pane();
+            track.getStyleClass().add("cal-track");
+            track.setPrefWidth(0);
+            track.setMinHeight(TRACK_HEIGHT);
+            HBox.setHgrow(track, Priority.ALWAYS);
+
+            for(Booking booking : bookings)
+            {
+                if(!booking.getClassroomId().equals(classroom.getId()))
+                    continue;
+
+                double start = ChronoUnit.MINUTES.between(Constraints.OPENING_TIME, booking.getStartTime()) / OPENING_MINUTES;
+                double length = ChronoUnit.MINUTES.between(booking.getStartTime(), booking.getEndTime()) / OPENING_MINUTES;
+
+                VBox event = createEvent(booking);
+                event.layoutXProperty().bind(track.widthProperty().multiply(start));
+                event.prefWidthProperty().bind(track.widthProperty().multiply(length));
+                event.prefHeightProperty().bind(track.heightProperty());
+                track.getChildren().add(event);
+            }
+
+            HBox row = new HBox(createRoomCell(classroom), track);
+            row.getStyleClass().add("cal-row");
+            content.getChildren().add(row);
+        }
+
+        LocalDateTime now = LocalDateTime.now(clock);
+        LocalTime time = now.toLocalTime();
+        boolean showNow = now.toLocalDate().equals(datePicker.getValue()) && !time.isBefore(Constraints.OPENING_TIME) && time.isBefore(Constraints.CLOSING_TIME);
+
+        rowsBox.getChildren().add(showNow ? new StackPane(content, createNowLine(time)) : content);
+    }
+
+    /**
+     * @brief Disegna la vista settimanale: una griglia con le aule sulle righe e i giorni sulle colonne
+     *
+     * Ogni cella elenca le prenotazioni dell'aula in quel giorno. La colonna di oggi e quelle
+     * dei giorni passati sono evidenziate.
+     *
+     * @param[in] monday        Primo giorno della settimana visualizzata
+     * @param[in] classrooms    Aule da mostrare
+     * @param[in] bookings      Prenotazioni della settimana visualizzata
+     */
+    private void showWeek(LocalDate monday, List<Classroom> classrooms, List<Booking> bookings)
+    {
+        GridPane grid = new GridPane();
+        grid.getStyleClass().add("week-grid");
+        grid.getColumnConstraints().add(new ColumnConstraints(ROOM_COLUMN_WIDTH));
+
+        Label corner = new Label("Aula");
+        corner.getStyleClass().add("week-corner");
+        corner.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+        grid.add(corner, 0, 0);
+
+        LocalDate today = LocalDate.now(clock);
+
+        for(int d = 0; d < WEEK_LENGTH; d++)
+        {
+            LocalDate day = monday.plusDays(d);
+
+            ColumnConstraints column = new ColumnConstraints();
+            column.setMinWidth(0);
+            column.setPrefWidth(DAY_COLUMN_WIDTH);
+            column.setHgrow(Priority.ALWAYS);
+            grid.getColumnConstraints().add(column);
+
+            Label name = new Label(day.format(DAY_NAME));
+            name.getStyleClass().add("week-day-name");
+
+            Label number = new Label(day.format(DAY_NUMBER));
+            number.getStyleClass().add("week-day-number");
+
+            HBox header = new HBox(name, number);
+            header.getStyleClass().add("week-day-header");
+            if(day.equals(today))
+                header.getStyleClass().add("week-today");
+            grid.add(header, d + 1, 0);
+
+            for(int r = 0; r < classrooms.size(); r++)
+            {
+                Classroom classroom = classrooms.get(r);
+
+                VBox cell = new VBox();
+                cell.getStyleClass().add("week-cell");
+                if(day.equals(today))
+                    cell.getStyleClass().add("week-today");
+                else if(day.isBefore(today))
+                    cell.getStyleClass().add("week-past");
+
+                for(Booking booking : bookings)
+                    if(booking.getClassroomId().equals(classroom.getId()) && booking.getDate().equals(day))
+                        cell.getChildren().add(createEvent(booking));
+
+                if(cell.getChildren().isEmpty())
+                {
+                    Label free = new Label("Libera");
+                    free.getStyleClass().add("week-empty");
+                    cell.getChildren().add(free);
+                }
+
+                if(d == 0)
+                    grid.add(createRoomCell(classroom), 0, r + 1);
+                grid.add(cell, d + 1, r + 1);
+            }
+        }
+
+        rowsBox.getChildren().add(grid);
+    }
+
+    /**
+     * @brief Crea la cella con il codice e il nome di un'aula, nella prima colonna del calendario
+     *
+     * @param[in] classroom Aula da mostrare
+     *
+     * @return Cella dell'aula
+     */
+    private VBox createRoomCell(Classroom classroom)
+    {
+        Label code = new Label(classroom.getCode());
+        code.getStyleClass().add("cal-room-code");
+
+        Label name = new Label(classroom.getName());
+        name.getStyleClass().add("cal-room-meta");
+
+        VBox cell = new VBox(code, name);
+        cell.getStyleClass().add("cal-room");
+        cell.setMinWidth(ROOM_COLUMN_WIDTH);
+        cell.setPrefWidth(ROOM_COLUMN_WIDTH);
+        return cell;
+    }
+
+    /**
+     * @brief Crea il riquadro di una prenotazione, con denominazione e orario
+     *
+     * Il colore dipende dal tipo di attività.
+     * Le prenotazioni concluse sono mostrate in grigio.
+     * Al passaggio del mouse mostra tipo, denominazione, data e orario.
+     *
+     * @param[in] booking Prenotazione da mostrare
+     *
+     * @return Riquadro della prenotazione
+     */
+    private VBox createEvent(Booking booking)
+    {
+        String time = booking.getStartTime().format(TIME) + " – " + booking.getEndTime().format(TIME);
+
+        Label title = new Label(booking.getTitle());
+        title.getStyleClass().add("cal-block-title");
+
+        Label meta = new Label(time);
+        meta.getStyleClass().add("cal-block-meta");
+
+        VBox event = new VBox(meta, title);
+        event.setMinWidth(0);
+        event.getStyleClass().addAll("cal-block", booking.isConcluded(LocalDateTime.now(clock)) ? "block-concluded" : "block-" + booking.getType().name().toLowerCase(Locale.ROOT));
+
+        Tooltip.install(event, new Tooltip(booking.getType().getLabel() + " – " + booking.getTitle() + "\n" + booking.getDate().format(DATE) + ", " + time));
+        return event;
+    }
+
+    /**
+     * @brief Crea l'indicatore dell'ora corrente: una linea rossa verticale con l'ora riportata in cima
+     *
+     * L'indicatore è un livello trasparente da sovrapporre alla vista giornaliera. La linea è
+     * posizionata, come le prenotazioni, in proporzione all'ora all'interno della fascia di apertura
+     * e si sposta automaticamente quando la finestra viene ridimensionata. Il livello non intercetta
+     * il mouse, quindi i suggerimenti delle prenotazioni sottostanti restano utilizzabili.
+     *
+     * @param[in] time Ora corrente, compresa nella fascia di apertura
+     *
+     * @return Livello con la linea e l'etichetta dell'ora
+     */
+    private Pane createNowLine(LocalTime time)
+    {
+        double position = ChronoUnit.MINUTES.between(Constraints.OPENING_TIME, time) / OPENING_MINUTES;
+
+        Pane overlay = new Pane();
+        overlay.setMouseTransparent(true);
+        overlay.setMinSize(0, 0);
+        overlay.setPrefSize(0, 0);
+
+        Label badge = new Label(time.format(TIME));
+        badge.getStyleClass().add("cal-now-badge");
+
+        Region line = new Region();
+        line.getStyleClass().add("cal-now-line");
+
+        DoubleBinding x = overlay.widthProperty().subtract(ROOM_COLUMN_WIDTH).multiply(position).add(ROOM_COLUMN_WIDTH);
+
+        line.layoutXProperty().bind(x.subtract(line.widthProperty().divide(2)));
+        line.layoutYProperty().bind(badge.heightProperty());
+        line.prefHeightProperty().bind(overlay.heightProperty().subtract(badge.heightProperty()));
+
+        badge.layoutXProperty().bind(x.subtract(badge.widthProperty().divide(2)));
+
+        overlay.getChildren().addAll(line, badge);
+        return overlay;
     }
 }

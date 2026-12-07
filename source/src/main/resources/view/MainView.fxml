@@ -4,7 +4,6 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.ToggleGroup?>
-<?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
@@ -62,10 +61,6 @@
                             <Label text="Calendario" styleClass="nav-label"/>
                         </HBox>
                     </graphic>
-
-                    <tooltip>
-                        <Tooltip text="Occupazione giornaliera delle aule (Ctrl+1)"/>
-                    </tooltip>
                 </ToggleButton>
 
                 <ToggleButton fx:id="navBookings" styleClass="nav-tab" toggleGroup="$navGroup" contentDisplay="GRAPHIC_ONLY">
@@ -76,10 +71,6 @@
                             <Label fx:id="bookingCount" styleClass="nav-count"/>
                         </HBox>
                     </graphic>
-
-                    <tooltip>
-                        <Tooltip text="Elenco delle prenotazioni (Ctrl+2)"/>
-                    </tooltip>
                 </ToggleButton>
 
                 <Region styleClass="tab-divider"/>
@@ -92,10 +83,6 @@
                             <Label fx:id="classroomCount" styleClass="nav-count"/>
                         </HBox>
                     </graphic>
-
-                    <tooltip>
-                        <Tooltip text="Anagrafica delle aule (Ctrl+3)"/>
-                    </tooltip>
                 </ToggleButton>
 
                 <ToggleButton fx:id="navLecturers" styleClass="nav-tab" toggleGroup="$navGroup" contentDisplay="GRAPHIC_ONLY">
@@ -106,10 +93,6 @@
                             <Label fx:id="lecturerCount" styleClass="nav-count"/>
                         </HBox>
                     </graphic>
-
-                    <tooltip>
-                        <Tooltip text="Anagrafica dei docenti (Ctrl+4)"/>
-                    </tooltip>
                 </ToggleButton>
             </HBox>
         </VBox>

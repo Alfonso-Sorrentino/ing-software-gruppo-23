@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import it.unisa.diem.softeng.group23.controller.Icon?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.group23.controller.CalendarController" styleClass="page">
+    <fx:define>
+        <ToggleGroup fx:id="viewMode"/>
+    </fx:define>
+
+    <HBox styleClass="page-header" alignment="CENTER_LEFT">
+        <VBox spacing="2">
+            <Label text="Calendario" styleClass="page-title"/>
+            <Label text="Consulta l'occupazione delle aule per giorno o per settimana. Le prenotazioni si gestiscono dall'area Prenotazioni." styleClass="page-subtitle"/>
+        </VBox>
+        
+        <Region HBox.hgrow="ALWAYS"/>
+        
+        <HBox styleClass="mode-switch" alignment="CENTER">
+            <ToggleButton fx:id="dayMode" text="Giorno" toggleGroup="$viewMode" selected="true" styleClass="mode-option"/>
+            <ToggleButton fx:id="weekMode" text="Settimana" toggleGroup="$viewMode" styleClass="mode-option"/>
+        </HBox>
+        
+        <HBox styleClass="segmented" alignment="CENTER">
+            <Button styleClass="icon-button, seg-left" onAction="#onPrevious">
+                <graphic>
+                    <Icon name="CHEVRON_LEFT"/>
+                </graphic>
+                
+                <tooltip>
+                    <Tooltip text="Indietro"/>
+                </tooltip>
+            </Button>
+            
+            <DatePicker fx:id="datePicker" styleClass="seg-mid" prefWidth="150"/>
+            
+            <Button styleClass="icon-button, seg-right" onAction="#onNext">
+                <graphic>
+                    <Icon name="CHEVRON_RIGHT"/>
+                </graphic>
+            
+                <tooltip>
+                    <Tooltip text="Avanti"/>
+                </tooltip>
+            </Button>
+        </HBox>
+        
+        <Button text="Oggi" styleClass="soft" onAction="#onToday">
+            <tooltip>
+                <Tooltip text="Torna alla data odierna"/>
+            </tooltip>
+        </Button>
+    </HBox>
+
+    <VBox styleClass="card" VBox.vgrow="ALWAYS">
+        <HBox styleClass="card-header" alignment="CENTER_LEFT">
+            <VBox spacing="3" HBox.hgrow="ALWAYS">
+                <Label fx:id="dayTitle" styleClass="card-title"/>
+                <Label fx:id="summaryLabel" styleClass="card-subtitle"/>
+            </VBox>
+            
+            <HBox styleClass="legend" spacing="12" alignment="CENTER_RIGHT" minWidth="-Infinity">
+                <Label text="Lezione" styleClass="legend-item">
+                    <graphic><Region styleClass="legend-swatch, swatch-lecture"/></graphic>
+                </Label>
+                
+                <Label text="Esame" styleClass="legend-item">
+                    <graphic><Region styleClass="legend-swatch, swatch-exam"/></graphic>
+                </Label>
+                
+                <Label text="Seminario" styleClass="legend-item">
+                    <graphic><Region styleClass="legend-swatch, swatch-seminar"/></graphic>
+                </Label>
+                
+                <Label text="Laboratorio" styleClass="legend-item">
+                    <graphic><Region styleClass="legend-swatch, swatch-lab"/></graphic>
+                </Label>
+                
+                <Label text="Altro" styleClass="legend-item">
+                    <graphic><Region styleClass="legend-swatch, swatch-other"/></graphic>
+                </Label>
+                
+                <Label text="Conclusa" styleClass="legend-item">
+                    <graphic><Region styleClass="legend-swatch, swatch-concluded"/></graphic>
+                </Label>
+            </HBox>
+        </HBox>
+        
+        <ScrollPane styleClass="cal-scroll" fitToWidth="true" VBox.vgrow="ALWAYS">
+            <VBox fx:id="rowsBox" styleClass="cal-rows"/>
+        </ScrollPane>
+    </VBox>
+</VBox>
