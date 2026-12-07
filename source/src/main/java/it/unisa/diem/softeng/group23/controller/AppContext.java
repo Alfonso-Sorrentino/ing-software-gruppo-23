@@ -5,22 +5,23 @@
 
 package it.unisa.diem.softeng.group23.controller;
 
+import it.unisa.diem.softeng.group23.App;
 import it.unisa.diem.softeng.group23.service.ArchiveStore;
 import it.unisa.diem.softeng.group23.service.BookingService;
 import it.unisa.diem.softeng.group23.service.ClassroomService;
 import it.unisa.diem.softeng.group23.service.LecturerService;
 
+import java.nio.file.Path;
 import java.time.Clock;
 
 /**
  * @class AppContext
- * @brief Crea i controller dell'interfaccia fornendo loro i servizi di cui hanno bisogno.
+ * @brief Crea i controller dell'interfaccia fornendo loro i servizi di cui hanno bisogno
  *
- * È creato una sola volta da App all'avvio, dopo il caricamento dell'archivio, e contiene
- * le uniche istanze dell'ArchiveStore e dei servizi. ViewLoader lo usa come fabbrica dei
+ * È creato una sola volta da `App` all'avvio, dopo il caricamento dell'archivio, e contiene
+ * le uniche istanze dell'`ArchiveStore` e dei servizi. `ViewLoader` lo usa come fabbrica dei
  * controller durante il caricamento dei file FXML: in questo modo i controller ricevono le
- * dipendenze dal costruttore invece di crearle da sé, e tutte
- * le viste lavorano sullo stesso archivio.
+ * dipendenze dal costruttore invece di crearle da sé, e tutte le viste lavorano sullo stesso archivio.
  *
  * @see ViewLoader
  * @see App
@@ -31,7 +32,8 @@ public class AppContext
     private final ClassroomService classroomService;    ///< Servizio per la gestione delle aula
     private final LecturerService lecturerService;      ///< Servizio per la gestione dei docenti
     private final BookingService bookingService;        ///< Servizio per la gestione delle prenotazioni
-    private final Clock clock;                          ///< Orologio di riferimento dell'applicazione
+    private final Path archiveLocation;                 ///< Percorso del file di archivio, mostrato nella finestra principale
+    private final Clock clock;                          ///< Riferimento temporale sull'istante corrente
     
     /**
      * @brief Crea il contesto con le istanze condivise dell'applicazione
@@ -40,9 +42,10 @@ public class AppContext
      * @param[in] classroomService  Servizio per la gestione delle aule
      * @param[in] lecturerService   Servizio per la gestione dei docenti
      * @param[in] bookingService    Servizio per la gestione delle prenotazioni
-     * @param[in] clock             Orologio di riferimento dell'applicazione
+     * @param[in] archiveLocation   Percorso del file di archivio, ottenuto da `ArchiveRepository.getLocation()`
+     * @param[in] clock             Riferimento temporale da cui ricavare data e ora correnti
      */
-    public AppContext(ArchiveStore store, ClassroomService classroomService, LecturerService lecturerService, BookingService bookingService, Clock clock)
+    public AppContext(ArchiveStore store, ClassroomService classroomService, LecturerService lecturerService, BookingService bookingService, Path archiveLocation, Clock clock)
     {
         throw new UnsupportedOperationException("Da implementare");
     }

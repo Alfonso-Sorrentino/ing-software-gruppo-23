@@ -5,45 +5,97 @@
 package it.unisa.diem.softeng.group23.controller;
 
 import it.unisa.diem.softeng.group23.model.Lecturer;
+import it.unisa.diem.softeng.group23.service.LecturerService;
 
+import javafx.fxml.FXML;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
 /**
  * @class LecturerController
- * @brief Controller della vista per la gestione dei docenti, fornito di campo di ricerca.
+ * @brief Controller della vista per la gestione dei docenti, fornito di campo di ricerca
  * 
  * Coordina la visualizzazione della tabella dei docenti e la relativa ricerca testuale per nome, 
- * cognome o e-mail. Interagisce con LecturerFormController per le operazioni di inserimento e modifica.
+ * cognome o email. Avvia l'inserimento, la modifica e la cancellazione dei docenti delegando i 
+ * moduli a `LecturerFormController`
+ * 
+ * Dopo un'operazione non aggiorna la tabella da sé: la modifica salvata viene notificata
+ * a `MainController`, che invoca `refresh()` su tutte le aree.
  *
+ * @see LecturerService
  * @see LecturerFormController
  * @see MainController
  */
 public class LecturerController
 {
-    private TableView<Lecturer> table;  ///< Tabella per la visualizzazione dell'elenco dei docenti registrati
-    private TextField searchField;      ///< Campo di testo per il filtraggio e la ricerca dei docenti
+    private final LecturerService lecturerService;      ///< Servizio da cui si leggono, si cercano e si eliminano i docenti
 
+    @FXML private TableView<Lecturer> table;            ///< Tabella per la visualizzazione dell'elenco dei docenti registrati
+    @FXML private TextField searchField;                ///< Campo di testo per il filtraggio e la ricerca dei docenti
+
+
+    /**
+     * @brief Crea il controller con le dipendenze necessarie
+     * @param[in] lecturerService Servizio dei docenti
+     */
+    public LecturerController(LecturerService lecturerService)
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+
+    /*------------------METHODS------------------*/
+
+
+    /**
+     * @brief Prepara la vista dopo il caricamento del file FXML
+     *
+     * Invocato automaticamente da `FXMLLoader`. Imposta il messaggio da mostrare quando
+     * la tabella è vuota, collega a `refresh()` le modifiche del campo di ricerca e mostra
+     * l'elenco iniziale dei docenti.
+     */
+    @FXML
+    public void initialize()
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Ricarica la tabella dei docenti applicando la ricerca corrente
+     *
+     * Invocato da `MainController` dopo ogni modifica salvata dell'archivio e a ogni
+     * modifica del campo di ricerca. 
+     * Con il campo vuoto mostra tutti i docenti altrimenti mostra quelli il cui cognome o 
+     * la cui e-mail contengono il testo inserito, senza distinguere maiuscole e minuscole.
+     */
+    public void refresh()
+    {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 
     /** @brief Apre il modulo di dialogo per l'inserimento di un nuovo docente. */
+    @FXML
     public void onNew()
     {
         throw new UnsupportedOperationException("Da implementare");
     }
 
     /** @brief Apre il modulo di dialogo per la modifica del docente attualmente selezionato nella tabella. */
+    @FXML
     public void onEdit()
     {
         throw new UnsupportedOperationException("Da implementare");
     }
 
     /** @brief Elimina il docente attualmente selezionato previa verifica dei vincoli d'integrità referenziale. */
+    @FXML
     public void onDelete()
     {
         throw new UnsupportedOperationException("Da implementare");
     }
 
     /** @brief Azzera il contenuto del campo di ricerca e ripristina la visualizzazione completa dei docenti. */
+    @FXML
     public void onClearSearch()
     {
         throw new UnsupportedOperationException("Da implementare");
