@@ -30,7 +30,7 @@ import java.time.LocalTime;
 public class BookingRequest
 {
     private final String classoroomId;      ///< Identificativo dell'aula prenotata
-    private final String LecturerId;        ///< Identificativo del docente responsabile
+    private final String lecturerId;        ///< Identificativo del docente responsabile
     private final ActivityType type;        ///< Tipo di attività della prenotazione
     private final String title;             ///< Denominazione dell'attività svolta
     private final LocalDate date;           ///< Data della prenotazione - Della prima occorrenza per prenotazione ricorrente
@@ -79,8 +79,8 @@ public class BookingRequest
 
 
     /**
-     * @brief Restituisce l'identificativo del docente
-     * @return Identificativo del docente
+     * @brief Restituisce l'identificativo dell'aula
+     * @return Identificativo dell'aula
      */
     public String getClassoroomId()
     {
@@ -88,8 +88,8 @@ public class BookingRequest
     }
 
     /**
-     * @brief Restituisce l'identificativo dell'aula
-     * @return Identificativo dell'aula
+     * @brief Restituisce l'identificativo del docente
+     * @return Identificativo del docente
      */
     public String getLecturerId()
     {
