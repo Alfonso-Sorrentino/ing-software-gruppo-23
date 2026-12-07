@@ -28,8 +28,8 @@ public class ReferentialIntegrityException extends AppException
      */
     public ReferentialIntegrityException(int activeBookings)
     {
-        super(null);
-        throw new UnsupportedOperationException("Da implementare");
+        super("Impossibile eliminare: " + (activeBookings == 1 ? "è presente 1 prenotazione attiva" : "sono presenti " + activeBookings + " prenotazioni attive") + ". Cancellarle prima di procedere.");
+        this.activeBookings = activeBookings;
     }
 
 
@@ -42,6 +42,6 @@ public class ReferentialIntegrityException extends AppException
      */
     public int getActiveBookings()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return activeBookings;
     }
 }
