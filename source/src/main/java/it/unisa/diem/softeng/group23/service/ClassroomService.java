@@ -78,7 +78,7 @@ public class ClassroomService
      * 
      * @return Lista delle aule che rispettano tutti i criteri, ordinate per codice, vuota se non ce ne sono
      */
-    public List<Classroom> search(String name, String code, int minCapacity)
+    public List<Classroom> search(String name, String code, Integer minCapacity) throws ValidationException
     {
         throw new UnsupportedOperationException("Da implementare");
     }
