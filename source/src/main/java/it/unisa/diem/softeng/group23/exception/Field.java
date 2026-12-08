@@ -30,8 +30,8 @@ public enum Field
     TYPE,           ///< Tipo di attività
     TITLE,          ///< Denominazione dell'attività
     DATE,           ///< Data della prenotazione. Della prima occorrenza, se ricorrente
-    START,          ///< Ora di inizio
-    END,            ///< Ora di fine
+    START_TIME,     ///< Ora di inizio
+    END_TIME,       ///< Ora di fine
     SERIES_END,     ///< Data di termine della ricorrenza
     GENERAL         ///< Errore non riferito a un campo specifico
 }
