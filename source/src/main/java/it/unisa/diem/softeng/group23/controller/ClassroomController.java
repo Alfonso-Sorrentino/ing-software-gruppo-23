@@ -40,22 +40,22 @@ import java.util.List;
  */
 public class ClassroomController
 {
-    private final ClassroomService classroomService;    ///< Servizio da cui si leggono, si cercano e si eliminano le aule
+    private final ClassroomService classroomService;                ///< Servizio da cui si leggono, si cercano e si eliminano le aule
     
-    @FXML private TableView<Classroom> table;           ///< Tabella per la visualizzazione dell'elenco delle aule registrate
-    @FXML private TextField nameFilter;                 ///< Campo di testo per il filtraggio delle aule in base al nome
-    @FXML private TextField codeFilter;                 ///< Campo di testo per il filtraggio delle aule in base al codice
-    @FXML private TextField minCapacityFilter;          ///< Campo di testo per il filtraggio delle aule in base alla capienza minima
-    @FXML private Label filterError;                    ///< Messaggio di errore sui filtri, nascosto se i filtri sono validi
-    @FXML private Label countLabel;                     ///< Numero di aule mostrate
-    @FXML private Button editButton;                    ///< Pulsante di modifica, abilitato solo con una riga selezionata
-    @FXML private Button deleteButton;                  ///< Pulsante di cancellazione, abilitato solo con una riga selezionata
+    @FXML private TableView<Classroom> table;                       ///< Tabella per la visualizzazione dell'elenco delle aule registrate
+    @FXML private TextField nameFilter;                             ///< Campo di testo per il filtraggio delle aule in base al nome
+    @FXML private TextField codeFilter;                             ///< Campo di testo per il filtraggio delle aule in base al codice
+    @FXML private TextField minCapacityFilter;                      ///< Campo di testo per il filtraggio delle aule in base alla capienza minima
+    @FXML private Label filterError;                                ///< Messaggio di errore sui filtri, nascosto se i filtri sono validi
+    @FXML private Label countLabel;                                 ///< Numero di aule mostrate
+    @FXML private Button editButton;                                ///< Pulsante di modifica, abilitato solo con una riga selezionata
+    @FXML private Button deleteButton;                              ///< Pulsante di cancellazione, abilitato solo con una riga selezionata
 
-    @FXML private TableColumn<Classroom, String> codeColumn;      ///< Colonna del codice
-    @FXML private TableColumn<Classroom, String> nameColumn;      ///< Colonna del nome
-    @FXML private TableColumn<Classroom, String> buildingColumn;  ///< Colonna dell'edificio
-    @FXML private TableColumn<Classroom, String> floorColumn;     ///< Colonna del piano
-    @FXML private TableColumn<Classroom, String> capacityColumn;  ///< Colonna della capienza
+    @FXML private TableColumn<Classroom, String> codeColumn;        ///< Colonna del codice
+    @FXML private TableColumn<Classroom, String> nameColumn;        ///< Colonna del nome
+    @FXML private TableColumn<Classroom, String> buildingColumn;    ///< Colonna dell'edificio
+    @FXML private TableColumn<Classroom, String> floorColumn;       ///< Colonna del piano
+    @FXML private TableColumn<Classroom, String> capacityColumn;    ///< Colonna della capienza
     
 
     /**
@@ -107,6 +107,9 @@ public class ClassroomController
         editButton.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());
         deleteButton.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());
 
+        filterError.visibleProperty().bind(filterError.textProperty().isNotEmpty());
+        filterError.managedProperty().bind(filterError.visibleProperty());
+
         nameFilter.textProperty().addListener((obs, oldValue, newValue) -> refresh());
         codeFilter.textProperty().addListener((obs, oldValue, newValue) -> refresh());
         minCapacityFilter.textProperty().addListener((obs, oldValue, newValue) -> refresh());
@@ -126,37 +129,43 @@ public class ClassroomController
      */
     public void refresh()
     {
-        filterError.setVisible(false);
-        filterError.setManaged(false);
+        filterError.setText("");
 
         String name = nameFilter.getText().trim();
         String code = codeFilter.getText().trim();
 
         Integer minCapacity;
-        try {
+        try
+        {
             minCapacity = parseMinCapacity();
-        } catch (NumberFormatException e) {
-            showFilterError("La capienza minima deve essere un numero intero");
+        }
+        catch(NumberFormatException e)
+        {
+            filterError.setText("La capienza minima deve essere un numero intero");
             return;
         }
 
         boolean filtering = !name.isEmpty() || !code.isEmpty() || minCapacity != null;
         List<Classroom> classrooms;
 
-        if (!filtering) {
+        if(!filtering) 
             classrooms = classroomService.getAll();
-        } else {
-            try {
+        else
+        {
+            try
+            {
                 classrooms = classroomService.search(name, code, minCapacity);
-            } catch (ValidationException e) {
-                showFilterError(e.getErrors().getOrDefault(Field.CAPACITY, e.getMessage()));
+            }
+            catch(ValidationException e)
+            {
+                filterError.setText(e.getErrors().getOrDefault(Field.CAPACITY, e.getMessage()));
                 return;
             }
         }
 
         table.setPlaceholder(new Label(filtering ? "Nessuna aula corrisponde ai criteri di ricerca" : "Nessuna aula registrata: usa «Nuova aula» per inserirne una"));
-
         table.getItems().setAll(classrooms);
+
         countLabel.setText(classrooms.size() + (classrooms.size() == 1 ? " aula" : " aule"));
     }
 
@@ -164,7 +173,7 @@ public class ClassroomController
     @FXML
     public void onNew()
     {
-        ViewLoader.<ClassroomFormController>openModal("ClassroomFormView.fxml", table.getScene().getWindow(), c -> { });
+        ViewLoader.<ClassroomFormController>openModal("ClassroomFormView.fxml", window(), c -> { });
     }
 
     /** @brief Apre il modulo di dialogo per la modifica dell'aula attualmente selezionata nella tabella. */
@@ -172,10 +181,10 @@ public class ClassroomController
     public void onEdit()
     {
         Classroom classroom = table.getSelectionModel().getSelectedItem();
-        if (classroom == null)
+        if(classroom == null)
             return;
 
-        ViewLoader.<ClassroomFormController>openModal("ClassroomFormView.fxml", table.getScene().getWindow(), c -> c.setClassroom(classroom));
+        ViewLoader.<ClassroomFormController>openModal("ClassroomFormView.fxml", window(), c -> c.setClassroom(classroom));
     }
 
     /**
@@ -190,26 +199,27 @@ public class ClassroomController
     public void onDelete()
     {
         Classroom classroom = table.getSelectionModel().getSelectedItem();
-        if (classroom == null)
+        if(classroom == null)
             return;
 
-        Window owner = table.getScene().getWindow();
-
         int active = classroomService.countActiveBookings(classroom.getId());
-        if (active > 0) {
-            Dialogs.error(owner, "L'aula " + classroom.getCode() + " ha "
-                    + (active == 1 ? "1 prenotazione attiva" : active + " prenotazioni attive")
-                    + " e non può essere eliminata. Cancellarle prima di procedere.");
+        if(active > 0)
+        {
+            String errorMessage = "L'aula " + classroom.getCode() + " ha " + (active == 1 ? "1 prenotazione attiva" : active + " prenotazioni attive") + " e non può essere eliminata.";
+            Dialogs.error(window(), errorMessage);
             return;
         }
 
-        if (!Dialogs.confirmDeletion(owner, "Eliminare l'aula " + classroom.getCode() + "? Verranno eliminate anche le sue prenotazioni concluse."))
+        if(!Dialogs.confirmDeletion(window(), "Eliminare l'aula " + classroom.getCode() + "? Verranno eliminate anche le sue prenotazioni concluse."))
             return;
 
-        try {
+        try
+        {
             classroomService.delete(classroom.getId());
-        } catch (AppException e) {
-            Dialogs.error(owner, e.getMessage());
+        }
+        catch(AppException e)
+        {
+            Dialogs.error(window(), e.getMessage());
         }
     }
 
@@ -237,13 +247,11 @@ public class ClassroomController
     }
 
     /**
-     * @brief Mostra un messaggio di errore all'utente relativo alla compilazione non valida dei filtri.
-     * @param[in] message Il messaggio descrittivo dell'errore da visualizzare nell'interfaccia.
+     * @brief Restituisce la finestra principale, proprietaria dei moduli e delle finestre di dialogo
+     * @return Finestra principale
      */
-    private void showFilterError(String message)
+    private Window window()
     {
-        filterError.setText(message);
-        filterError.setVisible(true);
-        filterError.setManaged(true);
+        return table.getScene().getWindow();
     }
 }

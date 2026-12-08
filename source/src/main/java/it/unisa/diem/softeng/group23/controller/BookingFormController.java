@@ -126,6 +126,20 @@ public class BookingFormController
         classroomBox.getItems().setAll(classroomService.getAll());
         lecturerBox.getItems().setAll(lecturerService.getAll());
 
+        classroomBox.setConverter(new StringConverter<Classroom>() {
+            @Override
+            public String toString(Classroom classroom)
+            {
+                return classroom == null ? "" : classroom.getCode() + " – " + classroom.getName();
+            }
+
+            @Override
+            public Classroom fromString(String text)
+            {
+                throw new UnsupportedOperationException("Classroom box is not editable");
+            }
+        });
+
         lecturerBox.setConverter(new StringConverter<Lecturer>() {
             @Override
             public String toString(Lecturer lecturer)

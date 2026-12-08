@@ -5,7 +5,6 @@
 
 package it.unisa.diem.softeng.group23.controller;
 
-import it.unisa.diem.softeng.group23.App;
 import it.unisa.diem.softeng.group23.service.ArchiveStore;
 import it.unisa.diem.softeng.group23.service.BookingService;
 import it.unisa.diem.softeng.group23.service.ClassroomService;
@@ -78,7 +77,7 @@ public class AppContext
             return new CalendarController(classroomService, bookingService, clock);
 
         if(type == BookingController.class)
-            return new BookingController(bookingService, classroomService, lecturerService);
+            return new BookingController(bookingService, classroomService, lecturerService, clock);
 
         if(type == ClassroomController.class)
             return new ClassroomController(classroomService);

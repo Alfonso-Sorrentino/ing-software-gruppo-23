@@ -4,6 +4,7 @@
  */
 package it.unisa.diem.softeng.group23.controller;
 
+import java.time.Clock;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -51,32 +52,33 @@ import javafx.util.StringConverter;
  */
 public class BookingController 
 {
-    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy"); ///< Formato delle date in tabella
-    private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");      ///< Formato degli orari in tabella
-    private static final PseudoClass CONCLUDED = PseudoClass.getPseudoClass("concluded");           ///< Stato CSS delle righe concluse, mostrate in grigio
+    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy");     ///< Formato delle date in tabella
+    private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");          ///< Formato degli orari in tabella
+    private static final PseudoClass CONCLUDED = PseudoClass.getPseudoClass("concluded");                       ///< Stato CSS delle righe concluse, mostrate in grigio
 
-    private final BookingService bookingService;        ///< Servizio da cui si leggono, si filtrano e si eliminano le prenotazioni
-    private final ClassroomService classroomService;    ///< Servizio da cui si leggono le aule proposte nel filtro
-    private final LecturerService lecturerService;      ///< Servizio da cui si leggono i docenti proposti nel filtro
+    private final BookingService bookingService;                    ///< Servizio da cui si leggono, si filtrano e si eliminano le prenotazioni
+    private final ClassroomService classroomService;                ///< Servizio da cui si leggono le aule proposte nel filtro
+    private final LecturerService lecturerService;                  ///< Servizio da cui si leggono i docenti proposti nel filtro
+    private final Clock clock;                                      ///< Riferimento temporale sull'istante corrente
 
-    private Map<String, Classroom> classroomsById = Map.of(); ///< Aule indicizzate per identificativo, per mostrarne il codice in tabella
-    private Map<String, Lecturer> lecturersById = Map.of();   ///< Docenti indicizzati per identificativo, per mostrarne il nome in tabella
-    private boolean updatingFilters;                          ///< Vero mentre il codice modifica i filtri, per non innescare refresh() annidati
+    private Map<String, Classroom> classroomsById = Map.of();       ///< Aule indicizzate per identificativo, per mostrarne il codice in tabella
+    private Map<String, Lecturer> lecturersById = Map.of();         ///< Docenti indicizzati per identificativo, per mostrarne il nome in tabella
+    private boolean updatingFilters;                                ///< Vero mentre il codice modifica i filtri, per non innescare refresh() annidati
 
-    @FXML private TableView<Booking> table;                   ///< Tabella per la visualizzazione dell'elenco delle prenotazioni registrate
-    @FXML private ComboBox<Classroom> classroomFilter;        ///< Menu a discesa per il filtraggio delle prenotazioni in base all'aula selezionata
-    @FXML private ComboBox<Lecturer> lecturerFilter;          ///< Menu a discesa per il filtraggio delle prenotazioni in base al docente selezionato
-    @FXML private Label countLabel;                           ///< Numero di prenotazioni mostrate
-    @FXML private Button deleteButton;                        ///< Pulsante di cancellazione, abilitato solo con una riga selezionata
+    @FXML private TableView<Booking> table;                         ///< Tabella per la visualizzazione dell'elenco delle prenotazioni registrate
+    @FXML private ComboBox<Classroom> classroomFilter;              ///< Menu a discesa per il filtraggio delle prenotazioni in base all'aula selezionata
+    @FXML private ComboBox<Lecturer> lecturerFilter;                ///< Menu a discesa per il filtraggio delle prenotazioni in base al docente selezionato
+    @FXML private Label countLabel;                                 ///< Numero di prenotazioni mostrate
+    @FXML private Button deleteButton;                              ///< Pulsante di cancellazione, abilitato solo con una riga selezionata
 
-    @FXML private TableColumn<Booking, String> dateColumn;      ///< Colonna della data
-    @FXML private TableColumn<Booking, String> startColumn;     ///< Colonna dell'ora di inizio
-    @FXML private TableColumn<Booking, String> endColumn;       ///< Colonna dell'ora di fine
-    @FXML private TableColumn<Booking, String> classroomColumn; ///< Colonna del codice dell'aula
-    @FXML private TableColumn<Booking, String> lecturerColumn;  ///< Colonna del docente responsabile
-    @FXML private TableColumn<Booking, String> typeColumn;      ///< Colonna del tipo di attività
-    @FXML private TableColumn<Booking, String> titleColumn;     ///< Colonna della denominazione
-    @FXML private TableColumn<Booking, String> seriesColumn;    ///< Colonna che indica l'appartenenza a una serie
+    @FXML private TableColumn<Booking, String> dateColumn;          ///< Colonna della data
+    @FXML private TableColumn<Booking, String> startColumn;         ///< Colonna dell'ora di inizio
+    @FXML private TableColumn<Booking, String> endColumn;           ///< Colonna dell'ora di fine
+    @FXML private TableColumn<Booking, String> classroomColumn;     ///< Colonna del codice dell'aula
+    @FXML private TableColumn<Booking, String> lecturerColumn;      ///< Colonna del docente responsabile
+    @FXML private TableColumn<Booking, String> typeColumn;          ///< Colonna del tipo di attività
+    @FXML private TableColumn<Booking, String> titleColumn;         ///< Colonna della denominazione
+    @FXML private TableColumn<Booking, String> seriesColumn;        ///< Colonna che indica l'appartenenza a una serie
 
 
     /**
@@ -85,15 +87,17 @@ public class BookingController
      * @param[in] bookingService    Servizio delle prenotazioni
      * @param[in] classroomService  Servizio delle aule
      * @param[in] lecturerService   Servizio dei docenti
+     * @param[in] clock             Riferimento temporale da cui ricavare data e ora correnti
      */
-    public BookingController(BookingService bookingService, ClassroomService classroomService, LecturerService lecturerService)
+    public BookingController(BookingService bookingService, ClassroomService classroomService, LecturerService lecturerService, Clock clock)
     {
-        if(bookingService == null || classroomService == null || lecturerService == null)
-            throw new IllegalArgumentException("BookingController dependecies cannot be null");
+        if(bookingService == null || classroomService == null || lecturerService == null || clock == null)
+            throw new IllegalArgumentException("BookingController dependencies cannot be null");
 
         this.bookingService = bookingService;
         this.classroomService = classroomService;
         this.lecturerService = lecturerService;
+        this.clock = clock;
     }
 
 
@@ -109,58 +113,33 @@ public class BookingController
     @FXML
     public void initialize()
     {
-        table.setPlaceholder(new Label("Nessuna prenotazione da mostrare"));
-
-        dateColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDate().format(DATE_FORMAT)));
-        startColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getStartTime().format(TIME_FORMAT)));
-        endColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEndTime().format(TIME_FORMAT)));
-        classroomColumn.setCellValueFactory(c -> new SimpleStringProperty(classroomsById.get(c.getValue().getClassroomId()).getCode()));
-        lecturerColumn.setCellValueFactory(c -> new SimpleStringProperty(lecturersById.get(c.getValue().getLecturerId()).getFullName()));
-        typeColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getType().getLabel()));
-        titleColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTitle()));
-        seriesColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().isRecurring() ? "sì" : "no"));
-
-        table.setRowFactory(t ->{
-
-            TableRow<Booking> row = new TableRow<>()
+        classroomFilter.setConverter(new StringConverter<Classroom>()
+        {
+            @Override
+            public String toString(Classroom classroom)
             {
-                @Override
-                protected void updateItem(Booking booking, boolean empty)
-                {
-                    super.updateItem(booking, empty);
-                    pseudoClassStateChanged(CONCLUDED, !empty && booking != null && booking.isConcluded(LocalDateTime.now()));
-                }
-            };
+                return classroom == null ? "" : classroom.getCode() + " – " + classroom.getName();
+            }
 
-            row.setOnMouseClicked(e -> {
-
-                if (e.getClickCount() == 2 && !row.isEmpty())
-                    onEdit();
-            });
-
-            return row;
+            @Override
+            public Classroom fromString(String text)
+            {
+                throw new UnsupportedOperationException("Classroom filter is not editable");
+            }
         });
-
-        table.setOnKeyPressed(e -> {
-
-            if (e.getCode() == KeyCode.DELETE)
-                onDelete();
-        });
-
-        deleteButton.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());
 
         lecturerFilter.setConverter(new StringConverter<Lecturer>()
         {
             @Override
-            public String toString(Lecturer l)
+            public String toString(Lecturer lecturer)
             {
-                return l == null ? "" : l.getFullName();
+                return lecturer == null ? "" : lecturer.getFullName();
             }
 
             @Override
             public Lecturer fromString(String string)
             {
-                return null;
+                throw new UnsupportedOperationException("Lecturer filter is not editable");
             }
         });
 
@@ -185,6 +164,46 @@ public class BookingController
 
             refresh();
         });
+
+        table.setPlaceholder(new Label("Nessuna prenotazione da mostrare"));
+
+        dateColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDate().format(DATE_FORMAT)));
+        startColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getStartTime().format(TIME_FORMAT)));
+        endColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEndTime().format(TIME_FORMAT)));
+        classroomColumn.setCellValueFactory(c -> new SimpleStringProperty(classroomsById.get(c.getValue().getClassroomId()).getCode()));
+        lecturerColumn.setCellValueFactory(c -> new SimpleStringProperty(lecturersById.get(c.getValue().getLecturerId()).getFullName()));
+        typeColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getType().getLabel()));
+        titleColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTitle()));
+        seriesColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().isRecurring() ? "sì" : "no"));
+
+        table.setRowFactory(t ->{
+
+            TableRow<Booking> row = new TableRow<>()
+            {
+                @Override
+                protected void updateItem(Booking booking, boolean empty)
+                {
+                    super.updateItem(booking, empty);
+                    pseudoClassStateChanged(CONCLUDED, !empty && booking != null && booking.isConcluded(LocalDateTime.now(clock)));
+                }
+            };
+
+            row.setOnMouseClicked(e -> {
+
+                if (e.getClickCount() == 2 && !row.isEmpty())
+                    onEdit();
+            });
+
+            return row;
+        });
+
+        table.setOnKeyPressed(e -> {
+
+            if (e.getCode() == KeyCode.DELETE)
+                onDelete();
+        });
+
+        deleteButton.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());
 
         refresh();
     }
@@ -228,7 +247,7 @@ public class BookingController
     @FXML
     public void onNew()
     {
-        ViewLoader.<BookingFormController>openModal("BookingFormView.fxml", table.getScene().getWindow(), c -> { });
+        ViewLoader.<BookingFormController>openModal("BookingFormView.fxml", window(), c -> { });
     }
 
     /**
@@ -244,31 +263,29 @@ public class BookingController
         if (booking == null)
             return;
 
-        Window owner = table.getScene().getWindow();
-
-        if (booking.hasStarted(LocalDateTime.now()))
+        if (booking.hasStarted(LocalDateTime.now(clock)))
         {
-            Dialogs.error(owner, "Prenotazione già iniziata: modifica non consentita");
+            Dialogs.error(window(), "Prenotazione già iniziata: modifica non consentita");
             return;
         }
 
         SeriesChoice scope = SeriesChoice.ONLY_THIS;
         if (booking.isRecurring())
         {
-            scope = Dialogs.chooseSeriesScope(owner, "modifica");
+            scope = Dialogs.chooseSeriesScope(window(), "modifica");
             if (scope == SeriesChoice.CANCEL)
                 return;
         }
 
         SeriesChoice chosen = scope;
-        ViewLoader.<BookingFormController>openModal("BookingFormView.fxml", owner, c -> c.setBooking(booking, chosen));
+        ViewLoader.<BookingFormController>openModal("BookingFormView.fxml", window(), c -> c.setBooking(booking, chosen));
     }
 
     /** @brief Apre la vista di ricerca per individuare le aule disponibili in una determinata fascia oraria */
     @FXML
     public void onFindAvailable()
     {
-        ViewLoader.<AvailabilityController>openModal("AvailabilityView.fxml", table.getScene().getWindow(), c -> { });
+        ViewLoader.<AvailabilityController>openModal("AvailabilityView.fxml", window(), c -> { });
     }
 
     /** @brief Rimuove i filtri di selezione per aula e docente, ripristinando la visualizzazione completa delle prenotazioni */
@@ -295,11 +312,9 @@ public class BookingController
         if (booking == null)
             return;
 
-        Window owner = table.getScene().getWindow();
-
-        if (booking.hasStarted(LocalDateTime.now()))
+        if (booking.hasStarted(LocalDateTime.now(clock)))
         {
-            Dialogs.error(owner, "Prenotazione già iniziata: cancellazione non consentita");
+            Dialogs.error(window(), "Prenotazione già iniziata: cancellazione non consentita");
             return;
         }
 
@@ -307,12 +322,12 @@ public class BookingController
         {
             if (!booking.isRecurring())
             {
-                if (Dialogs.confirmDeletion(owner, "Cancellare la prenotazione?"))
+                if (Dialogs.confirmDeletion(window(), "Cancellare la prenotazione?"))
                     bookingService.delete(booking.getId());
                 return;
             }
 
-            SeriesChoice scope = Dialogs.chooseSeriesScope(owner, "cancellazione");
+            SeriesChoice scope = Dialogs.chooseSeriesScope(window(), "cancellazione");
 
             if (scope == SeriesChoice.ONLY_THIS)
             {
@@ -324,13 +339,22 @@ public class BookingController
 
                 if (count <= 1)
                     bookingService.delete(booking.getId());
-                else if (Dialogs.confirmDeletion(owner, "Verranno cancellate " + count + " occorrenze"))
+                else if (Dialogs.confirmDeletion(window(), "Verranno cancellate " + count + " occorrenze"))
                     bookingService.deleteFollowing(booking.getId());
             }
         }
         catch (AppException e)
         {
-            Dialogs.error(owner, e.getMessage());
+            Dialogs.error(window(), e.getMessage());
         }
+    }
+
+    /**
+     * @brief Restituisce la finestra principale, proprietaria dei moduli e delle finestre di dialogo
+     * @return Finestra principale
+     */
+    private Window window()
+    {
+        return table.getScene().getWindow();
     }
 }

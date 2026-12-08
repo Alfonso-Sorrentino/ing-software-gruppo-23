@@ -30,6 +30,7 @@ import java.util.EnumMap;
 import java.util.Map;
 
 /**
+ * @class AvailabilityController
  * @brief Controller del modulo "Cerca aule disponibili"
  *
  * È una finestra di dialogo aperta da `BookingController`.
@@ -164,20 +165,17 @@ public class AvailabilityController
         if(endTime == null)
             errors.put(Field.END_TIME, "Scegliere l'ora di fine");
 
-        if(!errors.isEmpty())
-        {
-            showErrors(errors);
-            return;
-        }
-
         try
         {
+            if(!errors.isEmpty())
+                throw new ValidationException(errors);
+
             table.getItems().setAll(bookingService.findAvailableClassrooms(date, startTime, endTime));
             table.setPlaceholder(new Label("Nessuna aula libera nella fascia indicata"));
         }
         catch(ValidationException e)
         {
-            showErrors(e.getErrors());
+            showErrors(e);
         }
     }
 
@@ -218,19 +216,18 @@ public class AvailabilityController
      * Un errore non riferito a data, inizio o fine è mostrato in una finestra di dialogo,
      * perché il modulo non ha un'etichetta per gli errori generali.
      *
-     * @param[in] errors Messaggio di errore associato a ciascun campo
+     * @param[in] e Eccezione con gli errori da mostrare
      */
-    private void showErrors(Map<Field, String> errors)
+    private void showErrors(ValidationException e)
     {
-        for(Map.Entry<Field, String> entry : errors.entrySet())
-        {
-            Label label = errorLabels.get(entry.getKey());
-
+        e.getErrors().forEach((field, text) -> {
+            Label label = errorLabels.get(field);
+    
             if(label != null)
-                label.setText(entry.getValue());
+                label.setText(text);
             else
-                Dialogs.error(window(), entry.getValue());
-        }
+                Dialogs.error(window(), text);
+        });
     }
 
     /** @brief Nasconde tutte le etichette di errore */

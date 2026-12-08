@@ -12,6 +12,7 @@ import it.unisa.diem.softeng.group23.service.LecturerService;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
@@ -37,16 +38,18 @@ import javafx.stage.Window;
  */
 public class LecturerController
 {
-    private final LecturerService lecturerService;      ///< Servizio da cui si leggono, si cercano e si eliminano i docenti
+    private final LecturerService lecturerService;                  ///< Servizio da cui si leggono, si cercano e si eliminano i docenti
 
-    @FXML private TableView<Lecturer> table;            ///< Tabella per la visualizzazione dell'elenco dei docenti registrati
-    @FXML private TextField searchField;                ///< Campo di testo per il filtraggio e la ricerca dei docenti
-    @FXML private Label countLabel;                     ///< Numero di docenti mostrati
-
+    @FXML private TextField searchField;                            ///< Campo di testo per il filtraggio e la ricerca dei docenti
+    @FXML private Label countLabel;                                 ///< Numero di docenti mostrati
+    @FXML private Button editButton;                                ///< Pulsante di modifica
+    @FXML private Button deleteButton;                              ///< Pulsante di cancellazione
     
+    @FXML private TableView<Lecturer> table;                        ///< Tabella per la visualizzazione dell'elenco dei docenti registrati
     @FXML private TableColumn<Lecturer, String> lastNameColumn;     ///< Colonna del cognome
     @FXML private TableColumn<Lecturer, String> firstNameColumn;    ///< Colonna del nome
     @FXML private TableColumn<Lecturer, String> emailColumn;        ///< Colonna dell'e-mail 
+
 
     /**
      * @brief Crea il controller con le dipendenze necessarie
@@ -94,6 +97,9 @@ public class LecturerController
                 onDelete();
         });
 
+        editButton.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());
+        deleteButton.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());
+        
         searchField.textProperty().addListener((obs, oldText, newText) -> refresh());
 
         refresh();
@@ -118,7 +124,7 @@ public class LecturerController
     @FXML
     public void onNew()
     {
-        ViewLoader.<LecturerFormController>openModal("LecturerFormView.fxml", table.getScene().getWindow(), c -> { });
+        ViewLoader.<LecturerFormController>openModal("LecturerFormView.fxml", window(), c -> { });
     }
 
     /** @brief Apre il modulo di dialogo per la modifica del docente attualmente selezionato nella tabella. */
@@ -129,10 +135,16 @@ public class LecturerController
         if(lecturer == null)
             return;
 
-        ViewLoader.<LecturerFormController>openModal("LecturerFormView.fxml", table.getScene().getWindow(), c -> c.setLecturer(lecturer));
+        ViewLoader.<LecturerFormController>openModal("LecturerFormView.fxml", window(), c -> c.setLecturer(lecturer));
     }
 
-    /** @brief Elimina il docente attualmente selezionato previa verifica dei vincoli d'integrità referenziale. */
+    /** @brief Elimina il docente attualmente selezionato previa verifica dei vincoli d'integrità referenziale
+     * 
+     * Se il docente ha prenotazioni attive la cancellazione è rifiutata con un messaggio che ne
+     * indica il numero. Altrimenti chiede conferma e, se l'operatore conferma, elimina il docente
+     * insieme alle sue prenotazioni concluse. Gli errori del servizio sono mostrati in una
+     * finestra di dialogo.
+     */
     @FXML
     public void onDelete()
     {
@@ -140,9 +152,15 @@ public class LecturerController
         if(lecturer == null)
             return;
 
-        Window owner = table.getScene().getWindow();
+        int active = lecturerService.countActiveBookings(lecturer.getId());
+        if(active > 0)
+        {
+            String errorMessage = "Il docente " + lecturer.getFullName() + " ha " + (active == 1 ? "1 prenotazione attiva" : active + " prenotazioni attive") + " e non può essere eliminato.";
+            Dialogs.error(window(), errorMessage);
+            return;
+        }
 
-        if(!Dialogs.confirmDeletion(owner, "Cancellare il docente " + lecturer.getFullName() + "?"))
+        if(!Dialogs.confirmDeletion(window(), "Eliminare il docente " + lecturer.getFullName() + "?"))
             return;
 
         try
@@ -151,7 +169,7 @@ public class LecturerController
         }
         catch(AppException e)
         {
-            Dialogs.error(owner, e.getMessage());
+            Dialogs.error(window(), e.getMessage());
         }
     }
 
@@ -160,5 +178,14 @@ public class LecturerController
     public void onClearSearch()
     {
         searchField.clear();
+    }
+
+    /**
+     * @brief Restituisce la finestra del modulo, proprietaria delle finestre di dialogo
+     * @return Finestra del modulo
+     */
+    private Window window()
+    {
+        return table.getScene().getWindow();
     }
 }

@@ -21,7 +21,7 @@
         </StackPane>
 
         <VBox spacing="3">
-            <Label text="Nuova prenotazione" styleClass="form-title"/>
+            <Label fx:id="formTitle" text="Nuova prenotazione" styleClass="form-title"/>
             <Label text="Tutti i campi sono obbligatori. Dal lunedì al sabato, dalle 08:00 alle 20:00, a passi di 30 minuti." styleClass="form-subtitle" wrapText="true"/>
         </VBox>
     </HBox>
@@ -98,6 +98,6 @@
         <Label text="Invio per confermare · Esc per annullare" styleClass="hint"/>
         <Region HBox.hgrow="ALWAYS"/>
         <Button text="Annulla" cancelButton="true" styleClass="soft" onAction="#onCancel"/>
-        <Button text="Conferma prenotazione" defaultButton="true" onAction="#onConfirm"/>
+        <Button fx:id="confirmButton" text="Conferma prenotazione" defaultButton="true" onAction="#onConfirm"/>
     </HBox>
 </VBox>

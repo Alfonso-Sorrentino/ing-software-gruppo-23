@@ -11,13 +11,14 @@ import it.unisa.diem.softeng.group23.exception.ValidationException;
 import it.unisa.diem.softeng.group23.input.LecturerInput;
 import it.unisa.diem.softeng.group23.model.Lecturer;
 import it.unisa.diem.softeng.group23.service.LecturerService;
+
+import java.util.Map;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
-import java.util.EnumMap;
-import java.util.Map;
+import javafx.stage.Window;
 
 
 /**
@@ -40,9 +41,9 @@ public class LecturerFormController
     
     private final LecturerService lecturerService;  ///< Servizio usato per inserire e modificare i docenti. */
     private Map<Field, Label> errorLabels;          ///< Etichette di errore mostrate sotto i campi, associate al campo a cui si riferiscono. */
-    private Lecturer editing;                       ///< Docente in modifica; null se il modulo è in modalità di inserimento. */
+    private Lecturer editing;                       ///< Docente in modifica. Vale null se il modulo è in modalità di inserimento. */
 
-    @FXML private Label titleLabel;                 ///< Titolo del modulo (Nuovo docente / Modifica docente)
+    @FXML private Label titleLabel;                 ///< Titolo del modulo
     @FXML private TextField emailField;             ///< Campo dell'e-mail istituzionale
     @FXML private TextField firstNameField;         ///< Campo del nome
     @FXML private TextField lastNameField;          ///< Campo del cognome
@@ -53,8 +54,7 @@ public class LecturerFormController
     @FXML private Label generalError;               ///< Etichetta per gli errori non legati a un singolo campo
 
     /**
-     * @brief Crea il controller con le dipendenze necessarie, è invocato da AppContext.
-     *
+     * @brief Crea il controller con le dipendenze necessarie
      * @param[in] lecturerService Servizio dei docenti
      */
     public LecturerFormController(LecturerService lecturerService)
@@ -69,26 +69,28 @@ public class LecturerFormController
      * @brief Prepara il modulo dopo il caricamento del file FXML
      *
      * Invocato automaticamente da FXMLLoader. Associa a ogni campo la relativa etichetta di
-     * errore, recuperata tramite fx:id, e le nasconde. Il modulo parte in modalità di
-     * inserimento con i campi vuoti.
+     * errore e la collega al proprio testo, così che sia visibile solo quando contiene un messaggio.
+     * Il modulo parte in modalità di inserimento con i campi vuoti.
      */
     @FXML
     public void initialize()
     {
         titleLabel.setText("Nuovo docente");
 
-        errorLabels = new EnumMap<>(Field.class);
-        errorLabels.put(Field.EMAIL, emailError);
-        errorLabels.put(Field.FIRST_NAME, firstNameError);
-        errorLabels.put(Field.LAST_NAME, lastNameError);
-        errorLabels.put(Field.GENERAL, generalError);
+         errorLabels = Map.of(
+            Field.EMAIL,      emailError,
+            Field.FIRST_NAME, firstNameError,
+            Field.LAST_NAME,  lastNameError,
+            Field.GENERAL,    generalError
+        );
 
-        for (Label label : errorLabels.values())
+        for(Label label : errorLabels.values())
         {
             label.visibleProperty().bind(label.textProperty().isNotEmpty());
             label.managedProperty().bind(label.visibleProperty());
-            label.setText("");
-        }    
+        }
+
+        clearErrors();
     }
 
     /**
@@ -123,6 +125,8 @@ public class LecturerFormController
     @FXML
     public void onSave()
     {
+        clearErrors();
+
         try
         {
             LecturerInput input = buildInput();
@@ -132,7 +136,7 @@ public class LecturerFormController
             else
                 lecturerService.update(editing.getId(), input);
 
-            ((Stage) emailField.getScene().getWindow()).close();
+            onCancel();
         }
         catch (ValidationException e)
         {
@@ -140,49 +144,58 @@ public class LecturerFormController
         }
         catch (AppException e)
         {
-            Dialogs.error(emailField.getScene().getWindow(), e.getMessage());
+            Dialogs.error(window(), e.getMessage());
         }
     }
 
     /**
      * @brief Chiude il modulo senza salvare
-     *
      * L'archivio non viene modificato.
      */
     @FXML
     public void onCancel()
     {
-        ((Stage) emailField.getScene().getWindow()).close();
+        ((Stage) window()).close();
     }
 
     /**
      * @brief Crea l'input del docente dai campi del modulo.
      *
      * I campi sono tutti testuali, quindi non serve alcuna conversione: i testi sono passati
-     * così come sono inseriti e la loro verifica spetta a LecturerValidator.
+     * così come sono inseriti e la loro verifica spetta a `LecturerValidator`.
      *
-     * @return L'input con i dati del modulo.
+     * @return Input con i dati del modulo.
      */
-    private LecturerInput buildInput() {
+    private LecturerInput buildInput()
+    {
         return new LecturerInput(emailField.getText(), firstNameField.getText(), lastNameField.getText());
     }
 
     /**
-     * @brief Mostra gli errori di validazione sotto i campi interessati.
+     * @brief Mostra gli errori di validazione sotto i campi interessati
      *
-     * Nasconde prima gli errori mostrati in precedenza, poi visualizza il messaggio di ogni
-     * campo presente nell'eccezione.
+     * Gli errori con chiave `Field.GENERAL`, o riferiti a campi che il modulo non contiene,
+     * sono mostrati nell'etichetta in fondo al modulo.
      *
-     * @param[in] e Eccezione con gli errori da mostrare; non null.
+     * @param[in] e Eccezione con gli errori da mostrare
      */
-    private void showErrors(ValidationException e) {
-        errorLabels.values().forEach(label -> label.setText(""));
+    private void showErrors(ValidationException e)
+    {
+        e.getErrors().forEach((field, text) -> errorLabels.getOrDefault(field, generalError).setText(text));
+    }
 
-        for(Map.Entry<Field, String> entry : e.getErrors().entrySet())
-        {
-            Label label = errorLabels.get(entry.getKey());
-            if(label != null)
-                label.setText(entry.getValue());
-        }
+    /** @brief Nasconde tutte le etichette di errore */
+    private void clearErrors()
+    {
+        errorLabels.values().forEach(label -> label.setText(""));
+    }
+
+    /**
+     * @brief Restituisce la finestra del modulo, proprietaria delle finestre di dialogo
+     * @return Finestra del modulo
+     */
+    private Window window()
+    {
+        return emailField.getScene().getWindow();
     }
 }
