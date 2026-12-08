@@ -5,6 +5,7 @@
 
 package it.unisa.diem.softeng.group23.controller;
 
+import it.unisa.diem.softeng.group23.exception.AppException;
 import it.unisa.diem.softeng.group23.exception.Field;
 import it.unisa.diem.softeng.group23.exception.ValidationException;
 import it.unisa.diem.softeng.group23.input.LecturerInput;
@@ -13,7 +14,9 @@ import it.unisa.diem.softeng.group23.service.LecturerService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 
+import java.util.EnumMap;
 import java.util.Map;
 
 
@@ -32,22 +35,34 @@ import java.util.Map;
  * @see LecturerService
  * @see LecturerService
  */
-public class LecturerFormController {
-
-    @FXML
-    private TextField[] fields;                     ///< Campi del modulo, nell'ordine: [0] e-mail, [1] nome, [2] cognome. */
-
+public class LecturerFormController
+{
+    
     private final LecturerService lecturerService;  ///< Servizio usato per inserire e modificare i docenti. */
     private Map<Field, Label> errorLabels;          ///< Etichette di errore mostrate sotto i campi, associate al campo a cui si riferiscono. */
     private Lecturer editing;                       ///< Docente in modifica; null se il modulo è in modalità di inserimento. */
+
+    @FXML private Label titleLabel;                 ///< Titolo del modulo (Nuovo docente / Modifica docente)
+    @FXML private TextField emailField;             ///< Campo dell'e-mail istituzionale
+    @FXML private TextField firstNameField;         ///< Campo del nome
+    @FXML private TextField lastNameField;          ///< Campo del cognome
+
+    @FXML private Label emailError;                 ///< Etichetta di errore dell'e-mail
+    @FXML private Label firstNameError;             ///< Etichetta di errore del nome
+    @FXML private Label lastNameError;              ///< Etichetta di errore del cognome
+    @FXML private Label generalError;               ///< Etichetta per gli errori non legati a un singolo campo
 
     /**
      * @brief Crea il controller con le dipendenze necessarie, è invocato da AppContext.
      *
      * @param[in] lecturerService Servizio dei docenti
      */
-    public LecturerFormController(LecturerService lecturerService) {
-        throw new UnsupportedOperationException("Da implementare");
+    public LecturerFormController(LecturerService lecturerService)
+    {
+        if(lecturerService == null)
+            throw new IllegalArgumentException("LecturerFormController dependencies cannot be null");   
+    
+        this.lecturerService = lecturerService;
     }
 
     /**
@@ -58,8 +73,22 @@ public class LecturerFormController {
      * inserimento con i campi vuoti.
      */
     @FXML
-    public void initialize() {
-        throw new UnsupportedOperationException("Da implementare");
+    public void initialize()
+    {
+        titleLabel.setText("Nuovo docente");
+
+        errorLabels = new EnumMap<>(Field.class);
+        errorLabels.put(Field.EMAIL, emailError);
+        errorLabels.put(Field.FIRST_NAME, firstNameError);
+        errorLabels.put(Field.LAST_NAME, lastNameError);
+        errorLabels.put(Field.GENERAL, generalError);
+
+        for (Label label : errorLabels.values())
+        {
+            label.visibleProperty().bind(label.textProperty().isNotEmpty());
+            label.managedProperty().bind(label.visibleProperty());
+            label.setText("");
+        }    
     }
 
     /**
@@ -71,8 +100,14 @@ public class LecturerFormController {
      *
      * @param[in] lecturer Docente da modificare
      */
-    public void setLecturer(Lecturer lecturer) {
-        throw new UnsupportedOperationException("Da implementare");
+    public void setLecturer(Lecturer lecturer)
+    {
+        editing = lecturer;
+
+        titleLabel.setText("Modifica docente");
+        emailField.setText(lecturer.getEmail());
+        firstNameField.setText(lecturer.getFirstName());
+        lastNameField.setText(lecturer.getLastName());
     }
 
     /**
@@ -86,8 +121,27 @@ public class LecturerFormController {
      * mostra l'errore con Dialogs.showException() e lascia il modulo aperto con i dati inseriti.
      */
     @FXML
-    public void onSave() {
-        throw new UnsupportedOperationException("Da implementare");
+    public void onSave()
+    {
+        try
+        {
+            LecturerInput input = buildInput();
+
+            if(editing == null)
+                lecturerService.add(input);
+            else
+                lecturerService.update(editing.getId(), input);
+
+            ((Stage) emailField.getScene().getWindow()).close();
+        }
+        catch (ValidationException e)
+        {
+            showErrors(e);
+        }
+        catch (AppException e)
+        {
+            Dialogs.error(emailField.getScene().getWindow(), e.getMessage());
+        }
     }
 
     /**
@@ -96,8 +150,9 @@ public class LecturerFormController {
      * L'archivio non viene modificato.
      */
     @FXML
-    public void onCancel() {
-        throw new UnsupportedOperationException("Da implementare");
+    public void onCancel()
+    {
+        ((Stage) emailField.getScene().getWindow()).close();
     }
 
     /**
@@ -109,7 +164,7 @@ public class LecturerFormController {
      * @return L'input con i dati del modulo.
      */
     private LecturerInput buildInput() {
-        throw new UnsupportedOperationException("Da implementare");
+        return new LecturerInput(emailField.getText(), firstNameField.getText(), lastNameField.getText());
     }
 
     /**
@@ -121,6 +176,13 @@ public class LecturerFormController {
      * @param[in] e Eccezione con gli errori da mostrare; non null.
      */
     private void showErrors(ValidationException e) {
-        throw new UnsupportedOperationException("Da implementare");
+        errorLabels.values().forEach(label -> label.setText(""));
+
+        for(Map.Entry<Field, String> entry : e.getErrors().entrySet())
+        {
+            Label label = errorLabels.get(entry.getKey());
+            if(label != null)
+                label.setText(entry.getValue());
+        }
     }
 }
