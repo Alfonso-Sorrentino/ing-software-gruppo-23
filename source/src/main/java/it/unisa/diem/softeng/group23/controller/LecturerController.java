@@ -4,12 +4,21 @@
  */
 package it.unisa.diem.softeng.group23.controller;
 
+import java.util.List;
+
+import it.unisa.diem.softeng.group23.exception.AppException;
 import it.unisa.diem.softeng.group23.model.Lecturer;
 import it.unisa.diem.softeng.group23.service.LecturerService;
 
+import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.stage.Window;
 
 /**
  * @class LecturerController
@@ -32,7 +41,12 @@ public class LecturerController
 
     @FXML private TableView<Lecturer> table;            ///< Tabella per la visualizzazione dell'elenco dei docenti registrati
     @FXML private TextField searchField;                ///< Campo di testo per il filtraggio e la ricerca dei docenti
+    @FXML private Label countLabel;                     ///< Numero di docenti mostrati
 
+    
+    @FXML private TableColumn<Lecturer, String> lastNameColumn;     ///< Colonna del cognome
+    @FXML private TableColumn<Lecturer, String> firstNameColumn;    ///< Colonna del nome
+    @FXML private TableColumn<Lecturer, String> emailColumn;        ///< Colonna dell'e-mail 
 
     /**
      * @brief Crea il controller con le dipendenze necessarie
@@ -40,7 +54,10 @@ public class LecturerController
      */
     public LecturerController(LecturerService lecturerService)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        if(lecturerService == null)
+            throw new IllegalArgumentException("LecturerController dependencies cannot be null");
+
+        this.lecturerService = lecturerService;
     }
 
 
@@ -57,7 +74,29 @@ public class LecturerController
     @FXML
     public void initialize()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        table.setPlaceholder(new Label("Nessun docente da mostrare"));
+
+        lastNameColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getLastName()));
+        firstNameColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getFirstName()));
+        emailColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEmail()));
+
+        table.setRowFactory(t -> {
+            TableRow<Lecturer> row = new TableRow<>();
+            row.setOnMouseClicked(e -> {
+                if(e.getClickCount() == 2 && !row.isEmpty())
+                    onEdit();
+            });
+            return row;
+        });
+
+        table.setOnKeyPressed(e -> {
+            if(e.getCode() == KeyCode.DELETE)
+                onDelete();
+        });
+
+        searchField.textProperty().addListener((obs, oldText, newText) -> refresh());
+
+        refresh();
     }
 
     /**
@@ -70,34 +109,56 @@ public class LecturerController
      */
     public void refresh()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        List<Lecturer> lecturers = lecturerService.search(searchField.getText());
+        table.getItems().setAll(lecturers);
+        countLabel.setText(lecturers.size() + (lecturers.size() == 1 ? " docente" : " docenti"));
     }
 
     /** @brief Apre il modulo di dialogo per l'inserimento di un nuovo docente. */
     @FXML
     public void onNew()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        ViewLoader.<LecturerFormController>openModal("LecturerFormView.fxml", table.getScene().getWindow(), c -> { });
     }
 
     /** @brief Apre il modulo di dialogo per la modifica del docente attualmente selezionato nella tabella. */
     @FXML
     public void onEdit()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        Lecturer lecturer = table.getSelectionModel().getSelectedItem();
+        if(lecturer == null)
+            return;
+
+        ViewLoader.<LecturerFormController>openModal("LecturerFormView.fxml", table.getScene().getWindow(), c -> c.setLecturer(lecturer));
     }
 
     /** @brief Elimina il docente attualmente selezionato previa verifica dei vincoli d'integrità referenziale. */
     @FXML
     public void onDelete()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        Lecturer lecturer = table.getSelectionModel().getSelectedItem();
+        if(lecturer == null)
+            return;
+
+        Window owner = table.getScene().getWindow();
+
+        if(!Dialogs.confirmDeletion(owner, "Cancellare il docente " + lecturer.getFullName() + "?"))
+            return;
+
+        try
+        {
+            lecturerService.delete(lecturer.getId());
+        }
+        catch(AppException e)
+        {
+            Dialogs.error(owner, e.getMessage());
+        }
     }
 
     /** @brief Azzera il contenuto del campo di ricerca e ripristina la visualizzazione completa dei docenti. */
     @FXML
     public void onClearSearch()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        searchField.clear();
     }
 }
