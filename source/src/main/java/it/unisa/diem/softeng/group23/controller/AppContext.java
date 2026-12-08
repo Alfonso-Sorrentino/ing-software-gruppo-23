@@ -29,7 +29,7 @@ import java.time.Clock;
 public class AppContext
 {
     private final ArchiveStore store;                   ///< Archivio dei dati dell'applicazione  
-    private final ClassroomService classroomService;    ///< Servizio per la gestione delle aula
+    private final ClassroomService classroomService;    ///< Servizio per la gestione delle aule
     private final LecturerService lecturerService;      ///< Servizio per la gestione dei docenti
     private final BookingService bookingService;        ///< Servizio per la gestione delle prenotazioni
     private final Path archiveLocation;                 ///< Percorso del file di archivio, mostrato nella finestra principale
@@ -48,7 +48,7 @@ public class AppContext
     public AppContext(ArchiveStore store, ClassroomService classroomService, LecturerService lecturerService, BookingService bookingService, Path archiveLocation, Clock clock)
     {
         if(store == null || classroomService == null || lecturerService == null || bookingService == null || archiveLocation == null || clock == null)
-            throw new IllegalArgumentException("App Exception dependencies cannot be null");
+            throw new IllegalArgumentException("App Context dependencies cannot be null");
 
         this.store = store;
         this.classroomService = classroomService;
@@ -86,7 +86,7 @@ public class AppContext
         if(type == LecturerController.class)
             return new LecturerController(lecturerService);
 
-         if(type == BookingFormController.class)
+        if(type == BookingFormController.class)
             return new BookingFormController(bookingService, classroomService, lecturerService);
 
         if(type == ClassroomFormController.class)

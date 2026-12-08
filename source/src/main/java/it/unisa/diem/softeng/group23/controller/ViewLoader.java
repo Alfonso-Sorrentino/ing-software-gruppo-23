@@ -46,7 +46,7 @@ public final class ViewLoader
 
 
     /**
-     * @brief Carica una vista FXML e crea il relativo controller tramite il contesto
+     * @brief Carica una vista FXML, memorizza il contesto e crea il controller richiesto
      *
      * @param[in] fxml    Percorso della risorsa FXML da caricare, relativo alla cartella delle viste
      * @param[in] context Contesto da cui creare i controller
@@ -73,7 +73,7 @@ public final class ViewLoader
         }
         catch(IOException e)
         {
-            throw new UncheckedIOException("Error into view fetching: " + fxml, e);
+            throw new UncheckedIOException("Cannot load view: " + fxml, e);
         }
 
         return loader;
@@ -82,7 +82,7 @@ public final class ViewLoader
     /**
      * @brief Apre una vista FXML in una finestra modale
      *
-     * La finestra blocca quella proprietaria finché non viene chiusa e ne riceve il foglio di stile.
+     * La finestra blocca quella proprietaria finché non viene chiusa.
      * Il metodo restituisce il controllo solo dopo la chiusura.
      * 
      * @tparam T Tipo del controller della vista

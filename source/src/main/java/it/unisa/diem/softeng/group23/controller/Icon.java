@@ -14,7 +14,7 @@ import javafx.scene.shape.SVGPath;
  * @class Icon
  * @brief Componente riutilizzabile che disegna un'icona scelta per nome
  *
- * Le icone sono disegnate come forme vettoriali, su una griglia di 24×24 unità e scalati alla
+ * Le icone sono disegnate come forme vettoriali, su una griglia di 24×24 unità e scalate alla
  * dimensione richiesta, quindi non richiedono file immagine tra le risorse. 
  * Il colore e lo spessore del tratto sono definiti nel foglio di stile.
  */
@@ -33,7 +33,9 @@ public class Icon extends StackPane
         TIMELINE       ("M3 3 V21 M7 6 H15 M10 12 H20 M7 18 H13"),
         BUILDING       ("M4 21 V3 H14 V21 M14 9 H20 V21 M2 21 H22 M7 7 H11 M7 11 H11 M7 15 H11"),
         USERS          ("M9 4 A3.5 3.5 0 1 1 9 11 A3.5 3.5 0 1 1 9 4 Z " + "M2 20 C2 16 5 14 9 14 C13 14 16 16 16 20 " + "M16 4.5 A3 3 0 0 1 16 10.5 M18 14.5 C20.5 15 22 17 22 20"),
-        FILE           ("M6 3 H14 L19 8 V21 H6 Z M14 3 V8 H19");
+        FILE           ("M6 3 H14 L19 8 V21 H6 Z M14 3 V8 H19"),
+        ALERT          ("M12 3 L22 20 H2 Z M12 9 V14 M12 17 V17.01"),
+        HELP           ("M12 3 A9 9 0 1 1 12 21 A9 9 0 1 1 12 3 Z " + "M9.5 9.5 C9.5 7 14.5 7 14.5 9.5 C14.5 11.5 12 11.5 12 14 M12 17 V17.01");
 
         private final String path;
 
@@ -57,7 +59,7 @@ public class Icon extends StackPane
      */
     public Icon()
     {
-        getStyleClass().add("icon");
+        glyph.getStyleClass().add("icon");
         getChildren().add(holder);
         setSize(DEFAULT_SIZE);
     }
@@ -90,7 +92,7 @@ public class Icon extends StackPane
 
     /**
      * @brief Imposta l'icona da mostrare e la ridisegna
-     * @param name Nome di una delle icone previste dal componente
+     * @param[in] name Nome di una delle icone previste dal componente
      */
     public void setName(String name)
     {
@@ -103,7 +105,7 @@ public class Icon extends StackPane
 
     /**
      * @brief Imposta il lato dell'icona e la ridimensiona mantenendo le proporzioni
-     * @param size Lato dell'icona in pixel
+     * @param[in] size Lato dell'icona in pixel
      */
     public void setSize(double size)
     {

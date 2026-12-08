@@ -74,7 +74,7 @@ public class MainController implements ArchiveListener
     
     @FXML private Node calendarTab;                                 ///< Pannello dell'area Calendario
     @FXML private Node bookingTab;                                  ///< Pannello dell'area Prenotazioni
-    @FXML private Node classroomTab;                                ///< Pannello dall'area Aule
+    @FXML private Node classroomTab;                                ///< Pannello dell'area Aule
     @FXML private Node lecturerTab;                                 ///< Pannello dell'area Docenti
 
     @FXML private CalendarController calendarTabController;         ///< Controller dell'area Calendario
@@ -84,7 +84,7 @@ public class MainController implements ArchiveListener
 
 
     /**
-     * @brief Crea il controller con le dipendenze necessarie; è invocato da AppContext
+     * @brief Crea il controller con le dipendenze necessarie
      * 
      * @param[in] store             Archivio corrente, usato per ricevere le notifiche di modifica e l'ora dell'ultimo salvataggio
      * @param[in] classroomService  Servizio delle aule
@@ -180,7 +180,7 @@ public class MainController implements ArchiveListener
     }
 
     /** @brief Aggiorna i contatori della barra di navigazione con il numero di elementi in archivio */
-    public void updateCounts()
+    private void updateCounts()
     {
         bookingCount.setText(String.valueOf(bookingService.getAll().size()));
         classroomCount.setText(String.valueOf(classroomService.getAll().size()));

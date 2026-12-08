@@ -96,9 +96,9 @@ public class CalendarController
     /**
      * @brief Crea il controller con le dipendenze necessarie
      *
-     * @param classroomService  Servizio delle aule 
-     * @param bookingService    Servizio delle prenotazioni
-     * @param clock             Riferimento temporale da cui ricavare data e ora correnti
+     * @param[in] classroomService  Servizio delle aule 
+     * @param[in] bookingService    Servizio delle prenotazioni
+     * @param[in] clock             Riferimento temporale da cui ricavare data e ora correnti
      */
     public CalendarController(ClassroomService classroomService, BookingService bookingService, Clock clock) 
     {
@@ -180,7 +180,7 @@ public class CalendarController
         shiftDate(1);
     }
 
-    /** @brief Riporta la vista alla data corrente, ricavata dal riferimento remporale */
+    /** @brief Riporta la vista alla data corrente, ricavata dal riferimento temporale */
     @FXML
     public void onToday()
     {

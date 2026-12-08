@@ -2,24 +2,25 @@
  * @file BookingFormController.java
  * @brief Definisce il controller del modulo per l'inserimento e la modifica delle prenotazioni
  */
+
 package it.unisa.diem.softeng.group23.controller;
 
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.util.Comparator;
-import java.util.EnumMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
 
 import it.unisa.diem.softeng.group23.exception.AppException;
-import it.unisa.diem.softeng.group23.exception.ConflictException;
-import it.unisa.diem.softeng.group23.exception.ConflictKind;
 import it.unisa.diem.softeng.group23.exception.Field;
+import it.unisa.diem.softeng.group23.exception.ConflictKind;
+import it.unisa.diem.softeng.group23.exception.ConflictException;
 import it.unisa.diem.softeng.group23.exception.ValidationException;
-import it.unisa.diem.softeng.group23.input.BookingRequest;
 import it.unisa.diem.softeng.group23.model.ActivityType;
 import it.unisa.diem.softeng.group23.model.Booking;
 import it.unisa.diem.softeng.group23.model.Classroom;
@@ -27,60 +28,73 @@ import it.unisa.diem.softeng.group23.model.Lecturer;
 import it.unisa.diem.softeng.group23.service.BookingService;
 import it.unisa.diem.softeng.group23.service.ClassroomService;
 import it.unisa.diem.softeng.group23.service.LecturerService;
+import it.unisa.diem.softeng.group23.input.BookingRequest;
 
 import javafx.fxml.FXML;
+import javafx.stage.Window;
+import javafx.stage.Stage;
+import javafx.scene.layout.HBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
+import javafx.scene.control.Toggle;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleButton;
-import javafx.scene.control.ToggleGroup;
-import javafx.scene.layout.HBox;
-import javafx.stage.Stage;
-import javafx.stage.Window;
+
 import javafx.util.StringConverter;
+import javafx.util.converter.LocalDateStringConverter;
 
 /**
+ * @class BookingFormController
  * @brief Modulo per l'inserimento e la modifica di una prenotazione singola o ricorrente
+ *
+ * È aperto da `BookingController`, nel caso di una nuova prenotazione o modifica, e da `AvailabilityController`,
+ * per la prenotazione di un'aula libera con i campi precompilati. 
+ * Gli errori di validazione sono mostrati sotto i campi, i conflitti sotto il campo dell'aula o del docente e nel 
+ * riquadro in fondo al modulo, che resta aperto finché l'operazione non riesce o l'operatore annulla.
+ *
+ * @see BookingService
+ * @see TimeRangePicker
  */
 public class BookingFormController
 {
-    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy"); ///< Formato delle date nei messaggi
-    private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");      ///< Formato degli orari nei messaggi
+    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");     ///< Formato delle date nei messaggi
+    private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm");          ///< Formato degli orari nei messaggi
 
-    private final BookingService bookingService;             ///< Servizio per inserimento, modifica e anteprima delle prenotazioni
-    private final ClassroomService classroomService;         ///< Servizio da cui ottenere l'elenco delle aule
-    private final LecturerService lecturerService;           ///< Servizio da cui ottenere l'elenco dei docenti
+    private final BookingService bookingService;                ///< Servizio per inserimento, modifica e anteprima delle prenotazioni
+    private final ClassroomService classroomService;            ///< Servizio da cui leggere l'elenco delle aule
+    private final LecturerService lecturerService;              ///< Servizio da cui leggere l'elenco dei docenti
+    
+    private final ToggleGroup typeGroup = new ToggleGroup();    ///< Gruppo delle card del tipo di attività
+    
+    private Map<Field, Label> errorLabels;                      ///< Etichetta di errore di ciascun campo del modulo
+    private Booking editing;                                    ///< Prenotazione in modifica. Vale `null` per un nuovo inserimento
+    private SeriesChoice scope;                                 ///< Ambito della modifica sulla serie. Vale `null` per un nuovo inserimento
+            
+    @FXML private Label formTitle;                              ///< Titolo del modulo
+    @FXML private ComboBox<Classroom> classroomBox;             ///< Menu a discesa per la selezione dell'aula
+    @FXML private ComboBox<Lecturer> lecturerBox;               ///< Menu a discesa per la selezione del docente
 
-    private final ToggleGroup typeGroup = new ToggleGroup(); ///< Gruppo delle card del tipo di attività
-
-    private Map<Field, Label> errorLabels;                   ///< Mappa associativa tra i campi del modulo e le relative etichette per la visualizzazione degli errori
-    private Booking editing;                                 ///< Istanza della prenotazione oggetto di modifica, oppure null in caso di nuova creazione
-    private SeriesChoice scope;                              ///< Ambito della modifica da applicare alla serie, oppure null se non riguarda una serie
-    private ActivityType selectedType;                       ///< Tipo di attività selezionato mediante le card, oppure null
-         
-    @FXML private Label formTitle;                           ///< Titolo del modulo (Nuova prenotazione / Modifica prenotazione)
-    @FXML private ComboBox<Classroom> classroomBox;          ///< Menu a discesa per la selezione dell'aula
-    @FXML private ComboBox<Lecturer> lecturerBox;            ///< Menu a discesa per la selezione del docente responsabile
-    @FXML private HBox typeCards;                            ///< Contenitore delle card per la selezione del tipo di attività
-    @FXML private TextField titleField;                      ///< Campo di testo per la denominazione della prenotazione
-    @FXML private DatePicker datePicker;                     ///< Componente per la selezione della data della prenotazione
-    @FXML private TimeRangePicker timePicker;                ///< Componente per la selezione della fascia oraria (inizio e fine)
-    @FXML private CheckBox recurringCheck;                   ///< Casella di spunta per indicare se la prenotazione è ricorrente
-    @FXML private DatePicker seriesEndPicker;                ///< Componente per la selezione della data di termine della serie
-    @FXML private Button confirmButton;                      ///< Pulsante di conferma del modulo
-         
-    @FXML private Label classroomError;                      ///< Etichetta di errore del campo aula
-    @FXML private Label lecturerError;                       ///< Etichetta di errore del campo docente
-    @FXML private Label typeError;                           ///< Etichetta di errore del tipo di attività
-    @FXML private Label titleError;                          ///< Etichetta di errore della denominazione
-    @FXML private Label dateError;                           ///< Etichetta di errore della data
-    @FXML private Label startError;                          ///< Etichetta di errore dell'ora di inizio
-    @FXML private Label endError;                            ///< Etichetta di errore dell'ora di fine
-    @FXML private Label seriesEndError;                      ///< Etichetta di errore della data di termine
-    @FXML private Label generalError;                        ///< Etichetta per gli errori non legati a un singolo campo
+    @FXML private HBox typeCards;                               ///< Contenitore delle card del tipo di attività
+    @FXML private TextField titleField;                         ///< Denominazione dell'attività
+    @FXML private DatePicker datePicker;                        ///< Selettore per la data della prenotazione
+    @FXML private TimeRangePicker timePicker;                   ///< Selettore della fascia oraria
+    @FXML private CheckBox recurringCheck;                      ///< Flag di prenotazione ricorrente
+    @FXML private DatePicker seriesEndPicker;                   ///< Selettore per la della data di termine della serie
+    @FXML private Button confirmButton;                         ///< Pulsante di conferma
+            
+    @FXML private Label classroomError;                         ///< Etichetta di errore dell'aula
+    @FXML private Label lecturerError;                          ///< Etichetta di errore del docente
+    @FXML private Label typeError;                              ///< Etichetta di errore del tipo di attività
+    @FXML private Label titleError;                             ///< Etichetta di errore della denominazione
+    @FXML private Label dateError;                              ///< Etichetta di errore della data
+    @FXML private Label startError;                             ///< Etichetta di errore dell'ora di inizio
+    @FXML private Label endError;                               ///< Etichetta di errore dell'ora di fine
+    @FXML private Label seriesEndError;                         ///< Etichetta di errore della data di termine della serie
+    @FXML private Label generalError;                           ///< Etichetta per gli errori non legati a un singolo campo
 
 
     /**
@@ -92,6 +106,9 @@ public class BookingFormController
      */
     public BookingFormController(BookingService bookingService, ClassroomService classroomService, LecturerService lecturerService)
     {
+        if(bookingService == null || classroomService == null || lecturerService == null)
+            throw new IllegalArgumentException("BookingFormController dependecies cannot be null");
+
         this.bookingService = bookingService;
         this.classroomService = classroomService;
         this.lecturerService = lecturerService;
@@ -104,60 +121,70 @@ public class BookingFormController
     /**
      * @brief Inizializza i componenti del modulo dopo il caricamento del file FXML
      *
-     * Popola i menu e le card del tipo di attività, collega la ricorrenza alla data di termine
-     * e prepara le etichette di errore
+     * Popola i menu e le card del tipo di attività, imposta il formato delle date, collega la ricorrenza 
+     * alla data di termine e aggiorna le fasce occupate al cambio di aula o di data.
      */
     @FXML
     public void initialize()
     {
         classroomBox.getItems().setAll(classroomService.getAll());
-
         lecturerBox.getItems().setAll(lecturerService.getAll());
+
         lecturerBox.setConverter(new StringConverter<Lecturer>() {
             @Override
-            public String toString(Lecturer l)
+            public String toString(Lecturer lecturer)
             {
-                return l == null ? "" : l.getFullName() + " (" + l.getEmail() + ")";
+                return lecturer == null ? "" : lecturer.getFullName() + " (" + lecturer.getEmail() + ")";
             }
 
             @Override
-            public Lecturer fromString(String string)
+            public Lecturer fromString(String text)
             {
-                return null;
+                throw new UnsupportedOperationException("Lecturer box is not editable");
             }
         });
 
+        LocalDateStringConverter dateConverter = new LocalDateStringConverter(DATE, DATE);
+        datePicker.setConverter(dateConverter);
+        datePicker.setEditable(false);
+        seriesEndPicker.setConverter(dateConverter);
+        seriesEndPicker.setEditable(false);
+        
         buildTypeCards();
 
         seriesEndPicker.disableProperty().bind(recurringCheck.selectedProperty().not());
-        recurringCheck.selectedProperty().addListener((obs, oldValue, newValue) -> {
-            if(!newValue)
+        recurringCheck.selectedProperty().addListener((obs, wasSelected, selected) -> {
+            if(!selected)
                 seriesEndPicker.setValue(null);
         });
 
-        errorLabels = new EnumMap<>(Field.class);
-        errorLabels.put(Field.CLASSROOM, classroomError);
-        errorLabels.put(Field.LECTURER, lecturerError);
-        errorLabels.put(Field.TYPE, typeError);
-        errorLabels.put(Field.TITLE, titleError);
-        errorLabels.put(Field.DATE, dateError);
-        errorLabels.put(Field.START_TIME, startError);
-        errorLabels.put(Field.END_TIME, endError);
-        errorLabels.put(Field.SERIES_END, seriesEndError);
-        errorLabels.put(Field.GENERAL, generalError);
+        classroomBox.valueProperty().addListener((obs, oldRoom, newRoom) -> updateBusySlots());
+        datePicker.valueProperty().addListener((obs, oldDate, newDate) -> updateBusySlots());
+
+        errorLabels = Map.of(
+            Field.CLASSROOM,    classroomError,
+            Field.LECTURER,     lecturerError,
+            Field.TYPE,         typeError,
+            Field.TITLE,        titleError,
+            Field.DATE,         dateError,
+            Field.START_TIME,   startError,
+            Field.END_TIME,     endError,
+            Field.SERIES_END,   seriesEndError,
+            Field.GENERAL,      generalError
+        );
 
         clearErrors();
     }
 
     /**
-     * @brief Precompila i campi del modulo con i dati dell'aula, della data e della fascia oraria specificate
+     * @brief Precompila i campi di aula, data e fascia oraria di una nuova prenotazione
      * 
-     * Utilizzato principalmente quando si crea una prenotazione a partire dalla ricerca di disponibilità delle aule
+     * Usato quando la prenotazione nasce dalla ricerca delle aule disponibili.
      * 
-     * @param[in] classroom L'aula da impostare inizialmente nel menu a discesa
-     * @param[in] date La data da impostare nel selettore temporale
-     * @param[in] startTime L'orario di inizio della prenotazione
-     * @param[in] endTime L'orario di fine della prenotazione
+     * @param[in] classroom  Aula da impostare nel menu
+     * @param[in] date       Data da impostare nel selettore
+     * @param[in] startTime  Orario di inizio della prenotazione
+     * @param[in] endTime    Orario di fine della prenotazione
      */
     public void prefill(Classroom classroom, LocalDate date, LocalTime startTime, LocalTime endTime)
     {
@@ -170,14 +197,13 @@ public class BookingFormController
     }
 
     /**
-     * @brief Imposta la prenotazione esistente da modificare e il relativo ambito di intervento sulla serie
+     * @brief Imposta la prenotazione esistente da modificare e l'ambito di modifica sulla serie
      * 
      * Con ambito THIS_AND_FOLLOWING la ricorrenza resta attiva e la data di termine è
-     * precompilata con l'ultima occorrenza della serie. Negli altri casi la ricorrenza
-     * non è modificabile
+     * precompilata con l'ultima occorrenza della serie.
      * 
-     * @param[in] booking Istanza della prenotazione da sottoporre a modifica
-     * @param[in] scope L'ambito della modifica da applicare sulla serie ricorrente (es. sola istanza o tutta la serie)
+     * @param[in] booking  Prenotazione da modificare
+     * @param[in] scope    Ambito della modifica sulla serie
      */
     public void setBooking(Booking booking, SeriesChoice scope)
     {
@@ -189,6 +215,7 @@ public class BookingFormController
 
         classroomBox.getItems().stream().filter(c -> c.getId().equals(booking.getClassroomId())).findFirst().ifPresent(classroomBox::setValue);
         lecturerBox.getItems().stream().filter(l -> l.getId().equals(booking.getLecturerId())).findFirst().ifPresent(lecturerBox::setValue);
+        
         typeGroup.getToggles().stream().filter(t -> t.getUserData() == booking.getType()).findFirst().ifPresent(typeGroup::selectToggle);
 
         titleField.setText(booking.getTitle());
@@ -196,18 +223,25 @@ public class BookingFormController
         timePicker.startTimeProperty().set(booking.getStartTime());
         timePicker.endTimeProperty().set(booking.getEndTime());
 
-        if(scope == SeriesChoice.THIS_AND_FOLLOWING && booking.isRecurring())
-        {
-            recurringCheck.setSelected(true);
+        boolean following = scope == SeriesChoice.THIS_AND_FOLLOWING && booking.isRecurring();
+        
+        recurringCheck.setSelected(following);
+        if(following)
             seriesEndPicker.setValue(lastOccurrenceDate(booking));
-        }
-        else
-            recurringCheck.setSelected(false);
 
         recurringCheck.setDisable(true);
     }
 
-    /** @brief Valida e conferma i dati inseriti nel modulo per procedere al salvataggio della prenotazione */
+    /**
+     * @brief Registra la prenotazione o applica la modifica
+     *
+     * Per la modifica delle occorrenze successive mostra prima il numero di occorrenze sostituite e 
+     * di quelle risultanti e chiede conferma. 
+     * Se l'operazione riesce chiude il modulo, altrimenti mostra l'errore e il modulo resta aperto:
+     * - `ValidationException`: messaggi sotto i campi
+     * - `ConflictException`: dialogo con la prenotazione in conflitto
+     * - `BookingStartedException` o `PersistenceException`: dialogo con il messaggio dell'eccezione
+     */
     @FXML
     public void onConfirm()
     {
@@ -226,10 +260,11 @@ public class BookingFormController
             }
             else if(scope == SeriesChoice.THIS_AND_FOLLOWING)
             {
-                List<Booking> preview = bookingService.previewFollowing(editing.getId(), request);
                 int replaced = bookingService.countFollowing(editing.getId());
+                int created = bookingService.previewFollowing(editing.getId(), request).size();
 
-                String message = "Verranno sostituite " + replaced + " occorrenze con " + preview.size() + " nuove occorrenze.\nConfermare la modifica?";
+                String message = "Verranno sostituite " + replaced + " occorrenze con " + created + " nuove occorrenze.\nConfermare la modifica?";
+
                 if(!Dialogs.confirm(window(), message))
                     return;
 
@@ -254,7 +289,7 @@ public class BookingFormController
         }
     }
 
-    /** @brief Annulla l'operazione corrente di inserimento o modifica e chiude la finestra del modulo */
+    /** @brief Chiude il modulo senza modificare l'archivio */
     @FXML
     public void onCancel()
     {
@@ -262,108 +297,80 @@ public class BookingFormController
     }
 
     /**
-     * @brief Costruisce un oggetto valore BookingRequest a partire dai valori attualmente inseriti nei campi del modulo
+     * @brief Raccoglie i dati del modulo in una richiesta di prenotazione
      * 
      * Una data non convertibile, o una data di termine mancante con la ricorrenza attiva,
-     * è segnalata senza invocare il servizio
+     * è segnalata senza invocare il servizio. Gli altri vincoli sono verificati dal servizio.
      * 
-     * @return Una nuova istanza di BookingRequest popolata con i dati raccolti dall'interfaccia
      * @throws ValidationException Se una data non è convertibile o manca la data di termine della serie
+     * 
+     * @return Richiesta con i dati inseriti
      */
     private BookingRequest buildRequest() throws ValidationException
     {
-        Map<Field, String> errors = new EnumMap<>(Field.class);
+        LocalDate seriesEnd = recurringCheck.isSelected() ? seriesEndPicker.getValue() : null;
 
-        LocalDate date = readDate(datePicker, Field.DATE, errors);
-
-        LocalDate seriesEnd = null;
-        if(recurringCheck.isSelected())
-        {
-            seriesEnd = readDate(seriesEndPicker, Field.SERIES_END, errors);
-            if(seriesEnd == null && !errors.containsKey(Field.SERIES_END))
-                errors.put(Field.SERIES_END, "Indicare la data di termine della serie");
-        }
-
-        if(!errors.isEmpty())
-            throw new ValidationException(errors);
+        if(recurringCheck.isSelected() && seriesEnd == null)
+            throw new ValidationException(Map.of(Field.SERIES_END, "Indicare la data di termine della serie"));
 
         Classroom classroom = classroomBox.getValue();
         Lecturer lecturer = lecturerBox.getValue();
+        Toggle card = typeGroup.getSelectedToggle();
 
         String classroomId = classroom == null ? null : classroom.getId();
         String lecturerId = lecturer == null ? null : lecturer.getId();
+        ActivityType type = card == null ? null : (ActivityType) card.getUserData();
+
         String title = titleField.getText();
+        LocalDate date = datePicker.getValue();
         LocalTime startTime = timePicker.startTimeProperty().get();
         LocalTime endTime = timePicker.endTimeProperty().get();
 
         if(seriesEnd == null)
-            return new BookingRequest(classroomId, lecturerId, selectedType, title, date, startTime, endTime);
+            return new BookingRequest(classroomId, lecturerId, type, title, date, startTime, endTime);
 
-        return new BookingRequest(classroomId, lecturerId, selectedType, title, date, startTime, endTime, seriesEnd);
+        return new BookingRequest(classroomId, lecturerId, type, title, date, startTime, endTime, seriesEnd);
     }
 
     /**
-     * @brief Mostra visivamente gli errori di validazione accanto ai rispettivi campi del modulo
+     * @brief Mostra visivamente gli errori di validazione sotto il campo corrispondente
      * 
-     * Gli errori senza un'etichetta nel modulo sono mostrati in una finestra di dialogo
+     * Gli errori con chiave `Field.GENERAL`, o riferiti a campi che il modulo non contiene,
+     * sono mostrati nell'etichetta in fondo al modulo.
      * 
-     * @param[in] e L'eccezione ValidationException contenente la mappa degli errori riscontrati
+     * @param[in] e Eccezione contenente la mappa degli errori riscontrati
      */
     private void showErrors(ValidationException e)
     {
-        Map<Label, String> texts = new LinkedHashMap<>();
-        StringBuilder unplaced = new StringBuilder();
-
-        for(Map.Entry<Field, String> entry : e.getErrors().entrySet())
-        {
-            Label label = errorLabels.get(entry.getKey());
-            if(label != null)
-                texts.merge(label, entry.getValue(), (a, b) -> a + "\n" + b);
-            else
-                unplaced.append(unplaced.length() > 0 ? "\n" : "").append(entry.getValue());
-        }
-
-        texts.forEach((label, text) -> {
+        e.getErrors().forEach((field, text) -> {
+            Label label = errorLabels.getOrDefault(field, generalError);
             label.setText(text);
             label.setVisible(true);
             label.setManaged(true);
         });
-
-        if(unplaced.length() > 0)
-            Dialogs.error(window(), unplaced.toString());
     }
 
     /**
-     * @brief Evidenzia e mostra all'utente il dettaglio del conflitto di aula o docente rilevato dal sistema
-     * @param[in] e L'eccezione ConflictException contenente le informazioni sulla risorsa contesa e sulla prenotazione preesistente
+     * @brief Mostra in un dialogo il conflitto rilevato e la prenotazione esistente che lo causa
+     * @param[in] e Eccezione con il motivo del conflitto e la prenotazione esistente
      */
     private void showConflict(ConflictException e)
     {
-        boolean classroomConflict = e.getKind() == ConflictKind.CLASSROOM;
-        String reason = classroomConflict ? "Aula occupata" : "Docente impegnato";
-
-        Label label = classroomConflict ? classroomError : lecturerError;
-        label.setText(reason + " nella fascia indicata");
-        label.setVisible(true);
-        label.setManaged(true);
-
         Booking existing = e.getExisting();
-        StringBuilder message = new StringBuilder("Prenotazione non registrata.\n\nConflitto rilevato:\n");
-        message.append("Data: ").append(existing.getDate().format(DATE_FORMAT)).append('\n');
-        message.append("Orario: ").append(existing.getStartTime().format(TIME_FORMAT));
-        message.append("–").append(existing.getEndTime().format(TIME_FORMAT)).append('\n');
-        message.append("Conflitto: ").append(reason).append('\n');
-        message.append("Attività esistente: ").append(existing.getTitle()).append('\n');
-        message.append("Aula: ").append(classroomCode(existing.getClassroomId())).append('\n');
-        message.append("Docente: ").append(lecturerName(existing.getLecturerId()));
+        String description = editing == null ? "Nessuna prenotazione è stata registrata." : "Nessuna modifica è stata applicata.";
 
-        if(recurringCheck.isSelected())
-            message.append("\n\nNessuna occorrenza della serie è stata salvata.");
+        StringBuilder message = new StringBuilder(description);
+        message.append("\nData: ").append(existing.getDate().format(DATE));
+        message.append("\nOrario: ").append(existing.getStartTime().format(TIME)).append(" – ").append(existing.getEndTime().format(TIME));
+        message.append("\nConflitto: ").append(e.getMessage());
+        message.append("\nAttività esistente: ").append(existing.getTitle());
+        message.append("\nAula: ").append(classroomCode(existing.getClassroomId()));
+        message.append("\nDocente: ").append(lecturerName(existing.getLecturerId()));
 
         Dialogs.error(window(), message.toString());
     }
 
-    /** @brief Crea nel contenitore typeCards una card selezionabile per ogni tipo di attività */
+    /** @brief Crea una card selezionabile per ogni tipo di attività, colorata secondo il tipo */
     private void buildTypeCards()
     {
         for(ActivityType type : ActivityType.values())
@@ -371,63 +378,50 @@ public class BookingFormController
             ToggleButton card = new ToggleButton(type.getLabel());
             card.setUserData(type);
             card.setToggleGroup(typeGroup);
-            card.getStyleClass().add("type-card");
+            card.getStyleClass().addAll("type-card", "type-" + type.name().toLowerCase(Locale.ROOT));
             typeCards.getChildren().add(card);
         }
-
-        typeGroup.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> selectedType = newToggle == null ? null : (ActivityType) newToggle.getUserData());
     }
+
+    /**
+     * @brief Mostra nel selettore degli orari le fasce già occupate nell'aula e nella data scelte
+     * In modifica la prenotazione stessa è esclusa, altrimenti la sua fascia risulterebbe occupata.
+     */
+    private void updateBusySlots()
+    {
+        Classroom classroom = classroomBox.getValue();
+        LocalDate date = datePicker.getValue();
+
+        if(classroom == null || date == null)
+        {
+            timePicker.setBusySlots(List.of());
+            return;
+        }
+
+        timePicker.setBusySlots(bookingService.getBetween(date, date).stream().filter(booking -> booking.getClassroomId().equals(classroom.getId())).filter(booking -> editing == null || !booking.getId().equals(editing.getId())).toList());
+    }
+
 
     /** @brief Svuota e nasconde tutte le etichette di errore del modulo */
     private void clearErrors()
     {
-        for(Label label : errorLabels.values())
-        {
+        errorLabels.values().forEach(label -> {
             label.setText("");
             label.setVisible(false);
             label.setManaged(false);
-        }
+        });
     }
 
     /**
-     * @brief Legge la data scritta in un DatePicker, segnalando i valori non convertibili
+     * @brief Restituisce la data dell'ultima occorrenza della serie di una prenotazione
      *
-     * @param[in] picker Il selettore da cui leggere la data
-     * @param[in] field Il campo a cui associare l'eventuale errore
+     * @param[in] booking Prenotazione appartenente a una serie
      * 
-     * @param[inout] errors La mappa in cui registrare l'errore di conversione
-     * 
-     * @return La data letta, oppure null se il campo è vuoto o non convertibile
-     */
-    private LocalDate readDate(DatePicker picker, Field field, Map<Field, String> errors)
-    {
-        String text = picker.getEditor().getText();
-        if(text == null || text.isBlank())
-            return null;
-
-        try
-        {
-            LocalDate date = picker.getConverter().fromString(text.trim());
-            picker.setValue(date);
-            return date;
-        }
-        catch(DateTimeParseException ex)
-        {
-            errors.put(field, "Data non valida: usare il formato GG/MM/AAAA");
-            return null;
-        }
-    }
-
-    /**
-     * @brief Restituisce la data dell'ultima occorrenza della serie a cui appartiene la prenotazione
-     *
-     * @param[in] booking Una prenotazione appartenente a una serie
-     * 
-     * @return La data dell'ultima occorrenza
+     * @return Data dell'ultima occorrenza
      */
     private LocalDate lastOccurrenceDate(Booking booking)
     {
-        return bookingService.getAll().stream().filter(b -> booking.getSeriesId().equals(b.getSeriesId())).map(Booking::getDate).max(Comparator.naturalOrder()).orElse(booking.getDate());
+        return bookingService.getAll().stream().filter(other -> booking.getSeriesId().equals(other.getSeriesId())).map(Booking::getDate).max(Comparator.naturalOrder()).orElse(booking.getDate());
     }
 
     /**
@@ -435,11 +429,11 @@ public class BookingFormController
      *
      * @param[in] classroomId Identificativo interno dell'aula
      * 
-     * @return Il codice dell'aula, oppure l'identificativo se l'aula non è nell'elenco
+     * @return Codice dell'aula oppure l'identificativo se l'aula non è nell'elenco
      */
     private String classroomCode(String classroomId)
     {
-        return classroomBox.getItems().stream().filter(c -> c.getId().equals(classroomId)).map(Classroom::getCode).findFirst().orElse(classroomId);
+        return classroomBox.getItems().stream().filter(classroom -> classroom.getId().equals(classroomId)).map(Classroom::getCode).findFirst().orElse(classroomId);
     }
 
     /**
@@ -447,16 +441,16 @@ public class BookingFormController
      *
      * @param[in] lecturerId Identificativo interno del docente
      * 
-     * @return Il nome completo del docente, oppure l'identificativo se il docente non è nell'elenco
+     * @return Il nome completo del docente oppure l'identificativo se il docente non è nell'elenco
      */
     private String lecturerName(String lecturerId)
     {
-        return lecturerBox.getItems().stream().filter(l -> l.getId().equals(lecturerId)).map(Lecturer::getFullName).findFirst().orElse(lecturerId);
+        return lecturerBox.getItems().stream().filter(lecturer -> lecturer.getId().equals(lecturerId)).map(Lecturer::getFullName).findFirst().orElse(lecturerId);
     }
 
     /**
-     * @brief Restituisce la finestra del modulo, usata come proprietaria delle finestre di dialogo
-     * @return La finestra che contiene il modulo
+     * @brief Restituisce la finestra del modulo, proprietaria delle finestre di dialogo
+     * @return Finestra del modulo
      */
     private Window window()
     {

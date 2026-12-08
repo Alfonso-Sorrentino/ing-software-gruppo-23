@@ -95,11 +95,11 @@ public final class Dialogs
      * @brief Chiede all'utente su quale parte di una serie applicare un'operazione
      *
      * @param[in] owner     Finestra proprietaria del dialogo
-     * @param[in] operation Operazione da applicare
+     * @param[in] operation Operazione da applicare (es. "cancellazione" o "modifica")
      * 
-     * @retval SeriesChoice::ONLY_THIS          Sola occorrenza selezionata
-     * @retval SeriesChoice::THIS_AND_FOLLOWING Occorrenza selezionata e successive
-     * @retval SeriesChoice::CANCEL             L'operatore annulla o chiude la finestra
+     * @retval SeriesChoice.ONLY_THIS           Sola occorrenza selezionata
+     * @retval SeriesChoice.THIS_AND_FOLLOWING  Occorrenza selezionata e successive
+     * @retval SeriesChoice.CANCEL              L'operatore annulla o chiude la finestra
      */
     public static SeriesChoice chooseSeriesScope(Window owner, String operation)
     {
@@ -120,9 +120,8 @@ public final class Dialogs
      * @brief Crea una finestra di dialogo con l'aspetto comune dell'applicazione
      *
      * Intestazione e icona dipendono dal tipo di dialogo: "Errore" per i messaggi di errore,
-     * "Conferma" per le richieste all'operatore. Il dialogo è una finestra separata, con una
-     * propria scena: per questo riceve esplicitamente i fogli di stile della finestra proprietaria,
-     * o quello predefinito se non ne ha una (ad esempio all'avvio) o se questa non ha fogli di stile.
+     * "Conferma" per le richieste all'operatore.
+     * Lo stile è applicato da `ViewLoader.applyStyle()`.
      *
      * @param[in] type    Tipo di dialogo
      * @param[in] owner   Finestra proprietaria, `null` se non ancora disponibile
