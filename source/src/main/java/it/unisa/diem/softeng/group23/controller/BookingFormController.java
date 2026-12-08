@@ -266,7 +266,7 @@ public class BookingFormController
         }
         catch (AppException e)
         {
-            Dialogs.error(window(), e.getMessage());
+            Dialogs.showException(window(), e);
         }
     }
 
@@ -414,7 +414,7 @@ public class BookingFormController
      * @param[in] picker Il selettore da cui leggere la data
      * @param[in] field Il campo a cui associare l'eventuale errore
      * 
-     * @param[inout] errors La mappa in cui registrare l'errore di conversione
+     * @param[in,out] errors La mappa in cui registrare l'errore di conversione
      * 
      * @return La data letta, oppure null se il campo è vuoto o non convertibile
      */
