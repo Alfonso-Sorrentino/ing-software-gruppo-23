@@ -266,7 +266,7 @@ public class BookingFormController
         }
         catch (AppException e)
         {
-            Dialogs.showException(window(), e);
+            Dialogs.error(window(), e.getMessage());
         }
     }
 
