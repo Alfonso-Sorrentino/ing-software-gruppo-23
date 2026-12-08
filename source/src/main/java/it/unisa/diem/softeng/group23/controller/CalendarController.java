@@ -63,20 +63,20 @@ public class CalendarController
 {
     private static final Locale LOCALE = Locale.ITALIAN;            ///< Lingua di date e giorni
 
-    private static final DateTimeFormatter DAY_TITLE = DateTimeFormatter.ofPattern("EEEE d MMMM yyyy", LOCALE);     ///< Titolo della vista giornaliera
-    private static final DateTimeFormatter WEEK_FROM = DateTimeFormatter.ofPattern("d MMMM", LOCALE);               ///< Primo giorno nel titolo della vista settimanale
-    private static final DateTimeFormatter WEEK_TO = DateTimeFormatter.ofPattern("d MMMM yyyy", LOCALE);            ///< Ultimo giorno nel titolo della vista settimanale
-    private static final DateTimeFormatter DAY_NAME = DateTimeFormatter.ofPattern("EEE", LOCALE);                   ///< Nome del giorno nell'intestazione settimanale
-    private static final DateTimeFormatter DAY_NUMBER = DateTimeFormatter.ofPattern("d");                           ///< Numero del giorno nell'intestazione settimanale
-    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");                        ///< Data nei dettagli di una prenotazione
-    private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm");                             ///< Formattazione orari
+    private static final DateTimeFormatter DAY_TITLE = DateTimeFormatter.ofPattern("EEEE d MMMM yyyy", LOCALE);             ///< Titolo della vista giornaliera
+    private static final DateTimeFormatter WEEK_FROM = DateTimeFormatter.ofPattern("d MMMM", LOCALE);                       ///< Primo giorno nel titolo della vista settimanale
+    private static final DateTimeFormatter WEEK_TO = DateTimeFormatter.ofPattern("d MMMM yyyy", LOCALE);                    ///< Ultimo giorno nel titolo della vista settimanale
+    private static final DateTimeFormatter DAY_NAME = DateTimeFormatter.ofPattern("EEE", LOCALE);                           ///< Nome del giorno nell'intestazione settimanale
+    private static final DateTimeFormatter DAY_NUMBER = DateTimeFormatter.ofPattern("d");                                   ///< Numero del giorno nell'intestazione settimanale
+    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");                                ///< Data nei dettagli di una prenotazione
+    private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm");                                     ///< Formattazione orari
     
     private static final int WEEK_LENGTH = 6;                       ///< Giorni mostrati nella vista settimanale
     private static final double ROOM_COLUMN_WIDTH = 170;            ///< Larghezza della colonna delle aule
     private static final double DAY_COLUMN_WIDTH = 80;              ///< Larghezza di partenza delle colonne dei giorni
 
     private static final double TRACK_HEIGHT = 48;                  ///< Altezza della linea temporale di un'aula
-    private static final double OPENING_MINUTES = ChronoUnit.MINUTES.between(Constraints.OPENING_TIME, Constraints.CLOSING_TIME);   ///< Durata della fascia di apertura in minuti
+    private static final double OPENING_MINUTES = ChronoUnit.MINUTES.between(Constraints.OPENING_TIME, Constraints.CLOSING_TIME);    ///< Durata della fascia di apertura in minuti
 
     private final ClassroomService classroomService;                ///< Servizio da cui leggere le aule da mostrare
     private final BookingService bookingService;                    ///< Servizio da cui leggere le prenotazioni del periodo visualizzato

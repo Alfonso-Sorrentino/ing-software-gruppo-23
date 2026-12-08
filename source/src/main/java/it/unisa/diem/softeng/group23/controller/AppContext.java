@@ -47,7 +47,15 @@ public class AppContext
      */
     public AppContext(ArchiveStore store, ClassroomService classroomService, LecturerService lecturerService, BookingService bookingService, Path archiveLocation, Clock clock)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        if(store == null || classroomService == null || lecturerService == null || bookingService == null || archiveLocation == null || clock == null)
+            throw new IllegalArgumentException("App Exception dependencies cannot be null");
+
+        this.store = store;
+        this.classroomService = classroomService;
+        this.lecturerService = lecturerService;
+        this.bookingService = bookingService;
+        this.archiveLocation = archiveLocation;
+        this.clock = clock;
     }
 
 
@@ -63,6 +71,33 @@ public class AppContext
      */
     public Object createController(Class<?> type)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        if(type == MainController.class)
+            return new MainController(store, classroomService, lecturerService, bookingService, archiveLocation);
+
+        if(type == CalendarController.class)
+            return new CalendarController(classroomService, bookingService, clock);
+
+        if(type == BookingController.class)
+            return new BookingController(bookingService, classroomService, lecturerService);
+
+        if(type == ClassroomController.class)
+            return new ClassroomController(classroomService);
+
+        if(type == LecturerController.class)
+            return new LecturerController(lecturerService);
+
+         if(type == BookingFormController.class)
+            return new BookingFormController(bookingService, classroomService, lecturerService);
+
+        if(type == ClassroomFormController.class)
+            return new ClassroomFormController(classroomService);
+
+        if(type == LecturerFormController.class)
+            return new LecturerFormController(lecturerService);
+
+        if(type == AvailabilityController.class)
+            return new AvailabilityController(bookingService, lecturerService);
+
+        throw new IllegalArgumentException("Unknown controller: " + type.getName());
     }
 }
