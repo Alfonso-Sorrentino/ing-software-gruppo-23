@@ -169,6 +169,12 @@ public class BookingFormController
             Field.GENERAL,      generalError
         );
 
+        for(Label label : errorLabels.values())
+        {
+            label.visibleProperty().bind(label.textProperty().isNotEmpty());
+            label.managedProperty().bind(label.visibleProperty());
+        }
+
         clearErrors();
     }
 
@@ -269,7 +275,7 @@ public class BookingFormController
             else
                 bookingService.update(editing.getId(), request);
 
-            close();
+            onCancel();
         }
         catch(ValidationException e)
         {
@@ -289,7 +295,7 @@ public class BookingFormController
     @FXML
     public void onCancel()
     {
-        close();
+        ((Stage) window()).close();
     }
 
     /**
@@ -329,7 +335,7 @@ public class BookingFormController
     }
 
     /**
-     * @brief Mostra visivamente gli errori di validazione sotto il campo corrispondente
+     * @brief Mostra gli errori di validazione sotto il campo corrispondente
      * 
      * Gli errori con chiave `Field.GENERAL`, o riferiti a campi che il modulo non contiene,
      * sono mostrati nell'etichetta in fondo al modulo.
@@ -338,12 +344,7 @@ public class BookingFormController
      */
     private void showErrors(ValidationException e)
     {
-        e.getErrors().forEach((field, text) -> {
-            Label label = errorLabels.getOrDefault(field, generalError);
-            label.setText(text);
-            label.setVisible(true);
-            label.setManaged(true);
-        });
+        e.getErrors().forEach((field, text) -> errorLabels.getOrDefault(field, generalError).setText(text));
     }
 
     /**
@@ -401,11 +402,7 @@ public class BookingFormController
     /** @brief Svuota e nasconde tutte le etichette di errore del modulo */
     private void clearErrors()
     {
-        errorLabels.values().forEach(label -> {
-            label.setText("");
-            label.setVisible(false);
-            label.setManaged(false);
-        });
+        errorLabels.values().forEach(label -> label.setText(""));
     }
 
     /**
@@ -451,11 +448,5 @@ public class BookingFormController
     private Window window()
     {
         return titleField.getScene().getWindow();
-    }
-
-    /** @brief Chiude la finestra del modulo */
-    private void close()
-    {
-        ((Stage) window()).close();
     }
 }

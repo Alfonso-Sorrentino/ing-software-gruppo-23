@@ -26,11 +26,14 @@ public class Icon extends StackPane
     /** @brief Icone disponibili, ciascuna con il proprio percorso SVG */
     private enum Glyph
     {
-        CHEVRON_LEFT   ("M15 6 L9 12 L15 18"),
-        CHEVRON_RIGHT  ("M9 6 L15 12 L9 18"),
+        CLOCK          ("M3 12 A9 9 0 1 0 21 12 A9 9 0 1 0 3 12 M12 7 V12 L15 14"),
+        TIMELINE       ("M3 3 V21 M7 6 H15 M10 12 H20 M7 18 H13"),
         CALENDAR       ("M4 6 H20 V20 H4 Z M4 10 H20 M8 3 V7 M16 3 V7"),
         CALENDAR_CHECK ("M4 6 H20 V20 H4 Z M4 10 H20 M8 3 V7 M16 3 V7 M9 15 L11 17 L15 13"),
-        TIMELINE       ("M3 3 V21 M7 6 H15 M10 12 H20 M7 18 H13"),
+        CHEVRON_LEFT   ("M15 6 L9 12 L15 18"),
+        CHEVRON_RIGHT  ("M9 6 L15 12 L9 18"),
+        ARROW_RIGHT    ("M5 12 H19 M13 6 L19 12 L13 18"),
+        SEARCH         ("M4 11 A7 7 0 1 0 18 11 A7 7 0 1 0 4 11 M16 16 L21 21"),
         BUILDING       ("M4 21 V3 H14 V21 M14 9 H20 V21 M2 21 H22 M7 7 H11 M7 11 H11 M7 15 H11"),
         USERS          ("M9 4 A3.5 3.5 0 1 1 9 11 A3.5 3.5 0 1 1 9 4 Z " + "M2 20 C2 16 5 14 9 14 C13 14 16 16 16 20 " + "M16 4.5 A3 3 0 0 1 16 10.5 M18 14.5 C20.5 15 22 17 22 20"),
         FILE           ("M6 3 H14 L19 8 V21 H6 Z M14 3 V8 H19"),
