@@ -19,9 +19,7 @@ import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.time.Duration;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -29,36 +27,29 @@ import java.time.format.DateTimeFormatter;
 /**
  * @brief Controllo grafico per scegliere l'ora di inizio e l'ora di fine di una prenotazione
  *
- * Mostra due liste di orari, "Dalle" e "Alle", con fasce orarie che vanno da `Constraints.OPENING_TIME` 
- * a `Constraints.CLOSING_TIME` con un passo di `Constraints.SLOT_MINUTES`.
- * L'operatore sceglie gli orari da liste e non li digita.
- * L'orario di inizio e quello di fine selezionati sono esposti come proprietà osservabili, da cui il controller
- * che lo contiene legge la fascia scelta. 
- * La fascia è l'intervallo [inizio, fine).
- *
- * Il controllo non verifica la validità della fascia, che spetta invece al `BookingValidator`, e non
- * accede ai servizi né all'archivio: le prenotazioni già presenti gli sono passate dal chiamante.
+ * Mostra un'unica griglia di orari con un passo di `Constraints.SLOT_MINUTES`.
+ * Durante la scelta dell'inizio gli orari vanno da `Constraints.OPENING_TIME` all'ultimo inizio possibile;
+ * durante la scelta della fine sono spostati di uno slot e arrivano a `Constraints.CLOSING_TIME`.
+ * Il primo clic sceglie l'ora di inizio, il secondo l'ora di fine: gli orari precedenti all'inizio sono disabilitati e un nuovo clic sull'inizio annulla la scelta.
+ * A fascia completa un clic ricomincia.
  *
  * @see Booking
  * @see BookingFormController
- * @see Contraints
+ * @see Constraints
  */
 public class TimeRangePicker extends HBox
 {
     private static final int COLUMNS = 8;                                                            ///< Numero di orari per riga della griglia
     private static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("HH:mm");   ///< Formato degli orari
-    private static final PseudoClass SELECTED = PseudoClass.getPseudoClass("selected");              ///< Stato CSS degli estremi della fascia
-    private static final PseudoClass IN_RANGE = PseudoClass.getPseudoClass("in-range");              ///< Stato CSS degli slot compresi nella fascia
-    private static final PseudoClass BUSY = PseudoClass.getPseudoClass("busy");                      ///< Stato CSS degli slot occupati
-    private static final PseudoClass WARNING = PseudoClass.getPseudoClass("warning");                ///< Stato CSS dell'avviso: nel giorno ci sono fasce occupate
-    private static final PseudoClass CONFLICT = PseudoClass.getPseudoClass("conflict");              ///< Stato CSS dell'avviso: la fascia scelta interseca una fascia occupata
+    private static final PseudoClass SELECTED = PseudoClass.getPseudoClass("selected"); ///< Stato CSS degli estremi della fascia
+    private static final PseudoClass IN_RANGE = PseudoClass.getPseudoClass("in-range"); ///< Stato CSS degli slot compresi nella fascia
+    private static final PseudoClass BUSY = PseudoClass.getPseudoClass("busy");         ///< Stato CSS degli slot occupati
 
     private final ObjectProperty<LocalTime> startTime;  ///< Orario di inizio selezionato - Incluso. Vale `null` se non selezionato
     private final ObjectProperty<LocalTime> endTime;    ///< Orario di fine selezionato - Escluso. Vale `null` se non selezionato
 
     private final List<Button> slots = new ArrayList<>();   ///< Pulsanti della griglia: l'i-esimo rappresenta lo slot che inizia a OPENING_TIME + i slot
     private final Label caption = new Label();              ///< Didascalia: "Inizio" o "Fine" in base alla scelta attesa
-    private final Label busyLabel = new Label();            ///< Avviso sulle fasce occupate
     private List<Booking> busy = List.of();                 ///< Prenotazioni le cui fasce sono segnalate come occupate
 
 
@@ -93,12 +84,7 @@ public class TimeRangePicker extends HBox
 
         caption.getStyleClass().add("trp-caption");
 
-        busyLabel.getStyleClass().add("trp-busy");
-        busyLabel.setWrapText(true);
-        busyLabel.setMaxWidth(Double.MAX_VALUE);
-        busyLabel.managedProperty().bind(busyLabel.visibleProperty());
-
-        VBox content = new VBox(caption, grid, busyLabel);
+        VBox content = new VBox(caption, grid);
         content.getStyleClass().add("field");
         HBox.setHgrow(content, Priority.ALWAYS);
 
@@ -138,7 +124,7 @@ public class TimeRangePicker extends HBox
 
 
     /**
-     * @brief Segnala nelle liste le fasce già occupate da prenotazioni esistenti
+     * @brief Segnala nella griglia le fasce già occupate da prenotazioni esistenti
      *
      * Serve ad aiutare l'operatore a evitare i conflitti. 
      * Si considerano solo gli orari delle prenotazioni, quindi il chiamante passa quelle del giorno 
@@ -151,7 +137,7 @@ public class TimeRangePicker extends HBox
      */
     public void setBusySlots(List<Booking> busy)
     {
-        this.busy = busy == null ? List.of() : busy.stream().sorted(Comparator.comparing(Booking::getStartTime)).toList();
+        this.busy = busy == null ? List.of() : List.copyOf(busy);
         refresh();
     }
 
