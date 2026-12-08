@@ -1,70 +1,123 @@
 /**
  * @file Icon.java
- * @brief Controllo grafico che mostra un'icona vettoriale.
+ * @brief Controllo grafico che mostra un'icona vettoriale
  */
 
 package it.unisa.diem.softeng.group23.controller;
 
+import javafx.scene.Group;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
-
+import javafx.scene.shape.SVGPath;
 
 /**
  * @class Icon
- * @brief Componente riutilizzabile che disegna un'icona scelta per nome.
+ * @brief Componente riutilizzabile che disegna un'icona scelta per nome
  *
- * Le icone sono disegnate come forme vettoriali,
- * e non richiedono file immagine tra le risorse. Il colore è definito nel foglio di stile
- * style.css, così le icone seguono l'aspetto dell'interfaccia.
+ * Le icone sono disegnate come forme vettoriali, su una griglia di 24×24 unità e scalati alla
+ * dimensione richiesta, quindi non richiedono file immagine tra le risorse. 
+ * Il colore e lo spessore del tratto sono definiti nel foglio di stile.
  */
-public class Icon extends StackPane {
+public class Icon extends StackPane
+{
+    private static final double GRID = 24;              ///< Lato della griglia su cui sono disegnati i percorsi
+    private static final double DEFAULT_SIZE = 16;      ///< Lato predefinito dell'icona in pixel
 
-    private String name;    ///< Nome dell'icona da disegnare
+    /** @brief Icone disponibili, ciascuna con il proprio percorso SVG */
+    private enum Glyph
+    {
+        CHEVRON_LEFT   ("M15 6 L9 12 L15 18"),
+        CHEVRON_RIGHT  ("M9 6 L15 12 L9 18"),
+        CALENDAR       ("M4 6 H20 V20 H4 Z M4 10 H20 M8 3 V7 M16 3 V7"),
+        CALENDAR_CHECK ("M4 6 H20 V20 H4 Z M4 10 H20 M8 3 V7 M16 3 V7 M9 15 L11 17 L15 13"),
+        TIMELINE       ("M3 3 V21 M7 6 H15 M10 12 H20 M7 18 H13"),
+        BUILDING       ("M4 21 V3 H14 V21 M14 9 H20 V21 M2 21 H22 M7 7 H11 M7 11 H11 M7 15 H11"),
+        USERS          ("M9 4 A3.5 3.5 0 1 1 9 11 A3.5 3.5 0 1 1 9 4 Z " + "M2 20 C2 16 5 14 9 14 C13 14 16 16 16 20 " + "M16 4.5 A3 3 0 0 1 16 10.5 M18 14.5 C20.5 15 22 17 22 20"),
+        FILE           ("M6 3 H14 L19 8 V21 H6 Z M14 3 V8 H19");
 
-    private double size;    ///< Lato dell'icona in pixel; positivo. */
+        private final String path;
 
-    /**
-     * @brief Crea un'icona vuota con la dimensione predefinita.
-     *
-     * Il costruttore senza parametri è richiesto da FXMLLoader; nome e dimensione sono poi
-     * impostati tramite gli attributi del file FXML.
-     */
-    public Icon() {
-        throw new UnsupportedOperationException("Da implementare");
+        Glyph(String path)
+        {
+            this.path = path;
+        }
     }
 
+    private final SVGPath glyph = new SVGPath();        ///< Forma disegnata
+    private final Group holder = new Group(glyph);      ///< Contenitore che include la scala nei propri bounds
+
+    private String name;                                ///< Nome dell'icona da disegnare
+    private double size;                                ///< Lato dell'icona in pixel
+
     /**
-     * @brief Restituisce il nome dell'icona mostrata.
+     * @brief Crea un'icona vuota con la dimensione predefinita
      *
-     * @return Il nome dell'icona
+     * Il costruttore senza parametri è richiesto da FXMLLoader: nome e dimensione 
+     * sono poi impostati tramite gli attributi del file FXML.
      */
-    public String getName() {
+    public Icon()
+    {
+        getStyleClass().add("icon");
+        glyph.getStyleClass().add("icon-glyph");
+        getChildren().add(holder);
+        setSize(DEFAULT_SIZE);
+    }
+
+
+    /*------------------GETTER------------------*/
+
+
+    /**
+     * @brief Restituisce il nome dell'icona mostrata
+     * @return Nome dell'icona
+     */
+    public String getName()
+    {
         return name;
     }
 
     /**
-     * @brief Imposta l'icona da mostrare e la ridisegna.
-     *
-     * @param name Nome di una delle icone previste dal componente
+     * @brief Restituisce la dimensione del lato dell'icona
+     * @return Lato dell'icona in pixel
      */
-    public void setName(String name) {
-        throw new UnsupportedOperationException("Da implementare");
-    }
-
-    /**
-     * @brief Restituisce la dimensione del lato dell'icona.
-     *
-     * @return Il lato dell'icona in pixel.
-     */
-    public double getSize() {
+    public double getSize()
+    {
         return size;
     }
 
+
+    /*------------------SETTER------------------*/
+
+
+    /**
+     * @brief Imposta l'icona da mostrare e la ridisegna
+     * @param name Nome di una delle icone previste dal componente
+     */
+    public void setName(String name)
+    {
+        if(name == null)
+            throw new IllegalArgumentException("Icon name cannot be null");
+
+        glyph.setContent(Glyph.valueOf(name).path);
+        this.name = name;
+    }   
+
     /**
      * @brief Imposta il lato dell'icona e la ridimensiona mantenendo le proporzioni
-     *
-     * @param size Lato dell'icona in pixel, deve essere > 0
+     * @param size Lato dell'icona in pixel
      */
-    public void setSize(double size) {
-        throw new UnsupportedOperationException("Da implementare");
+    public void setSize(double size)
+    {
+        if(size <= 0)
+            throw new IllegalArgumentException("Icon size must be positive");
+
+        this.size = size;
+        double scale = size / GRID;
+        glyph.setScaleX(scale);
+        glyph.setScaleY(scale);
+
+        setMinSize(size, size);
+        setPrefSize(size, size);
+        setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
     }
 }
