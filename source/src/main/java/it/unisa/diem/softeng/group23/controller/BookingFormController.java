@@ -90,13 +90,16 @@ public class BookingFormController
      * @param[in] classroomService Servizio delle aule, usato per popolare il menu delle aule
      * @param[in] lecturerService Servizio dei docenti, usato per popolare il menu dei docenti
      */
-    public BookingFormController(BookingService bookingService, ClassroomService classroomService,
-                                 LecturerService lecturerService)
+    public BookingFormController(BookingService bookingService, ClassroomService classroomService, LecturerService lecturerService)
     {
         this.bookingService = bookingService;
         this.classroomService = classroomService;
         this.lecturerService = lecturerService;
     }
+
+
+    /*------------------METHODS------------------*/
+
 
     /**
      * @brief Inizializza i componenti del modulo dopo il caricamento del file FXML
@@ -110,8 +113,7 @@ public class BookingFormController
         classroomBox.getItems().setAll(classroomService.getAll());
 
         lecturerBox.getItems().setAll(lecturerService.getAll());
-        lecturerBox.setConverter(new StringConverter<Lecturer>()
-        {
+        lecturerBox.setConverter(new StringConverter<Lecturer>() {
             @Override
             public String toString(Lecturer l)
             {
@@ -128,9 +130,8 @@ public class BookingFormController
         buildTypeCards();
 
         seriesEndPicker.disableProperty().bind(recurringCheck.selectedProperty().not());
-        recurringCheck.selectedProperty().addListener((obs, oldValue, newValue) ->
-        {
-            if (!newValue)
+        recurringCheck.selectedProperty().addListener((obs, oldValue, newValue) -> {
+            if(!newValue)
                 seriesEndPicker.setValue(null);
         });
 
@@ -144,6 +145,7 @@ public class BookingFormController
         errorLabels.put(Field.END_TIME, endError);
         errorLabels.put(Field.SERIES_END, seriesEndError);
         errorLabels.put(Field.GENERAL, generalError);
+
         clearErrors();
     }
 
@@ -159,11 +161,8 @@ public class BookingFormController
      */
     public void prefill(Classroom classroom, LocalDate date, LocalTime startTime, LocalTime endTime)
     {
-        if (classroom != null)
-            classroomBox.getItems().stream()
-                        .filter(c -> c.getId().equals(classroom.getId()))
-                        .findFirst()
-                        .ifPresent(classroomBox::setValue);
+        if(classroom != null)
+            classroomBox.getItems().stream().filter(c -> c.getId().equals(classroom.getId())).findFirst().ifPresent(classroomBox::setValue);
 
         datePicker.setValue(date);
         timePicker.startTimeProperty().set(startTime);
@@ -188,35 +187,23 @@ public class BookingFormController
         formTitle.setText("Modifica prenotazione");
         confirmButton.setText("Salva modifiche");
 
-        classroomBox.getItems().stream()
-                    .filter(c -> c.getId().equals(booking.getClassroomId()))
-                    .findFirst()
-                    .ifPresent(classroomBox::setValue);
-
-        lecturerBox.getItems().stream()
-                   .filter(l -> l.getId().equals(booking.getLecturerId()))
-                   .findFirst()
-                   .ifPresent(lecturerBox::setValue);
-
-        typeGroup.getToggles().stream()
-                 .filter(t -> t.getUserData() == booking.getType())
-                 .findFirst()
-                 .ifPresent(typeGroup::selectToggle);
+        classroomBox.getItems().stream().filter(c -> c.getId().equals(booking.getClassroomId())).findFirst().ifPresent(classroomBox::setValue);
+        lecturerBox.getItems().stream().filter(l -> l.getId().equals(booking.getLecturerId())).findFirst().ifPresent(lecturerBox::setValue);
+        typeGroup.getToggles().stream().filter(t -> t.getUserData() == booking.getType()).findFirst().ifPresent(typeGroup::selectToggle);
 
         titleField.setText(booking.getTitle());
         datePicker.setValue(booking.getDate());
         timePicker.startTimeProperty().set(booking.getStartTime());
         timePicker.endTimeProperty().set(booking.getEndTime());
 
-        if (scope == SeriesChoice.THIS_AND_FOLLOWING && booking.isRecurring())
+        if(scope == SeriesChoice.THIS_AND_FOLLOWING && booking.isRecurring())
         {
             recurringCheck.setSelected(true);
             seriesEndPicker.setValue(lastOccurrenceDate(booking));
         }
         else
-        {
             recurringCheck.setSelected(false);
-        }
+
         recurringCheck.setDisable(true);
     }
 
@@ -230,41 +217,38 @@ public class BookingFormController
         {
             BookingRequest request = buildRequest();
 
-            if (editing == null)
+            if(editing == null)
             {
-                if (request.isRecurring())
+                if(request.isRecurring())
                     bookingService.addRecurring(request);
                 else
                     bookingService.addSingle(request);
             }
-            else if (scope == SeriesChoice.THIS_AND_FOLLOWING)
+            else if(scope == SeriesChoice.THIS_AND_FOLLOWING)
             {
                 List<Booking> preview = bookingService.previewFollowing(editing.getId(), request);
                 int replaced = bookingService.countFollowing(editing.getId());
 
-                String message = "Verranno sostituite " + replaced + " occorrenze con "
-                        + preview.size() + " nuove occorrenze.\nConfermare la modifica?";
-                if (!Dialogs.confirm(window(), message))
+                String message = "Verranno sostituite " + replaced + " occorrenze con " + preview.size() + " nuove occorrenze.\nConfermare la modifica?";
+                if(!Dialogs.confirm(window(), message))
                     return;
 
                 bookingService.updateFollowing(editing.getId(), request);
             }
             else
-            {
                 bookingService.update(editing.getId(), request);
-            }
 
             close();
         }
-        catch (ValidationException e)
+        catch(ValidationException e)
         {
             showErrors(e);
         }
-        catch (ConflictException e)
+        catch(ConflictException e)
         {
             showConflict(e);
         }
-        catch (AppException e)
+        catch(AppException e)
         {
             Dialogs.showException(window(), e);
         }
@@ -293,14 +277,14 @@ public class BookingFormController
         LocalDate date = readDate(datePicker, Field.DATE, errors);
 
         LocalDate seriesEnd = null;
-        if (recurringCheck.isSelected())
+        if(recurringCheck.isSelected())
         {
             seriesEnd = readDate(seriesEndPicker, Field.SERIES_END, errors);
-            if (seriesEnd == null && !errors.containsKey(Field.SERIES_END))
+            if(seriesEnd == null && !errors.containsKey(Field.SERIES_END))
                 errors.put(Field.SERIES_END, "Indicare la data di termine della serie");
         }
 
-        if (!errors.isEmpty())
+        if(!errors.isEmpty())
             throw new ValidationException(errors);
 
         Classroom classroom = classroomBox.getValue();
@@ -312,7 +296,7 @@ public class BookingFormController
         LocalTime startTime = timePicker.startTimeProperty().get();
         LocalTime endTime = timePicker.endTimeProperty().get();
 
-        if (seriesEnd == null)
+        if(seriesEnd == null)
             return new BookingRequest(classroomId, lecturerId, selectedType, title, date, startTime, endTime);
 
         return new BookingRequest(classroomId, lecturerId, selectedType, title, date, startTime, endTime, seriesEnd);
@@ -330,29 +314,27 @@ public class BookingFormController
         Map<Label, String> texts = new LinkedHashMap<>();
         StringBuilder unplaced = new StringBuilder();
 
-        for (Map.Entry<Field, String> entry : e.getErrors().entrySet())
+        for(Map.Entry<Field, String> entry : e.getErrors().entrySet())
         {
             Label label = errorLabels.get(entry.getKey());
-            if (label != null)
+            if(label != null)
                 texts.merge(label, entry.getValue(), (a, b) -> a + "\n" + b);
             else
                 unplaced.append(unplaced.length() > 0 ? "\n" : "").append(entry.getValue());
         }
 
-        texts.forEach((label, text) ->
-        {
+        texts.forEach((label, text) -> {
             label.setText(text);
             label.setVisible(true);
             label.setManaged(true);
         });
 
-        if (unplaced.length() > 0)
+        if(unplaced.length() > 0)
             Dialogs.error(window(), unplaced.toString());
     }
 
     /**
      * @brief Evidenzia e mostra all'utente il dettaglio del conflitto di aula o docente rilevato dal sistema
-     * 
      * @param[in] e L'eccezione ConflictException contenente le informazioni sulla risorsa contesa e sulla prenotazione preesistente
      */
     private void showConflict(ConflictException e)
@@ -375,7 +357,7 @@ public class BookingFormController
         message.append("Aula: ").append(classroomCode(existing.getClassroomId())).append('\n');
         message.append("Docente: ").append(lecturerName(existing.getLecturerId()));
 
-        if (recurringCheck.isSelected())
+        if(recurringCheck.isSelected())
             message.append("\n\nNessuna occorrenza della serie è stata salvata.");
 
         Dialogs.error(window(), message.toString());
@@ -384,7 +366,7 @@ public class BookingFormController
     /** @brief Crea nel contenitore typeCards una card selezionabile per ogni tipo di attività */
     private void buildTypeCards()
     {
-        for (ActivityType type : ActivityType.values())
+        for(ActivityType type : ActivityType.values())
         {
             ToggleButton card = new ToggleButton(type.getLabel());
             card.setUserData(type);
@@ -393,14 +375,13 @@ public class BookingFormController
             typeCards.getChildren().add(card);
         }
 
-        typeGroup.selectedToggleProperty().addListener((obs, oldToggle, newToggle) ->
-            selectedType = newToggle == null ? null : (ActivityType) newToggle.getUserData());
+        typeGroup.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> selectedType = newToggle == null ? null : (ActivityType) newToggle.getUserData());
     }
 
     /** @brief Svuota e nasconde tutte le etichette di errore del modulo */
     private void clearErrors()
     {
-        for (Label label : errorLabels.values())
+        for(Label label : errorLabels.values())
         {
             label.setText("");
             label.setVisible(false);
@@ -421,7 +402,7 @@ public class BookingFormController
     private LocalDate readDate(DatePicker picker, Field field, Map<Field, String> errors)
     {
         String text = picker.getEditor().getText();
-        if (text == null || text.isBlank())
+        if(text == null || text.isBlank())
             return null;
 
         try
@@ -430,7 +411,7 @@ public class BookingFormController
             picker.setValue(date);
             return date;
         }
-        catch (DateTimeParseException ex)
+        catch(DateTimeParseException ex)
         {
             errors.put(field, "Data non valida: usare il formato GG/MM/AAAA");
             return null;
@@ -441,6 +422,7 @@ public class BookingFormController
      * @brief Restituisce la data dell'ultima occorrenza della serie a cui appartiene la prenotazione
      *
      * @param[in] booking Una prenotazione appartenente a una serie
+     * 
      * @return La data dell'ultima occorrenza
      */
     private LocalDate lastOccurrenceDate(Booking booking)
@@ -452,6 +434,7 @@ public class BookingFormController
      * @brief Restituisce il codice dell'aula con l'identificativo indicato
      *
      * @param[in] classroomId Identificativo interno dell'aula
+     * 
      * @return Il codice dell'aula, oppure l'identificativo se l'aula non è nell'elenco
      */
     private String classroomCode(String classroomId)
@@ -463,6 +446,7 @@ public class BookingFormController
      * @brief Restituisce cognome e nome del docente con l'identificativo indicato
      *
      * @param[in] lecturerId Identificativo interno del docente
+     * 
      * @return Il nome completo del docente, oppure l'identificativo se il docente non è nell'elenco
      */
     private String lecturerName(String lecturerId)
@@ -472,7 +456,6 @@ public class BookingFormController
 
     /**
      * @brief Restituisce la finestra del modulo, usata come proprietaria delle finestre di dialogo
-     *
      * @return La finestra che contiene il modulo
      */
     private Window window()
