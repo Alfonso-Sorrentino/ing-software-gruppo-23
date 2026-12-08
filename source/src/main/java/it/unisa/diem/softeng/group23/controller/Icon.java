@@ -58,7 +58,6 @@ public class Icon extends StackPane
     public Icon()
     {
         getStyleClass().add("icon");
-        glyph.getStyleClass().add("icon-glyph");
         getChildren().add(holder);
         setSize(DEFAULT_SIZE);
     }
