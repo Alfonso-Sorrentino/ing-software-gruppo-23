@@ -34,14 +34,14 @@ import javafx.stage.Window;
  * non annulla.
  *
  * @see LecturerService
- * @see LecturerService
+ * @see LecturerController
  */
 public class LecturerFormController
 {
     
-    private final LecturerService lecturerService;  ///< Servizio usato per inserire e modificare i docenti. */
-    private Map<Field, Label> errorLabels;          ///< Etichette di errore mostrate sotto i campi, associate al campo a cui si riferiscono. */
-    private Lecturer editing;                       ///< Docente in modifica. Vale null se il modulo è in modalità di inserimento. */
+    private final LecturerService lecturerService;  ///< Servizio usato per inserire e modificare i docenti
+    private Map<Field, Label> errorLabels;          ///< Etichette di errore mostrate sotto i campi, associate al campo a cui si riferiscono
+    private Lecturer editing;                       ///< Docente in modifica. Vale null se il modulo è in modalità di inserimento
 
     @FXML private Label titleLabel;                 ///< Titolo del modulo
     @FXML private TextField emailField;             ///< Campo dell'e-mail istituzionale
@@ -119,8 +119,9 @@ public class LecturerFormController
      * Le tabelle vengono aggiornate tramite la notifica di ArchiveStore
      *
      * Se i dati non sono validi o l'e-mail appartiene a un altro docente, mostra gli errori
-     * con showErrors() e lascia il modulo aperto. Se il salvataggio dell'archivio fallisce,
-     * mostra l'errore con Dialogs.showException() e lascia il modulo aperto con i dati inseriti.
+     * con showErrors() e lascia il modulo aperto. 
+     * Se il salvataggio dell'archivio fallisce, mostra l'errore con Dialogs.error() e lascia 
+     * il modulo aperto con i dati inseriti.
      */
     @FXML
     public void onSave()

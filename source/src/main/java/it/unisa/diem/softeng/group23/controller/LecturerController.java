@@ -25,9 +25,8 @@ import javafx.stage.Window;
  * @class LecturerController
  * @brief Controller della vista per la gestione dei docenti, fornito di campo di ricerca
  * 
- * Coordina la visualizzazione della tabella dei docenti e la relativa ricerca testuale per nome, 
- * cognome o email. Avvia l'inserimento, la modifica e la cancellazione dei docenti delegando i 
- * moduli a `LecturerFormController`
+ * Coordina la visualizzazione della tabella dei docenti e la relativa ricerca testuale per cognome o email. 
+ * Avvia l'inserimento, la modifica e la cancellazione dei docenti delegando i moduli a `LecturerFormController`.
  * 
  * Dopo un'operazione non aggiorna la tabella da sé: la modifica salvata viene notificata
  * a `MainController`, che invoca `refresh()` su tutte le aree.
@@ -181,8 +180,8 @@ public class LecturerController
     }
 
     /**
-     * @brief Restituisce la finestra del modulo, proprietaria delle finestre di dialogo
-     * @return Finestra del modulo
+     * @brief Restituisce la finestra principale, proprietaria dei moduli e delle finestre di dialogo
+     * @return Finestra principale
      */
     private Window window()
     {

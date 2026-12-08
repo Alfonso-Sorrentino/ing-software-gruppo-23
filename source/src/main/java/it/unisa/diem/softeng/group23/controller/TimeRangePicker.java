@@ -56,7 +56,7 @@ public class TimeRangePicker extends HBox
     /**
      * @brief Crea un nuovo selettore degli orari
      *
-     * Crea le due liste di orari, senza alcun orario selezionato e senza fasce segnalate come occupate.
+     * Crea una griglia di orari, senza alcun orario selezionato e senza fasce segnalate come occupate.
      */
     public TimeRangePicker()
     {
