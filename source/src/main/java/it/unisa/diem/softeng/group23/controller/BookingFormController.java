@@ -9,22 +9,18 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.EnumMap;
-import java.util.LinkedHashMap;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
 
 import it.unisa.diem.softeng.group23.exception.AppException;
-import it.unisa.diem.softeng.group23.exception.Field;
-import it.unisa.diem.softeng.group23.exception.ConflictKind;
 import it.unisa.diem.softeng.group23.exception.ConflictException;
 import it.unisa.diem.softeng.group23.exception.ValidationException;
-import it.unisa.diem.softeng.group23.model.ActivityType;
+import it.unisa.diem.softeng.group23.exception.Field;
 import it.unisa.diem.softeng.group23.model.Booking;
 import it.unisa.diem.softeng.group23.model.Classroom;
 import it.unisa.diem.softeng.group23.model.Lecturer;
+import it.unisa.diem.softeng.group23.model.ActivityType;
 import it.unisa.diem.softeng.group23.service.BookingService;
 import it.unisa.diem.softeng.group23.service.ClassroomService;
 import it.unisa.diem.softeng.group23.service.LecturerService;
@@ -285,7 +281,7 @@ public class BookingFormController
         }
         catch(AppException e)
         {
-            Dialogs.showException(window(), e);
+            Dialogs.error(window(), e.getMessage());
         }
     }
 
