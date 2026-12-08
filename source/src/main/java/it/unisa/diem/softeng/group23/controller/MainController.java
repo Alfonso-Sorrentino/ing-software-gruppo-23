@@ -115,7 +115,7 @@ public class MainController implements ArchiveListener
      * iniziale dell'archivio e si registra presso ArchiveStore per ricevere le notifiche di modifica.
      */
     @FXML
-    public void inizialize()
+    public void initialize()
     {
         tabs = Map.of(
             navCalendar,   calendarTab,

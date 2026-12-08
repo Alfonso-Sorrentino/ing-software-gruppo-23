@@ -88,7 +88,7 @@ public class CalendarController
 
     @FXML private DatePicker datePicker;                            ///< Selettore della data di riferimento del periodo visualizzato
     @FXML private Label dayTitle;                                   ///< Titolo con il giorno o la settimana visualizzati
-    @FXML private Label summaryLabel;                               ///< Riepilogo del numero di prenotazioni e di aule occupate nel periodo visualizzato
+    @FXML private Label summaryLabel;                               ///< Riepilogo del numero di prenotazioni
 
     @FXML private VBox rowsBox;                                     ///< Contenitore delle righe del calendario, una per aula
 
