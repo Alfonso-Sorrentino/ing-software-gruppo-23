@@ -25,8 +25,6 @@ import javafx.scene.control.ButtonBar.ButtonData;
  */
 public final class Dialogs
 {
-    private static final String APP_TITLE = "Prenotazione Aule";                                                ///< Titolo delle finestre di dialogo
-    private static final String STYLESHEET = "/view/style.css";                                                 ///< Foglio di stile usato se il dialogo non ha una finestra proprietaria
     private static final double ICON_SIZE = 22;                                                                 ///< Lato dell'icona dei dialoghi
 
     private static final ButtonType CONFIRM = new ButtonType("Conferma", ButtonData.OK_DONE);              ///< Pulsante di conferma
@@ -99,9 +97,9 @@ public final class Dialogs
      * @param[in] owner     Finestra proprietaria del dialogo
      * @param[in] operation Operazione da applicare
      * 
-     * @return SeriesChoice.ONLY_THIS per la sola occorrenza selezionata
-     * @return SeriesChoice.THIS_AND_FOLLOWING per l'occorrenza selezionata e le successive
-     * @return SeriesChoice.CANCEL se l'operatore annulla o chiude la finestra
+     * @retval SeriesChoice::ONLY_THIS          Sola occorrenza selezionata
+     * @retval SeriesChoice::THIS_AND_FOLLOWING Occorrenza selezionata e successive
+     * @retval SeriesChoice::CANCEL             L'operatore annulla o chiude la finestra
      */
     public static SeriesChoice chooseSeriesScope(Window owner, String operation)
     {
@@ -124,10 +122,10 @@ public final class Dialogs
      * Intestazione e icona dipendono dal tipo di dialogo: "Errore" per i messaggi di errore,
      * "Conferma" per le richieste all'operatore. Il dialogo è una finestra separata, con una
      * propria scena: per questo riceve esplicitamente i fogli di stile della finestra proprietaria,
-     * o quello predefinito se non ne ha una (ad esempio all'avvio).
+     * o quello predefinito se non ne ha una (ad esempio all'avvio) o se questa non ha fogli di stile.
      *
      * @param[in] type    Tipo di dialogo
-     * @param[in] owner   Finestra proprietaria
+     * @param[in] owner   Finestra proprietaria, `null` se non ancora disponibile
      * @param[in] message Testo da mostrare
      * @param[in] buttons Pulsanti da mostrare
      *
@@ -138,7 +136,7 @@ public final class Dialogs
         boolean isError = type == Alert.AlertType.ERROR;
 
         Alert alert = new Alert(type, message, buttons);
-        alert.setTitle(APP_TITLE);
+        alert.setTitle(ViewLoader.APP_TITLE);
         alert.setHeaderText(isError ? "Errore" : "Conferma");
 
         Icon icon = new Icon();
@@ -149,13 +147,10 @@ public final class Dialogs
         tile.getStyleClass().add("icon-tile");
         alert.setGraphic(tile);
 
-        if(owner != null && owner.getScene() != null)
-        {
+        if(owner != null)
             alert.initOwner(owner);
-            alert.getDialogPane().getStylesheets().addAll(owner.getScene().getStylesheets());
-        }
-        else
-            alert.getDialogPane().getStylesheets().add(Dialogs.class.getResource(STYLESHEET).toExternalForm());
+
+        ViewLoader.applyStyle(alert.getDialogPane());
 
         return alert;
     }
