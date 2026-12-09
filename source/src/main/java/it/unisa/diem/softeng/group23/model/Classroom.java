@@ -172,6 +172,12 @@ public class Classroom implements Comparable<Classroom>
     @Override 
     public int compareTo(Classroom other)
     {
+        if(this == other)
+            return 0;
+        
+        if(other == null)
+            return -1;
+
         return this.getCode().compareToIgnoreCase(other.getCode());
     }
 
