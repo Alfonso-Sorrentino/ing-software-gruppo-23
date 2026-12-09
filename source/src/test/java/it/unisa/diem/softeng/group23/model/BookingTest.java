@@ -87,7 +87,7 @@ public class BookingTest
         assertTrue(booking.compareTo(previousTime) > 0);
 
         assertTrue(booking.compareTo(sameStart) < 0);
-        assertFalse(booking.compareTo(booking) == 0);
+        assertEquals(0, booking.compareTo(booking));
 
         assertTrue(booking.compareTo(nextDate) < 0);
         assertTrue(booking.compareTo(nextTime) < 0);

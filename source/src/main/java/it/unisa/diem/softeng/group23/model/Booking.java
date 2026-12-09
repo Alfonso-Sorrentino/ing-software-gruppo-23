@@ -185,7 +185,7 @@ public class Booking implements Comparable<Booking>
      */
     public LocalDateTime getStartDateTime()
     {
-        return null;
+        return LocalDateTime.of(date, startTime);
     }    
     
     /**
@@ -194,7 +194,7 @@ public class Booking implements Comparable<Booking>
      */
     public LocalDateTime getEndDateTime()
     {
-       return null;
+       return LocalDateTime.of(date, endTime);
     }
     
     
@@ -210,7 +210,7 @@ public class Booking implements Comparable<Booking>
      */
     public boolean isConcluded(LocalDateTime now)
     {
-        return false;
+        return now.isEqual(getEndDateTime()) || now.isAfter(getEndDateTime());
     }
 
     /**
@@ -222,7 +222,7 @@ public class Booking implements Comparable<Booking>
      */
     public boolean hasStarted(LocalDateTime now)
     {
-        return false;
+        return now.isEqual(getStartDateTime()) || now.isAfter(getStartDateTime());
     }
 
     /**
@@ -236,7 +236,7 @@ public class Booking implements Comparable<Booking>
      */
     public boolean overlaps(LocalDate date, LocalTime startTime, LocalTime endTime)
     {
-        return false;
+        return this.date.isEqual(date) && this.startTime.isBefore(endTime) && startTime.isBefore(this.endTime);
     }
 
     /**
@@ -245,7 +245,7 @@ public class Booking implements Comparable<Booking>
      */
     public boolean isRecurring()
     {
-        return false;
+        return seriesId != null;
     }
 
     /**
@@ -262,6 +262,16 @@ public class Booking implements Comparable<Booking>
     @Override 
     public int compareTo(Booking other)
     {
-        return 0;
+        if(this == other)
+            return 0;
+
+        if(other == null)
+            return -1;
+
+        int result = this.getStartDateTime().compareTo(other.getStartDateTime());
+        if(result == 0)
+            return this.id.compareToIgnoreCase(other.getId());
+
+        return result;
     }
 }
