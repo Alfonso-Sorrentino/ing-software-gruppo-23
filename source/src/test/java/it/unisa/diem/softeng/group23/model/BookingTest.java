@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 
 public class BookingTest
 {
-    private static final LocalDate DATE = LocalDate.of(2026, 12, 15);;
+    private static final LocalDate DATE = LocalDate.of(2026, 12, 15);
     private static final LocalTime START_TIME = LocalTime.of(9,0);
     private static final LocalTime END_TIME = LocalTime.of(11, 0);
 

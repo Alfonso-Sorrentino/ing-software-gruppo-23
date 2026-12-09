@@ -96,7 +96,7 @@ public class BookingRequest
      * @brief Restituisce l'identificativo dell'aula
      * @return Identificativo dell'aula
      */
-    public String getClassoroomId()
+    public String getClassroomId()
     {
         return classroomId;
     }

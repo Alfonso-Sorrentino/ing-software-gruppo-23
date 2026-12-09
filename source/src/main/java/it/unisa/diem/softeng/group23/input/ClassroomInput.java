@@ -21,11 +21,11 @@ import it.unisa.diem.softeng.group23.service.ClassroomService;
  */
 public class ClassroomInput
 {
-    private final String code;      ///< Codice dell'aula
-    private final String name;      ///< Nome dell'aula
-    private final String building;  ///< Edificio in cui si trova l'aula
-    private final int floor;        ///< Piano dell'edificio in cui si trova l'aula
-    private final int capacity;     ///< Capienza massima dell'aula
+    private final String code;         ///< Codice dell'aula
+    private final String name;         ///< Nome dell'aula
+    private final String building;     ///< Edificio in cui si trova l'aula
+    private final String floor;        ///< Piano dell'edificio in cui si trova l'aula
+    private final String capacity;     ///< Capienza massima dell'aula
 
     /**
      * @brief Costruttore del Value Object ClassroomInput
@@ -36,7 +36,7 @@ public class ClassroomInput
      * @param[in] floor     Piano dell'edificio in cui si trova l'aula
      * @param[in] capacity  Capienza massima dell'aula
      */
-    public ClassroomInput(String code, String name, String building, int floor, int capacity)
+    public ClassroomInput(String code, String name, String building, String floor, String capacity)
     {
         this.code = code;
         this.name = name;
@@ -80,7 +80,7 @@ public class ClassroomInput
      * @brief Restituisce il piano dell'edificio in cui risiede l'aula
      * @return Piano dell'edificio in cui risiede l'aula
      */
-    public int getFloor()
+    public String getFloor()
     {
         return floor;
     }
@@ -89,7 +89,7 @@ public class ClassroomInput
      * @brief Restituisce la capienza massima dell'aula
      * @return Capienza massima dell'aula
      */
-    public int getCapacity()
+    public String getCapacity()
     {
         return capacity;
     }

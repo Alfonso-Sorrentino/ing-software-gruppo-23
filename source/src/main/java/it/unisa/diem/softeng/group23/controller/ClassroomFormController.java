@@ -13,7 +13,6 @@ import it.unisa.diem.softeng.group23.model.Classroom;
 import it.unisa.diem.softeng.group23.service.ClassroomService;
 
 import java.util.Map;
-import java.util.EnumMap;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -127,7 +126,7 @@ public class ClassroomFormController
     /**
      * @brief Salva i dati del modulo
      *
-     * Costruisce l'input con buildInput() e invoca ClassroomService.add() in inserimento o
+     * Costruisce l'input con il testo dei campi e invoca ClassroomService.add() in inserimento o
      * ClassroomService.update() in modifica. In caso di successo chiude la finestra: le tabelle
      * si aggiornano tramite la notifica di ArchiveStore.
      *
@@ -143,7 +142,7 @@ public class ClassroomFormController
 
         try 
         {
-            ClassroomInput input = buildInput();
+            ClassroomInput input = new ClassroomInput(codeField.getText(), nameField.getText(), buildingField.getText(), floorField.getText(), capacityField.getText());
 
             if(editing == null)
                 classroomService.add(input);
@@ -171,60 +170,6 @@ public class ClassroomFormController
     public void onCancel() 
     {
         ((Stage) window()).close();
-    }
-
-    /**
-     * @brief Crea l'input dell'aula dai campi del modulo, convertendo piano e capienza in interi
-     *
-     * I testi sono passati così come sono inseriti: la verifica dei vincoli spetta a `ClassroomValidator`.
-     * Per piano e capienza vengono rimossi solo gli spazi iniziali e finali, necessari alla conversione.
-     *
-     * @throws ValidationException Se piano o capienza sono vuoti o non sono numeri interi
-     *
-     * @return Input con i dati del modulo.
-     */
-    private ClassroomInput buildInput() throws ValidationException
-    {
-        Map<Field, String> errors = new EnumMap<>(Field.class);
-
-        Integer floor = parseInteger(floorField, Field.FLOOR, "Il piano", errors);
-        Integer capacity = parseInteger(capacityField, Field.CAPACITY, "La capienza", errors);
-
-        if(!errors.isEmpty())
-            throw new ValidationException(errors);
-
-        return new ClassroomInput(codeField.getText(), nameField.getText(), buildingField.getText(), floor, capacity);
-    }
-
-    /**
-     * @brief Converte in intero il testo di un campo, registrando l'errore se non è possibile
-     *
-     * @param[in] field     Campo da cui leggere il testo
-     * @param[in] key       Campo a cui associare l'eventuale errore
-     * @param[in] subject   Soggetto del messaggio di errore (es. "Il piano")
-     * @param[inout] errors Mappa in cui registrare l'errore
-     *
-     * @return Il valore intero, `null` se il campo è vuoto o non numerico
-     */
-    private Integer parseInteger(TextField field, Field key, String subject, Map<Field, String> errors)
-    {
-        String text = field.getText().trim();
-
-        if(text.isEmpty())
-        {
-            errors.put(key, subject + " è obbligatorio");
-            return null;
-        }
-
-        try
-        {
-            return Integer.valueOf(text);
-        }
-        catch(NumberFormatException e)
-        {
-            errors.put(key, subject + " deve essere un numero intero");
-            return null;
-        }
     }
 
     /**
