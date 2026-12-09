@@ -1,6 +1,6 @@
 /**
  * @file BookingRequest.java
- * @brief Definisce il value object BookingRequest per l'acquisizione dei dati di una prenotazione.
+ * @brief Definisce il value object per l'acquisizione dei dati di una prenotazione
  */
 
 package it.unisa.diem.softeng.group23.input;
@@ -174,6 +174,6 @@ public class BookingRequest
      */
     public boolean isRecurring()
     {
-        return false;
+        return seriesEnd != null;
     }
 }

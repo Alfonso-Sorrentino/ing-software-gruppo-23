@@ -1,10 +1,9 @@
 package it.unisa.diem.softeng.group23.input;
 
 import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 import it.unisa.diem.softeng.group23.model.ActivityType;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
