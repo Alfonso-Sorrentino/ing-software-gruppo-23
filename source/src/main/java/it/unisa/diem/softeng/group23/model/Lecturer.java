@@ -36,7 +36,10 @@ public class Lecturer implements Comparable<Lecturer>
    */
   public Lecturer(String id, String email, String firstName, String lastName) 
   {
-    throw new UnsupportedOperationException("Da implementare");
+    this.id = id;
+    this.email = email;
+    this.firstName = firstName;
+    this.lastName = lastName;
   }
     
 
@@ -49,7 +52,7 @@ public class Lecturer implements Comparable<Lecturer>
    */
   public String getId() 
   {
-    throw new UnsupportedOperationException("Da implementare");
+    return id;
   }
 
   /**
@@ -58,7 +61,7 @@ public class Lecturer implements Comparable<Lecturer>
    */
   public String getEmail() 
   {
-    throw new UnsupportedOperationException("Da implementare");
+    return email;  
   }
     
   /**
@@ -67,7 +70,7 @@ public class Lecturer implements Comparable<Lecturer>
    */    
   public String getFirstName() 
   {
-    throw new UnsupportedOperationException("Da implementare");
+    return firstName;
   }
 
   /**
@@ -76,7 +79,7 @@ public class Lecturer implements Comparable<Lecturer>
    */    
   public String getLastName()
   {
-    throw new UnsupportedOperationException("Da implementare");
+    return lastName;
   }
 
   /**
@@ -85,7 +88,7 @@ public class Lecturer implements Comparable<Lecturer>
    */
   public String getFullName()
   {
-    throw new UnsupportedOperationException("Da implementare");
+    return firstName + " " + lastName;
   }
 
    
@@ -98,7 +101,7 @@ public class Lecturer implements Comparable<Lecturer>
    */
   public void setEmail(String email)
   {
-    throw new UnsupportedOperationException("Da implementare");
+    this.email = email;
   }
 
 
@@ -108,7 +111,7 @@ public class Lecturer implements Comparable<Lecturer>
    */
   public void setFirstName(String firstName)
   {
-    throw new UnsupportedOperationException("Da implementare");
+    this.firstName = firstName;
   }
 
   /**
@@ -117,7 +120,7 @@ public class Lecturer implements Comparable<Lecturer>
    */
   public void setLastName(String lastName)
   {
-    throw new UnsupportedOperationException("Da implementare");
+    this.lastName = lastName;
   }
 
 
@@ -139,6 +142,14 @@ public class Lecturer implements Comparable<Lecturer>
   @Override 
   public int compareTo(Lecturer other)
   {
-    throw new UnsupportedOperationException("Da implementare");
-  } 
+    int result = lastName.compareToIgnoreCase(other.lastName);
+
+    if (result == 0)
+      result = firstName.compareToIgnoreCase(other.firstName);
+
+    if (result == 0)
+      result = id.compareTo(other.id);
+
+    return Integer.signum(result);
+  }
 }
