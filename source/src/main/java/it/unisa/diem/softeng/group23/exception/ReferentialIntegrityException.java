@@ -24,12 +24,17 @@ public class ReferentialIntegrityException extends AppException
 
     /**
      * @brief Costruttore della classe
+     * 
+     * Il messaggio dell'eccezione riporta il numero delle prenotazioni attive.
+     * 
      * @param[in] activeBookings  Numero di prenotazioni attive associate all'aula o al docente
+     * 
+     * @throws IlllegalArgumentException Se il numero di prenotazioni attive non è positivo
      */
     public ReferentialIntegrityException(int activeBookings)
     {
-        super(null);
-        throw new UnsupportedOperationException("Da implementare");
+        super(describe(activeBookings));
+        this.activeBookings = activeBookings;
     }
 
 
@@ -42,6 +47,29 @@ public class ReferentialIntegrityException extends AppException
      */
     public int getActiveBookings()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return activeBookings;
+    }
+
+
+    /*------------------METHODS------------------*/  
+   
+    
+    /**
+     * @brief Verifica il numero di prenotazioni attive e compone il messaggio dell'eccezione
+     * 
+     * @param[in] activeBookings Numero di prenotazioni attive
+     * 
+     * @throws IlllegalArgumentException Se il numero di prenotazioni attive non è positivo
+     * 
+     * @return Messaggio con il numero di prenotazioni attive da cancellare
+     */
+    private static String describe(int activeBookings)
+    {
+        if(activeBookings <= 0)
+            throw new IllegalArgumentException("Active Bookings must be positive");
+
+        String count = activeBookings == 1 ? "è presente 1 prenotazione attiva" : "sono presenti " + activeBookings + " prenotazioni attive";
+
+        return "Impossibile eliminare: " + count + ". Cancellarle prima di procedere.";
     }
 }
