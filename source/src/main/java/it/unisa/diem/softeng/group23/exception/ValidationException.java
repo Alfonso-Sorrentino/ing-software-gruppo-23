@@ -1,6 +1,6 @@
 /**
  * @file ValidationException.java
- * @brief Definisce l'eccezione lanciata a seguito del fallimento della validazione dei dati
+ * @brief Definisce l'eccezione per i dati che non rispettano i vincoli
  */
 
 package it.unisa.diem.softeng.group23.exception;
@@ -29,12 +29,15 @@ public class ValidationException extends AppException
 
     /**
      * @brief Costruttore della classe
+     * 
      * @param[in] errors Mappa che associa ciascun campo errato al relativo messaggio di errore
+     * 
+     * @throws IlllegalArgumentException Se la mappa è nulla o è vuota
      */
     public ValidationException(Map<Field, String> errors)
     {
-        super(null);
-        throw new UnsupportedOperationException("Da implementare");
+        super(describe(errors));
+        this.errors = Map.copyOf(errors);
     }
 
 
@@ -47,7 +50,7 @@ public class ValidationException extends AppException
      */
     public Map<Field, String> getErrors()
     {
-        throw new UnsupportedOperationException("Da implementare");   
+        return errors;   
     }
 
 
@@ -63,6 +66,23 @@ public class ValidationException extends AppException
      */
     public boolean hasError(Field field)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return errors.containsKey(field);
+    }
+
+    /**
+     * @brief Verifica la mappa degli errori e compone il messaggio dell'eccezione
+     * 
+     * @param[in] errors Mappa degli errori da verificare
+     * 
+     * @throws IlllegalArgumentException Se la mappa è nulla o è vuota
+     * 
+     * @return Il messaggio con l'elenco dei messaggi di errore
+     */
+    private static String describe(Map<Field, String>errors)
+    {
+        if(errors == null || errors.isEmpty())
+            throw new IllegalArgumentException("Validation errors cannot be null or empty");
+
+        return "Dati non validi: " + String.join("; ", errors.values());
     }
 }

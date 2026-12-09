@@ -34,13 +34,18 @@ public class ConflictException extends AppException
     /**
      * @brief Costruttore della classe
      * 
+     * Il messaggio dell'eccezione dipende dalla risorsa in conflitto
+     * 
      * @param[in] kind      Risorsa in conflitto
      * @param[in] existing  Prenotazione esistente con cui si sovrappone la prenotazione verificata
+     * 
+     * @throws IlllegalArgumentException Se la risorsa o la prenotazione esistente sono nulle
      */
     public ConflictException(ConflictKind kind, Booking existing)
     {
-        super(null);
-        throw new UnsupportedOperationException("Da implementare");
+        super(describe(kind, existing));
+        this.kind = kind;
+        this.existing = existing;
     }
 
 
@@ -53,7 +58,7 @@ public class ConflictException extends AppException
      */
     public ConflictKind getKind()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return kind;
     }
 
     /**
@@ -62,6 +67,18 @@ public class ConflictException extends AppException
      */
     public Booking getExisting()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return existing;
+    }
+
+
+    /*------------------METHODS------------------*/
+
+
+    private static String describe(ConflictKind kind, Booking existing)
+    {
+        if(kind == null || existing == null)
+            throw new IllegalArgumentException("Conflict Kind and Existing Booking cannot be null");
+
+        return kind == ConflictKind.CLASSROOM ? "L'aula è già occupata nella fascia richiesta" : "Il docente è già occupato nella fascia richiesta";
     }
 }
