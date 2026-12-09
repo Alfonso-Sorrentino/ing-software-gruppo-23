@@ -29,7 +29,7 @@ import java.time.LocalTime;
  */
 public class BookingRequest
 {
-    private final String classoroomId;      ///< Identificativo dell'aula prenotata
+    private final String classroomId;      ///< Identificativo dell'aula prenotata
     private final String lecturerId;        ///< Identificativo del docente responsabile
     private final ActivityType type;        ///< Tipo di attività della prenotazione
     private final String title;             ///< Denominazione dell'attività svolta
@@ -44,7 +44,7 @@ public class BookingRequest
      * 
      * La data di termine della serie è impostata a `null`.
      * 
-     * @param[in] classoroomId  Identificativo dell'aula
+     * @param[in] classroomId  Identificativo dell'aula
      * @param[in] lecturerId    Identificativo del docente
      * @param[in] type          Tipo di attività
      * @param[in] title         Denominazione dell'attività
@@ -52,15 +52,22 @@ public class BookingRequest
      * @param[in] startTime     Orario inizio prenotazione
      * @param[in] endTime       Orario fine prenotazione
      */
-    public BookingRequest(String classoroomId, String lecturerId, ActivityType type, String title, LocalDate date, LocalTime startTime, LocalTime endTime)
+    public BookingRequest(String classroomId, String lecturerId, ActivityType type, String title, LocalDate date, LocalTime startTime, LocalTime endTime)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        this.classroomId = classroomId;
+        this.lecturerId = lecturerId;
+        this.type = type;
+        this.title = title;
+        this.date = date;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.seriesEnd = null;
     }   
 
     /**
      * @brief Costruttore per la richiesta di una prenotazione ricorrente
      * 
-     * @param[in] classoroomId  Identificativo dell'aula
+     * @param[in] classroomId  Identificativo dell'aula
      * @param[in] lecturerId    Identificativo del docente
      * @param[in] type          Tipo di attività
      * @param[in] title         Denominazione dell'attività
@@ -69,9 +76,16 @@ public class BookingRequest
      * @param[in] endTime       Orario fine prenotazione
      * @param[in] seriesEnd     Data di fine della prenotazione ricorrente
      */
-    public BookingRequest(String classoroomId, String lecturerId, ActivityType type, String title, LocalDate date, LocalTime startTime, LocalTime endTime, LocalDate seriesEnd)
+    public BookingRequest(String classroomId, String lecturerId, ActivityType type, String title, LocalDate date, LocalTime startTime, LocalTime endTime, LocalDate seriesEnd)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        this.classroomId = classroomId;
+        this.lecturerId = lecturerId;
+        this.type = type;
+        this.title = title;
+        this.date = date;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.seriesEnd = seriesEnd;
     }
 
 
@@ -84,7 +98,7 @@ public class BookingRequest
      */
     public String getClassoroomId()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return classroomId;
     }
 
     /**
@@ -93,7 +107,7 @@ public class BookingRequest
      */
     public String getLecturerId()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return lecturerId;
     }
 
     /**
@@ -102,7 +116,7 @@ public class BookingRequest
      */
     public ActivityType getType()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return type;
     }
 
     /**
@@ -111,7 +125,7 @@ public class BookingRequest
      */
     public String getTitle()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return title;
     }
 
     /**
@@ -120,7 +134,7 @@ public class BookingRequest
      */
     public LocalDate getDate()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return date;
     }
 
     /**
@@ -129,7 +143,7 @@ public class BookingRequest
      */
     public LocalTime getStartTime()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return startTime;
     }
 
     /**
@@ -138,7 +152,7 @@ public class BookingRequest
      */
     public LocalTime getEndTime()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return endTime;
     }
 
     /**
@@ -147,7 +161,7 @@ public class BookingRequest
      */
     public LocalDate getSeriesEnd()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return seriesEnd;
     }
 
 
@@ -160,6 +174,6 @@ public class BookingRequest
      */
     public boolean isRecurring()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return false;
     }
 }
