@@ -38,7 +38,11 @@ public class ClassroomInput
      */
     public ClassroomInput(String code, String name, String building, int floor, int capacity)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        this.code = code;
+        this.name = name;
+        this.building = building;
+        this.floor = floor;
+        this.capacity = capacity;
     }
 
 
@@ -51,7 +55,7 @@ public class ClassroomInput
      */
     public String getCode()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return code;
     }
 
     /**
@@ -60,7 +64,7 @@ public class ClassroomInput
      */
     public String getName()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return name;
     }
 
     /**
@@ -69,7 +73,7 @@ public class ClassroomInput
      */
     public String getBuilding()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return building;
     }
 
     /**
@@ -78,7 +82,7 @@ public class ClassroomInput
      */
     public int getFloor()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return floor;
     }
 
     /**
@@ -87,6 +91,6 @@ public class ClassroomInput
      */
     public int getCapacity()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return capacity;
     }
 }
