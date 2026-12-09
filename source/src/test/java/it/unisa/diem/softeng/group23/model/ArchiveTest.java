@@ -1,18 +1,12 @@
 package it.unisa.diem.softeng.group23.model;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotSame;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
+import java.util.List;
+import java.util.ArrayList;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.List;
 
 public class ArchiveTest
 {
@@ -26,8 +20,7 @@ public class ArchiveTest
     {
         p3 = new Classroom("c-1", "P3", "Aula P3", "Edificio E", 2, 120);
         rossi = new Lecturer("l-1", "m.rossi@unisa.it", "Mario", "Rossi");
-        analisi = new Booking("b-1", "c-1", "l-1", ActivityType.LECTURE, "Analisi I",
-                              LocalDate.of(2026, 12, 10), LocalTime.of(9, 0), LocalTime.of(11, 0));
+        analisi = new Booking("b-1", "c-1", "l-1", ActivityType.LECTURE, "Analisi I", LocalDate.of(2026, 12, 10), LocalTime.of(9, 0), LocalTime.of(11, 0));
 
         archive = new Archive(new ArrayList<>(List.of(p3)), new ArrayList<>(List.of(rossi)), new ArrayList<>(List.of(analisi)));
     }
