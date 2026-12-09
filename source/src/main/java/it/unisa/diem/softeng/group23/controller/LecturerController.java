@@ -10,7 +10,6 @@ import it.unisa.diem.softeng.group23.exception.AppException;
 import it.unisa.diem.softeng.group23.model.Lecturer;
 import it.unisa.diem.softeng.group23.service.LecturerService;
 
-import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -18,8 +17,9 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.input.KeyCode;
 import javafx.stage.Window;
+import javafx.scene.input.KeyCode;
+import javafx.beans.property.SimpleStringProperty;
 
 /**
  * @class LecturerController
@@ -52,7 +52,10 @@ public class LecturerController
 
     /**
      * @brief Crea il controller con le dipendenze necessarie
+     * 
      * @param[in] lecturerService Servizio dei docenti
+     * 
+     * @throws IllegalArgumentException Se almeno uno dei parametri forniti vale `null`
      */
     public LecturerController(LecturerService lecturerService)
     {

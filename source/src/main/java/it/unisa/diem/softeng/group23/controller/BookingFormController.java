@@ -28,6 +28,14 @@ import it.unisa.diem.softeng.group23.service.ClassroomService;
 import it.unisa.diem.softeng.group23.service.LecturerService;
 import it.unisa.diem.softeng.group23.input.BookingRequest;
 
+import java.util.Map;
+import java.util.List;
+import java.util.Locale;
+import java.util.Comparator;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+
 import javafx.fxml.FXML;
 import javafx.stage.Window;
 import javafx.stage.Stage;
@@ -101,6 +109,8 @@ public class BookingFormController
      * @param[in] bookingService Servizio delle prenotazioni
      * @param[in] classroomService Servizio delle aule, usato per popolare il menu delle aule
      * @param[in] lecturerService Servizio dei docenti, usato per popolare il menu dei docenti
+     * 
+     * @throws IllegalArgumentException Se almeno uno dei parametri forniti vale `null`
      */
     public BookingFormController(BookingService bookingService, ClassroomService classroomService, LecturerService lecturerService, Clock clock)
     {
@@ -472,8 +482,8 @@ public class BookingFormController
     }
 
     /**
-     * @brief Restituisce la finestra del modulo, proprietaria delle finestre di dialogo
-     * @return Finestra del modulo
+     * @brief Restituisce la finestra principale, proprietaria dei moduli e delle finestre di dialogo
+     * @return Finestra principale
      */
     private Window window()
     {

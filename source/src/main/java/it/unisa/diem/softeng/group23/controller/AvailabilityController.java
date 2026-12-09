@@ -79,6 +79,8 @@ public class AvailabilityController
      *
      * @param[in] bookingService  Servizio per la ricerca delle aule disponibili
      * @param[in] lecturerService Servizio per verificare che sia registrato almeno un docente
+     * 
+     * @throws IllegalArgumentException Se almeno uno dei parametri forniti vale `null`
      */
     public AvailabilityController(BookingService bookingService, LecturerService lecturerService)
     {
@@ -237,8 +239,8 @@ public class AvailabilityController
     }
 
     /**
-     * @brief Restituisce la finestra del modulo, proprietaria delle finestre di dialogo
-     * @return Finestra del modulo
+     * @brief Restituisce la finestra principale, proprietaria dei moduli e delle finestre di dialogo
+     * @return Finestra principale
      */
     private Window window()
     {

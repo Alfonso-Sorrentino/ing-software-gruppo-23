@@ -2,15 +2,8 @@
  * @file BookingController.java
  * @brief Definisce il controller della vista per la gestione delle prenotazioni
  */
-package it.unisa.diem.softeng.group23.controller;
 
-import java.time.Clock;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.List;
-import java.util.Map;
-import java.util.function.Function;
-import java.util.stream.Collectors;
+package it.unisa.diem.softeng.group23.controller;
 
 import it.unisa.diem.softeng.group23.exception.AppException;
 import it.unisa.diem.softeng.group23.model.Booking;
@@ -20,8 +13,14 @@ import it.unisa.diem.softeng.group23.service.BookingService;
 import it.unisa.diem.softeng.group23.service.ClassroomService;
 import it.unisa.diem.softeng.group23.service.LecturerService;
 
-import javafx.beans.property.SimpleStringProperty;
-import javafx.css.PseudoClass;
+import java.util.Map;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.function.Function;
+import java.time.Clock;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -32,6 +31,8 @@ import javafx.scene.control.TableView;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Window;
 import javafx.util.StringConverter;
+import javafx.css.PseudoClass;
+import javafx.beans.property.SimpleStringProperty;
 
 /**
  * @class BookingController
@@ -88,6 +89,8 @@ public class BookingController
      * @param[in] classroomService  Servizio delle aule
      * @param[in] lecturerService   Servizio dei docenti
      * @param[in] clock             Riferimento temporale da cui ricavare data e ora correnti
+     * 
+     * @throws IllegalArgumentException Se almeno uno dei parametri forniti vale `null`
      */
     public BookingController(BookingService bookingService, ClassroomService classroomService, LecturerService lecturerService, Clock clock)
     {
@@ -198,7 +201,6 @@ public class BookingController
         });
 
         table.setOnKeyPressed(e -> {
-
             if (e.getCode() == KeyCode.DELETE)
                 onDelete();
         });

@@ -38,7 +38,6 @@ import javafx.stage.Window;
  */
 public class LecturerFormController
 {
-    
     private final LecturerService lecturerService;  ///< Servizio usato per inserire e modificare i docenti
     private Map<Field, Label> errorLabels;          ///< Etichette di errore mostrate sotto i campi, associate al campo a cui si riferiscono
     private Lecturer editing;                       ///< Docente in modifica. Vale null se il modulo è in modalità di inserimento
@@ -55,7 +54,10 @@ public class LecturerFormController
 
     /**
      * @brief Crea il controller con le dipendenze necessarie
+     * 
      * @param[in] lecturerService Servizio dei docenti
+     * 
+     * @throws IllegalArgumentException Se almeno uno dei parametri forniti vale `null`
      */
     public LecturerFormController(LecturerService lecturerService)
     {
@@ -77,7 +79,7 @@ public class LecturerFormController
     {
         titleLabel.setText("Nuovo docente");
 
-         errorLabels = Map.of(
+        errorLabels = Map.of(
             Field.EMAIL,      emailError,
             Field.FIRST_NAME, firstNameError,
             Field.LAST_NAME,  lastNameError,
@@ -151,6 +153,7 @@ public class LecturerFormController
 
     /**
      * @brief Chiude il modulo senza salvare
+     * 
      * L'archivio non viene modificato.
      */
     @FXML
@@ -192,8 +195,8 @@ public class LecturerFormController
     }
 
     /**
-     * @brief Restituisce la finestra del modulo, proprietaria delle finestre di dialogo
-     * @return Finestra del modulo
+     * @brief Restituisce la finestra principale, proprietaria dei moduli e delle finestre di dialogo
+     * @return Finestra principale
      */
     private Window window()
     {

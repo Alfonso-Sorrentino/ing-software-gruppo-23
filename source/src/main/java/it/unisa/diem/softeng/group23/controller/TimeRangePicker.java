@@ -8,21 +8,21 @@ package it.unisa.diem.softeng.group23.controller;
 import it.unisa.diem.softeng.group23.model.Booking;
 import it.unisa.diem.softeng.group23.model.Constraints;
 
-import javafx.beans.property.ObjectProperty;
-import javafx.beans.property.SimpleObjectProperty;
-import javafx.css.PseudoClass;
+import java.util.ArrayList;
+import java.util.List;
+import java.time.Duration;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.time.Duration;
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
+import javafx.css.PseudoClass;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
 
 /**
  * @brief Controllo grafico per scegliere l'ora di inizio e l'ora di fine di una prenotazione
@@ -45,8 +45,8 @@ public class TimeRangePicker extends HBox
     private static final PseudoClass IN_RANGE = PseudoClass.getPseudoClass("in-range"); ///< Stato CSS degli slot compresi nella fascia
     private static final PseudoClass BUSY = PseudoClass.getPseudoClass("busy");         ///< Stato CSS degli slot occupati
 
-    private final ObjectProperty<LocalTime> startTime;  ///< Orario di inizio selezionato - Incluso. Vale `null` se non selezionato
-    private final ObjectProperty<LocalTime> endTime;    ///< Orario di fine selezionato - Escluso. Vale `null` se non selezionato
+    private final ObjectProperty<LocalTime> startTime;      ///< Orario di inizio selezionato - Incluso. Vale `null` se non selezionato
+    private final ObjectProperty<LocalTime> endTime;        ///< Orario di fine selezionato - Escluso. Vale `null` se non selezionato
 
     private final List<Button> slots = new ArrayList<>();   ///< Pulsanti della griglia: l'i-esimo rappresenta lo slot che inizia a OPENING_TIME + i slot
     private final Label caption = new Label();              ///< Didascalia: "Inizio" o "Fine" in base alla scelta attesa

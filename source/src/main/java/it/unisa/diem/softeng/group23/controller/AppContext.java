@@ -43,6 +43,8 @@ public class AppContext
      * @param[in] bookingService    Servizio per la gestione delle prenotazioni
      * @param[in] archiveLocation   Percorso del file di archivio, ottenuto da `ArchiveRepository.getLocation()`
      * @param[in] clock             Riferimento temporale da cui ricavare data e ora correnti
+     * 
+     * @throws IllegalArgumentException Se almeno uno dei parametri forniti vale `null`
      */
     public AppContext(ArchiveStore store, ClassroomService classroomService, LecturerService lecturerService, BookingService bookingService, Path archiveLocation, Clock clock)
     {
@@ -65,6 +67,8 @@ public class AppContext
      * @brief Crea il controller del tipo richiesto dal file FXML
      * 
      * @param[in] type Classe del controller da creare, letta dal file FXML
+     * 
+     * @throws IllegalArgumentException Se viene ricevuto un controller non appartenente all'applicazione
      * 
      * @return Istanza del controller creato
      */

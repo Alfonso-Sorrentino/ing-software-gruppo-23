@@ -98,6 +98,8 @@ public class CalendarController
      * @param[in] classroomService  Servizio delle aule 
      * @param[in] bookingService    Servizio delle prenotazioni
      * @param[in] clock             Riferimento temporale da cui ricavare data e ora correnti
+     * 
+     * @throws IllegalArgumentException Se almeno uno dei parametri forniti vale `null`
      */
     public CalendarController(ClassroomService classroomService, BookingService bookingService, Clock clock) 
     {
@@ -389,8 +391,10 @@ public class CalendarController
                     cell.getStyleClass().add("week-past");
 
                 for(Booking booking : bookings)
+                {
                     if(booking.getClassroomId().equals(classroom.getId()) && booking.getDate().equals(day))
                         cell.getChildren().add(createEvent(booking));
+                }
 
                 if(cell.getChildren().isEmpty())
                 {

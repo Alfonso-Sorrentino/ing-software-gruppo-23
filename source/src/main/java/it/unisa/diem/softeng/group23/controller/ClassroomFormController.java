@@ -59,8 +59,11 @@ public class ClassroomFormController
 
 
     /**
-     * @brief Crea il controller con le dipendenze necessarie, è invocato da AppContext.
+     * @brief Crea il controller con le dipendenze necessarie
+     * 
      * @param[in] classroomService Servizio delle aule
+     * 
+     * @throws IllegalArgumentException Se almeno uno dei parametri forniti vale `null`
      */
     public ClassroomFormController(ClassroomService classroomService) 
     {
@@ -244,8 +247,8 @@ public class ClassroomFormController
     }
 
     /**
-     * @brief Restituisce la finestra del modulo, proprietaria delle finestre di dialogo
-     * @return Finestra del modulo
+     * @brief Restituisce la finestra principale, proprietaria dei moduli e delle finestre di dialogo
+     * @return Finestra principale
      */
     private Window window()
     {

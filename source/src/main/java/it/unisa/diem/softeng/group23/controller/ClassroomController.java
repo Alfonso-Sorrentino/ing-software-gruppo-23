@@ -10,7 +10,9 @@ import it.unisa.diem.softeng.group23.exception.Field;
 import it.unisa.diem.softeng.group23.exception.ValidationException;
 import it.unisa.diem.softeng.group23.model.Classroom;
 import it.unisa.diem.softeng.group23.service.ClassroomService;
-import javafx.beans.property.SimpleStringProperty;
+
+import java.util.List;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -21,7 +23,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Window;
 
-import java.util.List;
+import javafx.beans.property.SimpleStringProperty;
 
 /**
  * @class ClassroomController
@@ -59,8 +61,11 @@ public class ClassroomController
     
 
     /**
-     * @brief Crea il controller con le dipendenze necessarie.
+     * @brief Crea il controller con le dipendenze necessarie
+     * 
      * @param[in] classroomService Servizio delle aule
+     * 
+     * @throws IllegalArgumentException Se almeno uno dei parametri forniti vale `null`
      */
     public ClassroomController(ClassroomService classroomService)
     {
@@ -233,9 +238,11 @@ public class ClassroomController
     }
 
     /**
-     * @brief Legge e converte il valore numerico della capienza minima inserito nel relativo filtro.
+     * @brief Legge e converte il valore numerico della capienza minima inserito nel relativo filtro
+     * 
+     * @throws NumberFormatException Se il campo non contiene un numero intero
+     * 
      * @return Il valore intero della capienza minima come Integer, oppure null se il campo è vuoto.
-     * @throws NumberFormatException se il campo non contiene un numero intero.
      */
     private Integer parseMinCapacity()
     {

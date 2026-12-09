@@ -91,6 +91,8 @@ public class MainController implements ArchiveListener
      * @param[in] lecturerService   Servizio dei docenti
      * @param[in] bookingService    Servizio delle prenotazioni
      * @param[in] archiveLocation   Percorso del file dell'archivio
+     * 
+     * @throws IllegalArgumentException Se almeno uno dei parametri forniti vale `null`
      */
     public MainController(ArchiveStore store, ClassroomService classroomService, LecturerService lecturerService, BookingService bookingService, Path archiveLocation)
     {
