@@ -7,6 +7,8 @@ package it.unisa.diem.softeng.group23.model;
 
 import java.util.*;
 
+import it.unisa.diem.softeng.group23.service.ArchiveStore;
+
 /**
  * @class Archive
  * @brief Archivio in memoria di aule, docenti e prenotazioni
@@ -37,7 +39,9 @@ public class Archive
      */
     public Archive()
     {
-        
+        this.classrooms = new ArrayList<>();
+        this.lecturers  = new ArrayList<>();
+        this.bookings   = new ArrayList<>();
     }
 
     /**
@@ -53,7 +57,9 @@ public class Archive
      */
     public Archive(List<Classroom> classrooms, List<Lecturer> lecturers, List<Booking> bookings)
     {
-
+        this.classrooms = (classrooms == null) ? new ArrayList<>() : new ArrayList<>(classrooms);
+        this.lecturers  = (lecturers  == null) ? new ArrayList<>() : new ArrayList<>(lecturers);
+        this.bookings   = (bookings   == null) ? new ArrayList<>() : new ArrayList<>(bookings);
     }
 
 
@@ -66,7 +72,7 @@ public class Archive
      */
     public List<Classroom> getClassrooms() 
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return classrooms;
     }
 
     /**
@@ -75,7 +81,7 @@ public class Archive
      */
     public List<Lecturer> getLecturers() 
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return lecturers;
     }
 
     /**
@@ -84,7 +90,7 @@ public class Archive
      */
     public List<Booking> getBookings() 
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return bookings;
     }
 
 
@@ -101,7 +107,12 @@ public class Archive
      */
     public Classroom findClassroom(String id)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        for (Classroom c : classrooms)
+        {
+            if (c.getId().equals(id))
+                return c;
+        }
+        return null;
     }
 
     /**
@@ -114,7 +125,12 @@ public class Archive
      */
     public Lecturer findLecturer(String id)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        for (Lecturer l : lecturers)
+        {
+            if (l.getId().equals(id))
+                return l;
+        }
+        return null;
     }
 
     /**
@@ -127,7 +143,12 @@ public class Archive
      */
     public Booking findBooking(String id)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        for (Booking b : bookings)
+        {
+            if (b.getId().equals(id))
+                return b;
+        }
+        return null;
     }
 
     /**
@@ -136,6 +157,18 @@ public class Archive
      */
     public Archive copy()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        List<Classroom> classroomsCopy = new ArrayList<>();
+        for (Classroom c : classrooms)
+        {
+            classroomsCopy.add(new Classroom(c.getId(), c.getCode(), c.getName(), c.getBuilding(), c.getFloor(), c.getCapacity()));
+        }
+
+        List<Lecturer> lecturersCopy = new ArrayList<>();
+        for (Lecturer l : lecturers)
+        {
+            lecturersCopy.add(new Lecturer(l.getId(), l.getEmail(), l.getFirstName(), l.getLastName()));
+        }
+
+        return new Archive(classroomsCopy, lecturersCopy, bookings);
     }
 }
