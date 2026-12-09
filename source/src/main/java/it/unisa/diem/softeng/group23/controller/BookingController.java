@@ -247,6 +247,12 @@ public class BookingController
     @FXML
     public void onNew()
     {
+        if(lecturerService.getAll().isEmpty())
+        {
+            Dialogs.error(window(), "Nessun docente registrato: inserire almeno un docente prima di prenotare un'aula");
+            return;
+        }
+
         ViewLoader.<BookingFormController>openModal("BookingFormView.fxml", window(), c -> { });
     }
 
@@ -337,9 +343,9 @@ public class BookingController
             {
                 int count = bookingService.countFollowing(booking.getId());
 
-                if (count <= 1)
+                if(count <= 1 && Dialogs.confirmDeletion(window(), "La prenotazinoe verrà cancellata"))
                     bookingService.delete(booking.getId());
-                else if (Dialogs.confirmDeletion(window(), "Verranno cancellate " + count + " occorrenze"))
+                else if(Dialogs.confirmDeletion(window(), "Verranno cancellate " + count + " occorrenze"))
                     bookingService.deleteFollowing(booking.getId());
             }
         }

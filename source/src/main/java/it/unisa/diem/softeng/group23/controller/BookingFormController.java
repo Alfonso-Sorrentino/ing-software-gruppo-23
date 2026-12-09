@@ -51,8 +51,7 @@ import javafx.util.converter.LocalDateStringConverter;
  *
  * È aperto da `BookingController`, nel caso di una nuova prenotazione o modifica, e da `AvailabilityController`,
  * per la prenotazione di un'aula libera con i campi precompilati. 
- * Gli errori di validazione sono mostrati sotto i campi, i conflitti sotto il campo dell'aula o del docente e nel 
- * riquadro in fondo al modulo, che resta aperto finché l'operazione non riesce o l'operatore annulla.
+ * Gli errori di validazione sono mostrati sotto i campi mentre i conflitti in un modale dedicato.
  *
  * @see BookingService
  * @see TimeRangePicker
@@ -82,7 +81,7 @@ public class BookingFormController
     @FXML private DatePicker datePicker;                        ///< Selettore per la data della prenotazione
     @FXML private TimeRangePicker timePicker;                   ///< Selettore della fascia oraria
     @FXML private CheckBox recurringCheck;                      ///< Flag di prenotazione ricorrente
-    @FXML private DatePicker seriesEndPicker;                   ///< Selettore per la della data di termine della serie
+    @FXML private DatePicker seriesEndPicker;                   ///< Selettore della data di termine della serie
     @FXML private Button confirmButton;                         ///< Pulsante di conferma
             
     @FXML private Label classroomError;                         ///< Etichetta di errore dell'aula
@@ -324,7 +323,7 @@ public class BookingFormController
      * Una data non convertibile, o una data di termine mancante con la ricorrenza attiva,
      * è segnalata senza invocare il servizio. Gli altri vincoli sono verificati dal servizio.
      * 
-     * @throws ValidationException Se una data non è convertibile o manca la data di termine della serie
+     * @throws ValidationException Se manca la data di termine della serie
      * 
      * @return Richiesta con i dati inseriti
      */

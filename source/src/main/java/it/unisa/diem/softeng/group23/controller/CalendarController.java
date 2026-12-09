@@ -52,7 +52,6 @@ import javafx.beans.binding.DoubleBinding;
  * data selezionata mentre la vista settimanale mostra i giorni da lunedì a sabato della settimana
  * che contiene la data selezionata.
  *
- * È incluso nella finestra principale da `MainController` e creato da `AppContext`.
  * La vista viene ridisegnata da `MainController`, tramite `refresh()`, dopo ogni modifica
  * salvata nell'archivio.
  *

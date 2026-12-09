@@ -109,7 +109,7 @@ public class MainController implements ArchiveListener
 
 
     /**
-     * @brief Inizializza le schede. Viene invocato dal ViewLoader in seguito al caricamento dei campi FXML
+     * @brief Inizializza le schede. Viene invocato dal FXMLLoader in seguito al caricamento dei campi FXML
      * 
      * Associa ogni pulsante di navigazione al proprio pannello, mostra l'area selezionata, visualizza lo stato 
      * iniziale dell'archivio e si registra presso ArchiveStore per ricevere le notifiche di modifica.
