@@ -117,7 +117,7 @@ public class LecturerFormController
     /**
      * @brief Salva i dati del modulo
      *
-     * Legge i campi, crea l'input con `buildInput()`, invoca l'add o l'update in base all'azione che si 
+     * Costruisce l'input con il testo dei campi, invoca l'add o l'update in base all'azione che si 
      * sta compiendo e chiude la finestra.
      * Le tabelle vengono aggiornate tramite la notifica di ArchiveStore
      *
@@ -133,7 +133,7 @@ public class LecturerFormController
 
         try
         {
-            LecturerInput input = buildInput();
+            LecturerInput input = new LecturerInput(emailField.getText(), firstNameField.getText(), lastNameField.getText());
 
             if(editing == null)
                 lecturerService.add(input);
@@ -161,19 +161,6 @@ public class LecturerFormController
     public void onCancel()
     {
         ((Stage) window()).close();
-    }
-
-    /**
-     * @brief Crea l'input del docente dai campi del modulo.
-     *
-     * I campi sono tutti testuali, quindi non serve alcuna conversione: i testi sono passati
-     * così come sono inseriti e la loro verifica spetta a `LecturerValidator`.
-     *
-     * @return Input con i dati del modulo.
-     */
-    private LecturerInput buildInput()
-    {
-        return new LecturerInput(emailField.getText(), firstNameField.getText(), lastNameField.getText());
     }
 
     /**

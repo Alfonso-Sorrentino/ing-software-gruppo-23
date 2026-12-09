@@ -18,7 +18,7 @@ public class ClassroomValidatorTest
     private ClassroomValidator validator;
 
     @BeforeEach
-    public void setUp()
+    public void setup()
     {
         validator = new ClassroomValidator();
     }

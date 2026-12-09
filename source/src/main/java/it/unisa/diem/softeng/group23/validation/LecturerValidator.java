@@ -26,16 +26,6 @@ import it.unisa.diem.softeng.group23.service.LecturerService;
  */
 public class LecturerValidator 
 {
-    /** @brief Crea un nuovo validatore dei docenti */
-    public LecturerValidator()
-    {
-        throw new UnsupportedOperationException("Da implementare");
-    }
-
-
-    /*------------------METHODS------------------*/
-
-
     /**
      * @brief Verifica i vincoli dei dati di un docente e ne restituisce la versione normalizzata
      * 
@@ -47,6 +37,6 @@ public class LecturerValidator
      */
     public LecturerInput validate(LecturerInput input) throws ValidationException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return null;
     }
 }
