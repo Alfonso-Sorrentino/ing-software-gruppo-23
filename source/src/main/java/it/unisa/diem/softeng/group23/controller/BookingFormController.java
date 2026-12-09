@@ -5,16 +5,6 @@
 
 package it.unisa.diem.softeng.group23.controller;
 
-import java.util.Comparator;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.time.LocalDate;
-import java.time.LocalTime;
-import java.time.Clock;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-
 import it.unisa.diem.softeng.group23.exception.AppException;
 import it.unisa.diem.softeng.group23.exception.ConflictException;
 import it.unisa.diem.softeng.group23.exception.ValidationException;
@@ -32,8 +22,10 @@ import java.util.Map;
 import java.util.List;
 import java.util.Locale;
 import java.util.Comparator;
+import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 import javafx.fxml.FXML;
@@ -184,7 +176,6 @@ public class BookingFormController
         classroomBox.valueProperty().addListener((obs, oldRoom, newRoom) -> updateBusySlots());
         lecturerBox.valueProperty().addListener((obs, oldLecturer, newLecturer) -> updateBusySlots());
         datePicker.valueProperty().addListener((obs, oldDate, newDate) -> updateBusySlots());
-
 
         errorLabels = Map.of(
             Field.CLASSROOM,    classroomError,
