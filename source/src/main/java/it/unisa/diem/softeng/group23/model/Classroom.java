@@ -13,9 +13,9 @@ package it.unisa.diem.softeng.group23.model;
  * Il codice è univoco tra le aule, in maiuscolo e conforme a Constraints.CLASSROOM_CODE. 
  * I valori si assumono già validati e normalizzati da {@ref ClassroomValidator}: la classe non effettua controlli.
  * Le prenotazioni referenziano l'aula tramite id, quindi la modifica del codice non le invalida.
- *
- * @see Constraints
- */
+*
+* @see Constraints
+*/
 public class Classroom implements Comparable<Classroom>
 {
     private final String id;    ///< Identificativo univoco dell'aula. Non modificabile
@@ -28,18 +28,24 @@ public class Classroom implements Comparable<Classroom>
     
     /**
      * @brief Costruttore della classe Classroom
-     *
-     * @param[in] id            Identificantivo univoco del docente non modificabile dall'utente
-     * @param[in] code          Codice dell'aula
-     * @param[in] name          Nome dell'aula
-     * @param[in] building      Edificio dell'aula
-     * @param[in] floor         Piano dell'edificio
-     * @param[in] capacity      Capienza massima dei posti
+    *
+    * @param[in] id            Identificantivo univoco del docente non modificabile dall'utente
+    * @param[in] code          Codice dell'aula
+    * @param[in] name          Nome dell'aula
+    * @param[in] building      Edificio dell'aula
+    * @param[in] floor         Piano dell'edificio
+    * @param[in] capacity      Capienza massima dei posti
     */
     public Classroom(String id, String code, String name, String building, int floor, int capacity)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        this.id = id;
+        this.code = code;
+        this.name = name;
+        this.building = building;
+        this.floor = floor;
+        this.capacity = capacity;
     }
+   
 
 
     /*------------------GETTER------------------*/    
@@ -51,7 +57,7 @@ public class Classroom implements Comparable<Classroom>
      */
     public String getId()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return id;
     }
 
     /**
@@ -60,7 +66,7 @@ public class Classroom implements Comparable<Classroom>
      */
     public String getCode()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return code;
     }
 
     /**
@@ -69,7 +75,7 @@ public class Classroom implements Comparable<Classroom>
     */
     public String getName()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return name;
     }
 
     /**
@@ -78,7 +84,7 @@ public class Classroom implements Comparable<Classroom>
      */
     public String getBuilding()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return building;
     }
 
     /**
@@ -87,7 +93,7 @@ public class Classroom implements Comparable<Classroom>
      */
     public int getFloor()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return floor;
     }
 
     /**
@@ -96,7 +102,7 @@ public class Classroom implements Comparable<Classroom>
      */
     public int getCapacity()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return capacity;
     }
 
 
@@ -109,7 +115,7 @@ public class Classroom implements Comparable<Classroom>
      */
     public void setCode(String code)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        this.code = code;
     }
 
     /**
@@ -118,7 +124,7 @@ public class Classroom implements Comparable<Classroom>
      */
     public void setName(String name)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        this.name = name;
     }
 
     /**
@@ -127,7 +133,7 @@ public class Classroom implements Comparable<Classroom>
      */
     public void setBuilding(String building)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        this.building = building;
     }
 
     /**
@@ -136,7 +142,7 @@ public class Classroom implements Comparable<Classroom>
      */
     public void setFloor(int floor)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        this.floor = floor;
     }
 
     /**
@@ -145,7 +151,7 @@ public class Classroom implements Comparable<Classroom>
      */
     public void setCapacity(int capacity)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        this.capacity = capacity;
     }
 
 
@@ -159,23 +165,30 @@ public class Classroom implements Comparable<Classroom>
     * 
     * @param[in] other Aula con cui effettuare il confronto
     * 
-    * @return -1 se questa aula precede `other`
-    * @return 0 le due aule coincidono per codice  
-    * @return 1 se questa aula segue `other`
+    * @return <0 se questa aula precede `other`
+    * @return =0 le due aule coincidono per codice  
+    * @return >0 se questa aula segue `other`
     */
     @Override 
     public int compareTo(Classroom other)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return this.getCode().compareToIgnoreCase(other.getCode());
     }
 
     /**
      * @brief Restituisce tutte le informazioni di un'aula sottoforma di stringa. 
-     * @return Una strinfa con codice, nome, edificio, piano e capienza dell'aula
+     * @return Una stringa con codice, nome, edificio, piano e capienza dell'aula
      */
     @Override 
     public String toString()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        StringBuffer msg = new StringBuffer();
+        msg.append(getCode() + " \n");
+        msg.append(getName() + " \n");
+        msg.append(getBuilding() + " \n");
+        msg.append(getFloor() + " \n");
+        msg.append(getCapacity());
+
+        return msg.toString();
     }
 }
