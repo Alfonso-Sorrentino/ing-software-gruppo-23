@@ -43,7 +43,7 @@ public class Archive
     /**
      * @brief Costruttore per l'inizializzazione dell'archivio
      * 
-     * Crea un'isranza di Archive popolando le collezioni interne con i dati forniti in ingresso.
+     * Crea un'istanza di Archive popolando le collezioni interne con i dati forniti in ingresso.
      * Le liste ricevute sono copiate: modifiche successive alle liste originali non influiscono sull'archivio.
      * In caso di paramentri nulli, le rispettive liste vengono instanziate vuote.
      * 

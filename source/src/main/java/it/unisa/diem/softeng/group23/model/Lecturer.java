@@ -135,9 +135,9 @@ public class Lecturer implements Comparable<Lecturer>
    * 
    * @param[in] other Docente con cui effettuare il confronto
    * 
-   * @return -1 se questo docente precede `other`
-   * @return 0 i due docenti coincidono per cognome, nome e id  
-   * @return 1 se questo docente segue `other`
+   * @return valore negativo se questo docente precede `other`
+   * @return 0 se i due docenti coincidono per cognome, nome e id
+   * @return valore positivo se questo docente segue `other`
    */
   @Override 
   public int compareTo(Lecturer other)
@@ -150,6 +150,6 @@ public class Lecturer implements Comparable<Lecturer>
     if (result == 0)
       result = id.compareTo(other.id);
 
-    return Integer.signum(result);
+    return result;
   }
 }
