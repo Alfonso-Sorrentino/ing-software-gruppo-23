@@ -5,6 +5,8 @@
 
 package it.unisa.diem.softeng.group23.exception;
 
+import java.time.format.DateTimeFormatter;
+
 import it.unisa.diem.softeng.group23.model.Booking;
 
 /**
@@ -24,15 +26,23 @@ import it.unisa.diem.softeng.group23.model.Booking;
  */
 public class BookingStartedException extends AppException
 {
-    private final Booking booking;     ///< Prenotazione già iniziata o conclusa su cui si è tentata l'operazione
+    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");    ///< Formato della data nel messaggio
+    private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm");         ///< Formato dell'ora nel messaggio
+    
+    private final Booking booking;      ///< Prenotazione già iniziata o conclusa su cui si è tentata l'operazione
     
     /**
      * @brief Costruttore della classe
+     * 
+     * Il messaggio dell'eccezione riporta denominazione, data e ora di inizio e fine della prenotazione.
+     * 
      * @param[in] booking Prenotazione già iniziata o conclusa che non può essere modificata o cancellata
+     * 
+     * @throws IllegalArgumentException Se la prenotazione è nulla
      */
     public BookingStartedException(Booking booking)
     {
-        super("La prenotazione è già iniziata o conclusa: non può essere modificata o cancellata.");
+        super(describe(booking));
         this.booking = booking;
     }
 
@@ -47,5 +57,26 @@ public class BookingStartedException extends AppException
     public Booking getBooking()
     {
         return booking;
+    }
+
+
+    /*------------------METHODS------------------*/
+
+
+    /**
+     * @brief Verifica la prenotazione e compone il messaggio dell'eccezione
+     * 
+     * @param[in] booking Prenotazione già iniziata o conclusa
+     * 
+     * @throws IllegalArgumentException Se la prenotazione è nulla
+     * 
+     * @return Messaggio con denominazione, data e ora di inizio e fine della prenotazione
+     */
+    private static String describe(Booking booking)
+    {
+        if(booking == null)
+            throw new IllegalArgumentException("Booking cannot be null");
+
+        return "La prenotazione \"" + booking.getTitle() + "\" del " + booking.getDate().format(DATE) + " prevista dalle " + booking.getStartTime().format(TIME) + " alle " + booking.getEndTime().format(TIME) + " è già iniziata o conclusa: non può essere modificata o cancellata.";
     }
 }

@@ -11,7 +11,7 @@ package it.unisa.diem.softeng.group23.exception;
  * 
  * Rappresenta gli errori comunicati allo strato di presentazione.
  * Essendo controllate, le sue sottoclassi obbligano i chiamanti a gestire l'errore o a dichiararlo.
- * Il messaggio è descrittivo e destinato all'operatore: i controller lo mostrano nelle finestre di dialogo
+ * Il messaggio è descrittivo e destinato all'operatore: i controller lo mostrano nelle finestre di dialogo.
  * Le sottoclassi aggiungono i dati specifici dell'errore.
  *
  * Non è istanziabile direttamente.

@@ -7,7 +7,7 @@ package it.unisa.diem.softeng.group23.exception;
 
 /**
  * @class PersistenceException
- * @brief Errore durante le operazioni di lettura o scrittua del file dell'archivio
+ * @brief Errore durante le operazioni di lettura o scrittura del file dell'archivio
  *
  * Viene sollevata in due casi:
  * - il salvataggio dell'archivio fallisce: la modifica è annullata, lo stato in memoria è ripristinato, 
