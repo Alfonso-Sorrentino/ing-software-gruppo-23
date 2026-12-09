@@ -11,11 +11,12 @@ package it.unisa.diem.softeng.group23.model;
  *
  * L'id è un UUID generato dal sistema e immutabile, pertanto tutti gli altri campi sono modificabili.
  * L'e-mail è univoca tra i docenti, in minuscolo e con dominio conforme a Constraints.EMAIL_DOMAIN.
- * I valori si assumono già validati e normalizzati da {@ref LecturerValidator}: la classe non effettua controlli.
+ * I valori si assumono già validati e normalizzati da LecturerValidator: la classe non effettua controlli.
  * Le prenotazioni referenziano il docente tramite id, quindi la modifica dell'e-mail non le invalida.
  *
- * L'ordinamento naturale è per cognome e nome.
+ * L'ordinamento naturale è per cognome e nome, a parità, identificativo.
  *
+ * @see LectureValidator
  * @see Constraints
  */
 public class Lecturer implements Comparable<Lecturer>
@@ -115,7 +116,7 @@ public class Lecturer implements Comparable<Lecturer>
   }
 
   /**
-   * @brief Aggiorna il congnome del docente
+   * @brief Aggiorna il cognome del docente
    * @param[in] lastName Nuovo cognome da assegnare al docente
    */
   public void setLastName(String lastName)
@@ -132,6 +133,7 @@ public class Lecturer implements Comparable<Lecturer>
    * 
    * Ordina per cognome e poi per nome, senza distinzione di maiuscole e minuscole.
    * A parità di entrambi, per identificativo (ordine lessicografico).
+   * Un docente null è considerato successivo a qualsiasi docente.
    * 
    * @param[in] other Docente con cui effettuare il confronto
    * 
@@ -142,6 +144,12 @@ public class Lecturer implements Comparable<Lecturer>
   @Override 
   public int compareTo(Lecturer other)
   {
+    if(this == other)
+      return 0;
+
+    if(other == null)
+      return -1;
+
     int result = lastName.compareToIgnoreCase(other.lastName);
 
     if (result == 0)

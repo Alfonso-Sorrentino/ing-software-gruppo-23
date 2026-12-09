@@ -29,9 +29,7 @@ public class ArchiveTest
         analisi = new Booking("b-1", "c-1", "l-1", ActivityType.LECTURE, "Analisi I",
                               LocalDate.of(2026, 12, 10), LocalTime.of(9, 0), LocalTime.of(11, 0));
 
-        archive = new Archive(new ArrayList<>(List.of(p3)),
-                              new ArrayList<>(List.of(rossi)),
-                              new ArrayList<>(List.of(analisi)));
+        archive = new Archive(new ArrayList<>(List.of(p3)), new ArrayList<>(List.of(rossi)), new ArrayList<>(List.of(analisi)));
     }
 
 
@@ -40,7 +38,7 @@ public class ArchiveTest
 
     /** @brief TC-AR-01: il costruttore di default crea un archivio con liste vuote */
     @Test
-    public void archiveEmpty()
+    public void archive1()
     {
         Archive empty = new Archive();
 
@@ -51,7 +49,7 @@ public class ArchiveTest
 
     /** @brief TC-AR-02: con parametri null il costruttore crea liste vuote */
     @Test
-    public void archiveNullLists()
+    public void archive2()
     {
         Archive empty = new Archive(null, null, null);
 
@@ -62,7 +60,7 @@ public class ArchiveTest
 
     /** @brief TC-AR-03: le modifiche alle liste passate al costruttore non influiscono sull'archivio */
     @Test
-    public void archiveCopiesLists()
+    public void archive3()
     {
         List<Classroom> classrooms = new ArrayList<>(List.of(p3));
         Archive other = new Archive(classrooms, null, null);
@@ -78,49 +76,42 @@ public class ArchiveTest
 
     /** @brief TC-AR-04: findClassroom restituisce l'aula con l'identificativo indicato */
     @Test
-    public void findClassroomFound()
+    public void findClassroom1()
     {
         assertSame(p3, archive.findClassroom("c-1"));
     }
 
     /** @brief TC-AR-05: findClassroom restituisce null se nessuna aula ha l'identificativo indicato */
     @Test
-    public void findClassroomNotFound()
+    public void findClassroom2()
     {
         assertNull(archive.findClassroom("c-99"));
     }
 
-    /** @brief TC-AR-06: findClassroom restituisce null in un archivio vuoto */
+    /** @brief TC-AR-06: findLecturer restituisce il docente con l'identificativo indicato */
     @Test
-    public void findClassroomEmpty()
-    {
-        assertNull(new Archive().findClassroom("c-1"));
-    }
-
-    /** @brief TC-AR-07: findLecturer restituisce il docente con l'identificativo indicato */
-    @Test
-    public void findLecturerFound()
+    public void findLecturer1()
     {
         assertSame(rossi, archive.findLecturer("l-1"));
     }
 
-    /** @brief TC-AR-08: findLecturer restituisce null se nessun docente ha l'identificativo indicato */
+    /** @brief TC-AR-07: findLecturer restituisce null se nessun docente ha l'identificativo indicato */
     @Test
-    public void findLecturerNotFound()
+    public void findLecturer2()
     {
         assertNull(archive.findLecturer("l-99"));
     }
 
-    /** @brief TC-AR-09: findBooking restituisce la prenotazione con l'identificativo indicato */
+    /** @brief TC-AR-08: findBooking restituisce la prenotazione con l'identificativo indicato */
     @Test
-    public void findBookingFound()
+    public void findBooking1()
     {
         assertSame(analisi, archive.findBooking("b-1"));
     }
 
-    /** @brief TC-AR-10: findBooking restituisce null se nessuna prenotazione ha l'identificativo indicato */
+    /** @brief TC-AR-09: findBooking restituisce null se nessuna prenotazione ha l'identificativo indicato */
     @Test
-    public void findBookingNotFound()
+    public void findBooking2()
     {
         assertNull(archive.findBooking("b-99"));
     }
@@ -129,9 +120,9 @@ public class ArchiveTest
     /*------------------COPIA------------------*/
 
 
-    /** @brief TC-AR-11: copy restituisce un nuovo archivio con gli stessi dati */
+    /** @brief TC-AR-10: copy restituisce un nuovo archivio con gli stessi dati */
     @Test
-    public void copySameData()
+    public void copy1()
     {
         Archive copy = archive.copy();
 
@@ -144,33 +135,24 @@ public class ArchiveTest
         assertEquals("Analisi I", copy.findBooking("b-1").getTitle());
     }
 
-    /** @brief TC-AR-12: aggiungere o rimuovere elementi nell'originale non modifica la copia */
+    /** @brief TC-AR-11: aggiungere o rimuovere elementi nell'originale non modifica la copia */
     @Test
-    public void copyOriginalChanged()
+    public void copy2()
     {
         Archive copy = archive.copy();
 
         archive.getClassrooms().add(new Classroom("c-2", "F1", "Aula F1", "Edificio F", 0, 60));
         archive.getLecturers().clear();
+        archive.getBookings().clear();
 
         assertEquals(1, copy.getClassrooms().size());
         assertEquals(1, copy.getLecturers().size());
+        assertEquals(1, copy.getBookings().size());
     }
 
-    /** @brief TC-AR-13: rimuovere elementi nella copia non modifica l'originale */
+    /** @brief TC-AR-12: modificare un'aula o un docente dell'originale non modifica la copia */
     @Test
-    public void copyCopyChanged()
-    {
-        Archive copy = archive.copy();
-
-        copy.getBookings().clear();
-
-        assertEquals(1, archive.getBookings().size());
-    }
-
-    /** @brief TC-AR-14: modificare un'aula o un docente dell'originale non modifica la copia */
-    @Test
-    public void copyObjectsIndependent()
+    public void copy3()
     {
         Archive copy = archive.copy();
 

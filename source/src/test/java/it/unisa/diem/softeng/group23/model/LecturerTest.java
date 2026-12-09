@@ -1,10 +1,7 @@
 package it.unisa.diem.softeng.group23.model;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class LecturerTest
 {
@@ -17,138 +14,115 @@ public class LecturerTest
     }
 
 
-    /*------------------ORDINAMENTO PER COGNOME------------------*/
+    /*------------------compareTo------------------*/
 
 
-    /** @brief TC-LE-01: compareTo restituisce <0 se il cognome del docente precede quello dell'altro */
+    /** @brief TC-LC-01: Cognomi diversi: precede il docente con il cognome alfabeticamente minore */
     @Test
-    public void compareToLastNameNeg()
+    public void testCompareTo1()
     {
-        Lecturer other = new Lecturer("id-2", "m.bianchi@unisa.it", "Mario", "Bianchi");
+        Lecturer bianchi = new Lecturer("id-2", "m.bianchi@unisa.it", "Mario", "Bianchi");
 
-        assertTrue(other.compareTo(rossiMario) < 0);
+        assertTrue(bianchi.compareTo(rossiMario) < 0);
+        assertTrue(rossiMario.compareTo(bianchi) > 0);
     }
 
-    /** @brief TC-LE-02: compareTo restituisce >0 se il cognome del docente segue quello dell'altro */
+    /** @brief TC-LC-02: Bianchi Zeno precede Rossi Mario anche se Zeno segue Mario */
     @Test
-    public void compareToLastNamePos()
+    public void testCompareTo2()
     {
-        Lecturer other = new Lecturer("id-2", "m.bianchi@unisa.it", "Mario", "Bianchi");
+        Lecturer bianchiZeno = new Lecturer("id-2", "z.bianchi@unisa.it", "Zeno", "Bianchi");
 
-        assertTrue(rossiMario.compareTo(other) > 0);
+        assertTrue(bianchiZeno.compareTo(rossiMario) < 0);
     }
 
-    /** @brief TC-LE-03: il cognome ha la precedenza sul nome (Bianchi Zeno precede Rossi Mario) */
+    /** @brief TC-LC-03: Stesso cognome: precede il docente con il nome alfabeticamente minore */
     @Test
-    public void compareToLastNamePriority()
+    public void testCompareTo3()
     {
-        Lecturer other = new Lecturer("id-2", "z.bianchi@unisa.it", "Zeno", "Bianchi");
+        Lecturer rossiAnna = new Lecturer("id-2", "a.rossi@unisa.it", "Anna", "Rossi");
 
-        assertTrue(other.compareTo(rossiMario) < 0);
+        assertTrue(rossiAnna.compareTo(rossiMario) < 0);
+        assertTrue(rossiMario.compareTo(rossiAnna) > 0);
     }
 
-
-    /*------------------ORDINAMENTO PER NOME E ID------------------*/
-
-
-    /** @brief TC-LE-04: a parità di cognome, compareTo restituisce <0 se il nome del docente precede quello dell'altro */
+    /** @brief TC-LC-04: Il confronto del cognome non distingue maiuscole e minuscole */
     @Test
-    public void compareToFirstNameNeg()
+    public void testCompareTo4()
     {
-        Lecturer other = new Lecturer("id-2", "a.rossi@unisa.it", "Anna", "Rossi");
+        Lecturer upperRossiAnna = new Lecturer("id-2", "a.rossi@unisa.it", "Anna", "ROSSI");
 
-        assertTrue(other.compareTo(rossiMario) < 0);
+        assertTrue(upperRossiAnna.compareTo(rossiMario) < 0);
     }
 
-    /** @brief TC-LE-05: a parità di cognome, compareTo restituisce >0 se il nome del docente segue quello dell'altro */
+    /** @brief TC-LC-05: Il confronto del nome non distingue maiuscole e minuscole */
     @Test
-    public void compareToFirstNamePos()
+    public void testCompareTo5()
     {
-        Lecturer other = new Lecturer("id-2", "a.rossi@unisa.it", "Anna", "Rossi");
+        Lecturer upperMario = new Lecturer("id-2", "mario.rossi@unisa.it", "MARIO", "Rossi");
 
-        assertTrue(rossiMario.compareTo(other) > 0);
+        assertTrue(rossiMario.compareTo(upperMario) < 0);
     }
 
-    /** @brief TC-LE-06: a parità di cognome e nome, compareTo restituisce <0 se l'id del docente precede quello dell'altro */
+    /** @brief TC-LC-06: Verifica che il confronto ignori le maiuscole */
     @Test
-    public void compareToIdNeg()
-    {
-        Lecturer other = new Lecturer("id-2", "mario.rossi@unisa.it", "Mario", "Rossi");
-
-        assertTrue(rossiMario.compareTo(other) < 0);
-    }
-
-    /** @brief TC-LE-07: a parità di cognome e nome, compareTo restituisce >0 se l'id del docente segue quello dell'altro */
-    @Test
-    public void compareToIdPos()
-    {
-        Lecturer other = new Lecturer("id-2", "mario.rossi@unisa.it", "Mario", "Rossi");
-
-        assertTrue(other.compareTo(rossiMario) > 0);
-    }
-
-    /** @brief TC-LE-08: compareTo restituisce =0 se i due docenti hanno stessi cognome, nome e id */
-    @Test
-    public void compareToEql()
-    {
-        Lecturer other = new Lecturer("id-1", "m.rossi@unisa.it", "Mario", "Rossi");
-
-        assertTrue(rossiMario.compareTo(other) == 0);
-    }
-
-    /** @brief TC-LE-09: compareTo restituisce =0 se il docente è confrontato con sé stesso */
-    @Test
-    public void compareToItself()
-    {
-        assertTrue(rossiMario.compareTo(rossiMario) == 0);
-    }
-
-
-    /*------------------CASE-INSENSITIVE------------------*/
-
-
-    /** @brief TC-LE-10: cognomi che differiscono solo per maiuscole e minuscole sono uguali, quindi decide il nome */
-    @Test
-    public void compareToLastNameEqlIn()
-    {
-        Lecturer other = new Lecturer("id-2", "a.rossi@unisa.it", "Anna", "ROSSI");
-
-        assertTrue(other.compareTo(rossiMario) < 0);
-    }
-
-    /** @brief TC-LE-11: nomi che differiscono solo per maiuscole e minuscole sono uguali, quindi decide l'id */
-    @Test
-    public void compareToFirstNameEqlIn()
-    {
-        Lecturer other = new Lecturer("id-2", "mario.rossi@unisa.it", "MARIO", "Rossi");
-
-        assertTrue(rossiMario.compareTo(other) < 0);
-    }
-
-    /** @brief TC-LE-12: "de Luca" precede "Zanetti" nonostante la minuscola iniziale */
-    @Test
-    public void compareToLowercaseLastName()
+    public void testCompareTo6()
     {
         Lecturer deLuca = new Lecturer("id-2", "g.deluca@unisa.it", "Giulia", "de Luca");
         Lecturer zanetti = new Lecturer("id-3", "p.zanetti@unisa.it", "Paolo", "Zanetti");
 
         assertTrue(deLuca.compareTo(zanetti) < 0);
+        assertTrue(zanetti.compareTo(deLuca) > 0);
+    }
+
+    /** @brief TC-LC-07: Stessi cognome e nome: precede il docente con l'id lessicograficamente minore */
+    @Test
+    public void testCompareTo7()
+    {
+        Lecturer homonym = new Lecturer("id-2", "mario.rossi@unisa.it", "Mario", "Rossi");
+
+        assertTrue(rossiMario.compareTo(homonym) < 0);
+        assertTrue(homonym.compareTo(rossiMario) > 0);
+    }
+
+    /** @brief TC-LC-08: Docenti con stessi cognome, nome e id coincidono */
+    @Test
+    public void testCompareTo8()
+    {
+        Lecturer same = new Lecturer("id-1", "m.rossi@unisa.it", "Mario", "Rossi");
+
+        assertEquals(0, rossiMario.compareTo(same));
+        assertEquals(0, same.compareTo(rossiMario));
+    }
+
+    /** @brief TC-LC-09: Un docente confrontato con sé stesso coincide */
+    @Test
+    public void testCompareTo9()
+    {
+        assertEquals(0, rossiMario.compareTo(rossiMario));
+    }
+
+    /** @brief TC-LC-10: Un docente confrontato con null lo precede */
+    @Test
+    public void testCompareTo10()
+    {
+        assertTrue(rossiMario.compareTo(null) < 0);
     }
 
 
-    /*------------------NOME COMPLETO------------------*/
+    /*------------------getFullName------------------*/
 
 
-    /** @brief TC-LE-13: getFullName restituisce nome e cognome separati da uno spazio */
+    /** @brief TC-LC-11: Il nome completo è composto da nome e cognome separati da uno spazio */
     @Test
-    public void getFullName()
+    public void testGetFullName1()
     {
         assertEquals("Mario Rossi", rossiMario.getFullName());
     }
 
-    /** @brief TC-LE-14: getFullName riflette le modifiche di nome e cognome */
+    /** @brief TC-LC-12: Il nome completo riflette le modifiche di nome e cognome */
     @Test
-    public void getFullNameAfterUpdate()
+    public void testGetFullName2()
     {
         rossiMario.setFirstName("Luca");
         rossiMario.setLastName("Bianchi");
