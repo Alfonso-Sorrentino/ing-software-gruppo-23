@@ -5,10 +5,14 @@
 
 package it.unisa.diem.softeng.group23.validation;
 
-import it.unisa.diem.softeng.group23.exception.ValidationException;
+import it.unisa.diem.softeng.group23.model.Constraints;
 import it.unisa.diem.softeng.group23.input.BookingRequest;
+import it.unisa.diem.softeng.group23.exception.Field;
+import it.unisa.diem.softeng.group23.exception.ValidationException;
 
 import java.time.*;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * @brief Verifica i vincoli sintattici e semantici sui dati di una prenotazione
@@ -25,8 +29,8 @@ import java.time.*;
  * 
  * L'istante corrente è letto da un Clock passato al costruttore, per rendere i test riproducibili.
  *
- * @see BookingService
- * @see ConflictChecker
+ * @see it.unisa.diem.softeng.group23.service.BookingService
+ * @see it.unisa.diem.softeng.group23.service.ConflictChecker
  * @see BookingRequest
  * @see Constraints
  */
@@ -58,13 +62,41 @@ public class BookingValidator
      * 
      * @param[in] request Richiesta di prenotazione, singola o ricorrente, da verificare
      * 
+     * @throws IllegalArgumentException Se il parametro fornito vale `null`
      * @throws ValidationException Se uno o più campi non rispettano i vincoli: l'eccezione associa ad ogni campo errato il relativo messaggio
      * 
      * @return Nuova richiesta con i dati normalizzati
      */
     public BookingRequest validate(BookingRequest request) throws ValidationException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        if(request == null)
+            throw new IllegalArgumentException("Booking request cannot be null");
+
+        Map<Field, String> errors = new HashMap<>();
+
+        if(isBlank(request.getClassroomId()))
+            errors.put(Field.CLASSROOM, "Selezionare un'aula");
+
+        if(isBlank(request.getLecturerId()))
+            errors.put(Field.LECTURER, "Selezionare un docente");
+
+        if(request.getType() == null)
+            errors.put(Field.TYPE, "Selezionare il tipo di attività");
+
+        if(isBlank(request.getTitle()))
+            errors.put(Field.TITLE, "La denominazione è obbligatoria");
+        else if(request.getTitle().trim().length() > Constraints.MAX_TITLE_LENGTH)
+            errors.put(Field.TITLE, "La denominazione può avere al massimo " + Constraints.MAX_TITLE_LENGTH + " caratteri");
+
+        checkSlot(request.getDate(), request.getStartTime(), request.getEndTime(), errors);
+
+        if(request.isRecurring() && request.getDate() != null && request.getSeriesEnd().isBefore(request.getDate()))
+            errors.put(Field.SERIES_END, "La data di termine non può precedere la data della prenotazione");
+
+        if(!errors.isEmpty())
+            throw new ValidationException(errors);
+
+        return new BookingRequest(request.getClassroomId(), request.getLecturerId(), request.getType(), request.getTitle().trim(), request.getDate(), request.getStartTime(), request.getEndTime(), request.getSeriesEnd());
     }
 
     /**
@@ -83,6 +115,62 @@ public class BookingValidator
      */
     public void validateSlot(LocalDate date, LocalTime start, LocalTime end) throws ValidationException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        Map<Field, String> errors = new HashMap<>();
+
+        checkSlot(date, start, end, errors);
+
+        if(!errors.isEmpty())
+            throw new ValidationException(errors);
+    }
+
+    /**
+     * @brief Controlla data, inizio e fine di una fascia e aggiunge alla mappa gli errori trovati
+     * 
+     * È usato sia da validateSlot sia da validate, così le regole sulla fascia sono scritte una sola volta.
+     * 
+     * @param[in]  date    Giorno della fascia
+     * @param[in]  start   Ora di inizio della fascia
+     * @param[in]  end     Ora di fine della fascia
+     * @param[out] errors  Mappa a cui aggiungere gli errori trovati
+     */
+    private void checkSlot(LocalDate date, LocalTime start, LocalTime end, Map<Field, String> errors)
+    {
+        // Data
+        if(date == null)
+            errors.put(Field.DATE, "La data è obbligatoria");
+        else if(!Constraints.WORKING_DAYS.contains(date.getDayOfWeek()))
+            errors.put(Field.DATE, "Si può prenotare solo dal lunedì al sabato");
+
+        // Ora di inizio
+        if(start == null)
+            errors.put(Field.START_TIME, "L'ora di inizio è obbligatoria");
+        else if(start.isBefore(Constraints.OPENING_TIME))
+            errors.put(Field.START_TIME, "Non si può iniziare prima delle " + Constraints.OPENING_TIME);
+        else if(start.getMinute() % Constraints.SLOT_MINUTES != 0)
+            errors.put(Field.START_TIME, "L'ora di inizio deve essere un multiplo di " + Constraints.SLOT_MINUTES + " minuti");
+        else if(date != null && LocalDateTime.of(date, start).isBefore(LocalDateTime.now(clock)))
+            errors.put(Field.START_TIME, "Non si può prenotare nel passato");
+
+        // Ora di fine
+        if(end == null)
+            errors.put(Field.END_TIME, "L'ora di fine è obbligatoria");
+        else if(end.isAfter(Constraints.CLOSING_TIME))
+            errors.put(Field.END_TIME, "Non si può finire dopo le " + Constraints.CLOSING_TIME);
+        else if(end.getMinute() % Constraints.SLOT_MINUTES != 0)
+            errors.put(Field.END_TIME, "L'ora di fine deve essere un multiplo di " + Constraints.SLOT_MINUTES + " minuti");
+        else if(start != null && !end.isAfter(start))
+            errors.put(Field.END_TIME, "L'ora di fine deve essere successiva all'ora di inizio");
+    }
+
+    /**
+     * @brief Verifica se un testo è assente o contiene solo spazi
+     * 
+     * @param[in] text Testo da verificare
+     * 
+     * @return `true` se il testo è `null` o vuoto dopo aver tolto gli spazi, `false` altrimenti
+     */
+    private boolean isBlank(String text)
+    {
+        return text == null || text.trim().isEmpty();
     }
 }
