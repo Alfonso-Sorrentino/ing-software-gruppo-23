@@ -39,11 +39,6 @@ public final class Constraints
     public static final int MAX_CAPACITY = 1000;            ///< Capienza massima consentita
 
 
-    /**
-     * @brief Costruttore privata della classe
-     */
-    private Constraints()
-    {
-        throw new UnsupportedOperationException("Da implementare");
-    }
+    /** @brief Costruttore privato della classe. Non è instanziabile */
+    private Constraints(){}
 }

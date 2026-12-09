@@ -11,11 +11,12 @@ package it.unisa.diem.softeng.group23.model;
  *
  * L'id è un UUID generato dal sistema e immutabile, pertanto tutti gli altri campi sono modificabili.
  * L'e-mail è univoca tra i docenti, in minuscolo e con dominio conforme a Constraints.EMAIL_DOMAIN.
- * I valori si assumono già validati e normalizzati da {@ref LecturerValidator}: la classe non effettua controlli.
+ * I valori si assumono già validati e normalizzati da LecturerValidator: la classe non effettua controlli.
  * Le prenotazioni referenziano il docente tramite id, quindi la modifica dell'e-mail non le invalida.
  *
- * L'ordinamento naturale è per cognome e nome.
+ * L'ordinamento naturale è per cognome e nome, a parità, identificativo.
  *
+ * @see LectureValidator
  * @see Constraints
  */
 public class Lecturer implements Comparable<Lecturer>
@@ -36,7 +37,10 @@ public class Lecturer implements Comparable<Lecturer>
    */
   public Lecturer(String id, String email, String firstName, String lastName) 
   {
-    throw new UnsupportedOperationException("Da implementare");
+    this.id = id;
+    this.email = email;
+    this.firstName = firstName;
+    this.lastName = lastName;
   }
     
 
@@ -49,7 +53,7 @@ public class Lecturer implements Comparable<Lecturer>
    */
   public String getId() 
   {
-    throw new UnsupportedOperationException("Da implementare");
+    return id;
   }
 
   /**
@@ -58,7 +62,7 @@ public class Lecturer implements Comparable<Lecturer>
    */
   public String getEmail() 
   {
-    throw new UnsupportedOperationException("Da implementare");
+    return email;  
   }
     
   /**
@@ -67,7 +71,7 @@ public class Lecturer implements Comparable<Lecturer>
    */    
   public String getFirstName() 
   {
-    throw new UnsupportedOperationException("Da implementare");
+    return firstName;
   }
 
   /**
@@ -76,7 +80,7 @@ public class Lecturer implements Comparable<Lecturer>
    */    
   public String getLastName()
   {
-    throw new UnsupportedOperationException("Da implementare");
+    return lastName;
   }
 
   /**
@@ -85,7 +89,7 @@ public class Lecturer implements Comparable<Lecturer>
    */
   public String getFullName()
   {
-    throw new UnsupportedOperationException("Da implementare");
+    return firstName + " " + lastName;
   }
 
    
@@ -98,7 +102,7 @@ public class Lecturer implements Comparable<Lecturer>
    */
   public void setEmail(String email)
   {
-    throw new UnsupportedOperationException("Da implementare");
+    this.email = email;
   }
 
 
@@ -108,16 +112,16 @@ public class Lecturer implements Comparable<Lecturer>
    */
   public void setFirstName(String firstName)
   {
-    throw new UnsupportedOperationException("Da implementare");
+    this.firstName = firstName;
   }
 
   /**
-   * @brief Aggiorna il congnome del docente
+   * @brief Aggiorna il cognome del docente
    * @param[in] lastName Nuovo cognome da assegnare al docente
    */
   public void setLastName(String lastName)
   {
-    throw new UnsupportedOperationException("Da implementare");
+    this.lastName = lastName;
   }
 
 
@@ -129,16 +133,31 @@ public class Lecturer implements Comparable<Lecturer>
    * 
    * Ordina per cognome e poi per nome, senza distinzione di maiuscole e minuscole.
    * A parità di entrambi, per identificativo (ordine lessicografico).
+   * Un docente null è considerato successivo a qualsiasi docente.
    * 
    * @param[in] other Docente con cui effettuare il confronto
    * 
-   * @return -1 se questo docente precede `other`
-   * @return 0 i due docenti coincidono per cognome, nome e id  
-   * @return 1 se questo docente segue `other`
+   * @return valore negativo se questo docente precede `other`
+   * @return 0 se i due docenti coincidono per cognome, nome e id
+   * @return valore positivo se questo docente segue `other`
    */
   @Override 
   public int compareTo(Lecturer other)
   {
-    throw new UnsupportedOperationException("Da implementare");
-  } 
+    if(this == other)
+      return 0;
+
+    if(other == null)
+      return -1;
+
+    int result = lastName.compareToIgnoreCase(other.lastName);
+
+    if (result == 0)
+      result = firstName.compareToIgnoreCase(other.firstName);
+
+    if (result == 0)
+      result = id.compareTo(other.id);
+
+    return result;
+  }
 }

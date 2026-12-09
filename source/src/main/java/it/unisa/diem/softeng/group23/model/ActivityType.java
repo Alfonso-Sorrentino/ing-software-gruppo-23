@@ -27,7 +27,7 @@ public enum ActivityType
      */
     ActivityType(String label)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        this.label = label;
     }
 
     /**
@@ -36,6 +36,6 @@ public enum ActivityType
      */
     public String getLabel()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return label;
     }
 }

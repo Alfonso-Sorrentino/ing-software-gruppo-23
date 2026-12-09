@@ -6,7 +6,10 @@
 package it.unisa.diem.softeng.group23.model;
 
 import it.unisa.diem.softeng.group23.validation.BookingValidator;
-import java.time.*;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.LocalDateTime;
 
 /**
  * @class Booking
@@ -51,7 +54,15 @@ public class Booking implements Comparable<Booking>
     */
     public Booking(String id, String classroomId, String lecturerId, ActivityType type, String title, LocalDate date, LocalTime startTime, LocalTime endTime)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        this.id = id;
+        this.classroomId = classroomId;
+        this.lecturerId = lecturerId;
+        this.type = type;
+        this.title = title;
+        this.date = date;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.seriesId = null;
     }
     
     /**
@@ -69,7 +80,15 @@ public class Booking implements Comparable<Booking>
     */
     public Booking(String id, String classroomId, String lecturerId, ActivityType type, String title, LocalDate date, LocalTime startTime, LocalTime endTime, String seriesId)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        this.id = id;
+        this.classroomId = classroomId;
+        this.lecturerId = lecturerId;
+        this.type = type;
+        this.title = title;
+        this.date = date;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.seriesId = seriesId;
     }
 
 
@@ -82,7 +101,7 @@ public class Booking implements Comparable<Booking>
      */
     public String getId()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return id;
     }
 
     /**
@@ -91,7 +110,7 @@ public class Booking implements Comparable<Booking>
      */
     public String getClassroomId()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return classroomId;
     }
 
     /**
@@ -100,7 +119,7 @@ public class Booking implements Comparable<Booking>
      */
     public String getLecturerId()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return lecturerId;
     }
 
     /**
@@ -109,7 +128,7 @@ public class Booking implements Comparable<Booking>
      */
     public ActivityType getType()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return type;
     }
 
     /**
@@ -118,7 +137,7 @@ public class Booking implements Comparable<Booking>
      */
     public String getTitle()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return title;
     }
 
     /**
@@ -130,7 +149,7 @@ public class Booking implements Comparable<Booking>
      */
     public LocalDate getDate()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return date;
     }
 
     /**
@@ -139,7 +158,7 @@ public class Booking implements Comparable<Booking>
      */
     public LocalTime getStartTime()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return startTime;
     }
 
     /**
@@ -148,7 +167,7 @@ public class Booking implements Comparable<Booking>
      */
     public LocalTime getEndTime()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return endTime;
     } 
 
     /**
@@ -157,7 +176,7 @@ public class Booking implements Comparable<Booking>
      */
     public String getSeriesId()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return seriesId;
     }
     
     /**
@@ -166,7 +185,7 @@ public class Booking implements Comparable<Booking>
      */
     public LocalDateTime getStartDateTime()
     {
-       throw new UnsupportedOperationException("Da implementare");
+        return LocalDateTime.of(date, startTime);
     }    
     
     /**
@@ -175,7 +194,7 @@ public class Booking implements Comparable<Booking>
      */
     public LocalDateTime getEndDateTime()
     {
-       throw new UnsupportedOperationException("Da implementare");
+       return LocalDateTime.of(date, endTime);
     }
     
     
@@ -191,7 +210,7 @@ public class Booking implements Comparable<Booking>
      */
     public boolean isConcluded(LocalDateTime now)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return now.isEqual(getEndDateTime()) || now.isAfter(getEndDateTime());
     }
 
     /**
@@ -199,11 +218,11 @@ public class Booking implements Comparable<Booking>
      * 
      * @param[in] now Data e ora dell'istante attuale
      * 
-     * @return `true` se è l'occorrenza è iniziata, altrimenti `false`
+     * @return `true` se è l'occorrenza è iniziata, `false` altrimenti
      */
     public boolean hasStarted(LocalDateTime now)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return now.isEqual(getStartDateTime()) || now.isAfter(getStartDateTime());
     }
 
     /**
@@ -213,11 +232,11 @@ public class Booking implements Comparable<Booking>
      * @param[in] startTime Ora di inzio da confrontare
      * @param[in] endTime   Ora di fine da confrontare
      * 
-     * @return `true` se le due fasce orarie si sovrappongono
+     * @return `true` se le due fasce orarie si sovrappongono, `false` altrimenti
      */
     public boolean overlaps(LocalDate date, LocalTime startTime, LocalTime endTime)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return this.date.isEqual(date) && this.startTime.isBefore(endTime) && startTime.isBefore(this.endTime);
     }
 
     /**
@@ -226,7 +245,7 @@ public class Booking implements Comparable<Booking>
      */
     public boolean isRecurring()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return seriesId != null;
     }
 
     /**
@@ -236,13 +255,23 @@ public class Booking implements Comparable<Booking>
      * 
      * @param[in] other Prenotazione con cui effettuare il confronto
      * 
-     * @return -1 se questa prenotazione precede `other`
-     * @return 0 le due prenotazioni hanno lo stesso id
-     * @return 1 se questa prenotazione segue `other`
+     * @return <0 se questa prenotazione precede `other`
+     * @return =0 le due prenotazioni hanno lo stesso id
+     * @return >0 se questa prenotazione segue `other`
      */
     @Override 
     public int compareTo(Booking other)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        if(this == other)
+            return 0;
+
+        if(other == null)
+            return -1;
+
+        int result = this.getStartDateTime().compareTo(other.getStartDateTime());
+        if(result == 0)
+            return this.id.compareToIgnoreCase(other.getId());
+
+        return result;
     }
 }

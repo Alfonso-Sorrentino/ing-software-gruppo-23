@@ -5,7 +5,10 @@
 
 package it.unisa.diem.softeng.group23.model;
 
-import java.util.*;
+import it.unisa.diem.softeng.group23.service.ArchiveStore;
+
+import java.util.List;
+import java.util.ArrayList;
 
 /**
  * @class Archive
@@ -37,15 +40,17 @@ public class Archive
      */
     public Archive()
     {
-        
+        this.classrooms = new ArrayList<>();
+        this.lecturers = new ArrayList<>();
+        this.bookings = new ArrayList<>();
     }
 
     /**
      * @brief Costruttore per l'inizializzazione dell'archivio
      * 
-     * Crea un'isranza di Archive popolando le collezioni interne con i dati forniti in ingresso.
+     * Crea un'istanza di Archive popolando le collezioni interne con i dati forniti in ingresso.
      * Le liste ricevute sono copiate: modifiche successive alle liste originali non influiscono sull'archivio.
-     * In caso di paramentri nulli, le rispettive liste vengono instanziate vuote.
+     * In caso di parametri nulli, le rispettive liste vengono istanziate vuote.
      * 
      * @param[in] classrooms Lista delle aule da salvare nell'archivio
      * @param[in] lecturers  Lista dei docenti da salvare nell'archivio
@@ -53,7 +58,9 @@ public class Archive
      */
     public Archive(List<Classroom> classrooms, List<Lecturer> lecturers, List<Booking> bookings)
     {
-
+        this.classrooms = (classrooms == null) ? new ArrayList<>() : new ArrayList<>(classrooms);
+        this.lecturers = (lecturers == null) ? new ArrayList<>() : new ArrayList<>(lecturers);
+        this.bookings = (bookings == null) ? new ArrayList<>() : new ArrayList<>(bookings);
     }
 
 
@@ -62,29 +69,29 @@ public class Archive
 
     /**
      * @brief Restituisce la lista delle aule
-     * @return Lista interna degli oggetti `Classroom`. Non una copia
+     * @return Lista interna delle aule. Non una copia
      */
     public List<Classroom> getClassrooms() 
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return classrooms;
     }
 
     /**
      * @brief Restituisce la lista dei docenti
-     * @return Lista interna degli oggetti `Lecturer`. Non una copia
+     * @return Lista interna dei docenti. Non una copia
      */
     public List<Lecturer> getLecturers() 
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return lecturers;
     }
 
     /**
      * @brief Restituisce la lista delle prenotazioni
-     * @return Lista interna degli oggetti `Booking`. Non una copia
+     * @return Lista interna delle prenotazioni. Non una copia
      */
     public List<Booking> getBookings() 
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return bookings;
     }
 
 
@@ -94,14 +101,20 @@ public class Archive
     /**
      * @brief Cerca un'aula all'interno dell'archivio tramite il suo identificativo
      * 
-     * @param[in] id Identificativo univoco della classe da ricercare 
+     * @param[in] id Identificativo univoco dell'aula da ricercare 
      * 
      * @return Oggetto associato al parametro `id` inserito
      * @return `null` Se non è presente alcuna corrispondenza
      */
     public Classroom findClassroom(String id)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        for(Classroom c : classrooms)
+        {
+            if(c.getId().equals(id))
+                return c;
+        }
+
+        return null;
     }
 
     /**
@@ -114,7 +127,13 @@ public class Archive
      */
     public Lecturer findLecturer(String id)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        for(Lecturer l : lecturers)
+        {
+            if(l.getId().equals(id))
+                return l;
+        }
+
+        return null;
     }
 
     /**
@@ -127,15 +146,33 @@ public class Archive
      */
     public Booking findBooking(String id)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        for (Booking b : bookings)
+        {
+            if (b.getId().equals(id))
+                return b;
+        }
+        
+        return null;
     }
 
     /**
      * @brief Crea una copia dell'archivio allo stato corrente
+     * 
+     * Le liste delle aule e dei docenti vengono copiate così che le modifiche all'originale non
+     * influiscano sulla copia. Le prenotazioni, immutabili, sono condivise.
+     * 
      * @return Nuova istanza di Archive con gli stessi dati
      */
     public Archive copy()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        List<Classroom> classroomsCopy = new ArrayList<>();
+        for (Classroom c : classrooms)
+            classroomsCopy.add(new Classroom(c.getId(), c.getCode(), c.getName(), c.getBuilding(), c.getFloor(), c.getCapacity()));
+
+        List<Lecturer> lecturersCopy = new ArrayList<>();
+        for (Lecturer l : lecturers)
+            lecturersCopy.add(new Lecturer(l.getId(), l.getEmail(), l.getFirstName(), l.getLastName()));
+
+        return new Archive(classroomsCopy, lecturersCopy, bookings);
     }
 }
