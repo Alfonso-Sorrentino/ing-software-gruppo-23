@@ -5,15 +5,14 @@
 
 package it.unisa.diem.softeng.group23.validation;
 
-import it.unisa.diem.softeng.group23.input.ClassroomInput;
 import it.unisa.diem.softeng.group23.model.Constraints;
+import it.unisa.diem.softeng.group23.input.ClassroomInput;
 import it.unisa.diem.softeng.group23.service.ClassroomService;
 import it.unisa.diem.softeng.group23.exception.Field;
 import it.unisa.diem.softeng.group23.exception.ValidationException;
 
 import java.util.Map;
 import java.util.EnumMap;
-import java.util.Locale;
 
 /**
  * @brief Verifica i vincoli sintattici e semantici sui dati di un'aula
@@ -46,11 +45,11 @@ public class ClassroomValidator
     public ClassroomInput validate(ClassroomInput input) throws ValidationException
     {
         if(input == null)
-            throw new IllegalArgumentException("ClassroomValidator dependencies cannot be null");
+            throw new IllegalArgumentException("Classroom input cannot be null");
 
         Map<Field, String> errors = new EnumMap<>(Field.class);
 
-        String cleanCode = cleanValue(input.getCode()).toUpperCase(Locale.ROOT);
+        String cleanCode = cleanValue(input.getCode()).toUpperCase();
         String cleanName = cleanValue(input.getName());
         String cleanBuilding = cleanValue(input.getBuilding());
         String cleanFloor = cleanValue(input.getFloor());
