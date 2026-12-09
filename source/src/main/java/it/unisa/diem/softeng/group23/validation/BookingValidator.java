@@ -7,8 +7,6 @@ package it.unisa.diem.softeng.group23.validation;
 
 import it.unisa.diem.softeng.group23.exception.ValidationException;
 import it.unisa.diem.softeng.group23.input.BookingRequest;
-import it.unisa.diem.softeng.group23.service.BookingService;
-import it.unisa.diem.softeng.group23.service.ConflictChecker;
 
 import java.time.*;
 
@@ -34,7 +32,7 @@ import java.time.*;
  */
 public class BookingValidator 
 {
-    Clock clock;    ///< Riferimento temporale sull'istante corrente
+    private final Clock clock;    ///< Riferimento temporale sull'istante corrente
     
 
     /**
@@ -43,7 +41,7 @@ public class BookingValidator
      */
     public BookingValidator(Clock clock)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        this.clock = clock;
     }
 
 
