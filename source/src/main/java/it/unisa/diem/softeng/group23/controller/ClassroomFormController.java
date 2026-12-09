@@ -180,7 +180,7 @@ public class ClassroomFormController
      * Per piano e capienza vengono rimossi solo gli spazi iniziali e finali, necessari alla conversione.
      *
      * @throws ValidationException Se piano o capienza sono vuoti o non sono numeri interi
-    *
+     *
      * @return Input con i dati del modulo.
      */
     private ClassroomInput buildInput() throws ValidationException
@@ -247,8 +247,8 @@ public class ClassroomFormController
     }
 
     /**
-     * @brief Restituisce la finestra principale, proprietaria dei moduli e delle finestre di dialogo
-     * @return Finestra principale
+     * @brief Restituisce la finestra del modulo, proprietaria del dialogo
+     * @return Finestra del modulo
      */
     private Window window()
     {

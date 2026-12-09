@@ -239,8 +239,8 @@ public class AvailabilityController
     }
 
     /**
-     * @brief Restituisce la finestra principale, proprietaria dei moduli e delle finestre di dialogo
-     * @return Finestra principale
+     * @brief Restituisce la finestra del modulo, proprietaria del dialogo
+     * @return Finestra del modulo
      */
     private Window window()
     {

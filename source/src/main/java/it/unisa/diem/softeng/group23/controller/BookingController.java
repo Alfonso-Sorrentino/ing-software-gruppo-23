@@ -345,8 +345,11 @@ public class BookingController
             {
                 int count = bookingService.countFollowing(booking.getId());
 
-                if(count <= 1 && Dialogs.confirmDeletion(window(), "La prenotazinoe verrà cancellata"))
-                    bookingService.delete(booking.getId());
+                if(count <= 1)
+                {
+                    if(Dialogs.confirmDeletion(window(), "La prenotazinoe verrà cancellata"))
+                        bookingService.delete(booking.getId());
+                } 
                 else if(Dialogs.confirmDeletion(window(), "Verranno cancellate " + count + " occorrenze"))
                     bookingService.deleteFollowing(booking.getId());
             }

@@ -117,7 +117,8 @@ public class LecturerFormController
     /**
      * @brief Salva i dati del modulo
      *
-     * Popola i campi con buildInput() e invoca l'add o l'update in base all'azione che si sta compiendo, e chiude la finestra.
+     * Legge i campi, crea l'input con `buildInput()`, invoca l'add o l'update in base all'azione che si 
+     * sta compiendo e chiude la finestra.
      * Le tabelle vengono aggiornate tramite la notifica di ArchiveStore
      *
      * Se i dati non sono validi o l'e-mail appartiene a un altro docente, mostra gli errori
@@ -195,8 +196,8 @@ public class LecturerFormController
     }
 
     /**
-     * @brief Restituisce la finestra principale, proprietaria dei moduli e delle finestre di dialogo
-     * @return Finestra principale
+     * @brief Restituisce la finestra del modulo, proprietaria del dialogo
+     * @return Finestra del modulo
      */
     private Window window()
     {

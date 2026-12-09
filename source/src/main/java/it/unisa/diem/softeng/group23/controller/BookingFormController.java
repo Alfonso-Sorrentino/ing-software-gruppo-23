@@ -98,9 +98,10 @@ public class BookingFormController
     /**
      * @brief Crea il controller con i servizi necessari al modulo
      *
-     * @param[in] bookingService Servizio delle prenotazioni
-     * @param[in] classroomService Servizio delle aule, usato per popolare il menu delle aule
-     * @param[in] lecturerService Servizio dei docenti, usato per popolare il menu dei docenti
+     * @param[in] bookingService    Servizio delle prenotazioni
+     * @param[in] classroomService  Servizio delle aule, usato per popolare il menu delle aule
+     * @param[in] lecturerService   Servizio dei docenti, usato per popolare il menu dei docenti
+     * @param[in] clock             Riferimento temporale da cui ricavare data e ora correnti
      * 
      * @throws IllegalArgumentException Se almeno uno dei parametri forniti vale `null`
      */
@@ -321,9 +322,6 @@ public class BookingFormController
     /**
      * @brief Raccoglie i dati del modulo in una richiesta di prenotazione
      * 
-     * Una data non convertibile, o una data di termine mancante con la ricorrenza attiva,
-     * è segnalata senza invocare il servizio. Gli altri vincoli sono verificati dal servizio.
-     * 
      * @throws ValidationException Se manca la data di termine della serie
      * 
      * @return Richiesta con i dati inseriti
@@ -401,7 +399,7 @@ public class BookingFormController
     }
 
     /**
-     * @brief Mostra nel selettore degli orari le fasce già occupate nell'aula e nella data scelte
+     * @brief Mostra nel selettore degli orari le fasce già occupate dall'aula o dal docente nella data scelta
      * 
      * Una fascia è occupata se una prenotazione attiva, cioè non ancora conclusa, impegna l'aula o il docente scelti:
      * sono gli stessi criteri usati da `ConflictChecker` alla conferma.
@@ -414,7 +412,7 @@ public class BookingFormController
         Lecturer lecturer = lecturerBox.getValue();
         LocalDate date = datePicker.getValue();
 
-        if(classroom == null || lecturer == null || date == null)
+        if(date == null || (classroom == null && lecturer == null))
         {
             timePicker.setBusySlots(List.of());
             return;
@@ -473,8 +471,8 @@ public class BookingFormController
     }
 
     /**
-     * @brief Restituisce la finestra principale, proprietaria dei moduli e delle finestre di dialogo
-     * @return Finestra principale
+     * @brief Restituisce la finestra del modulo, proprietaria del dialogo
+     * @return Finestra del modulo
      */
     private Window window()
     {
