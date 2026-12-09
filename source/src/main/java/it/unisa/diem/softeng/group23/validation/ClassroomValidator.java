@@ -13,6 +13,7 @@ import it.unisa.diem.softeng.group23.exception.ValidationException;
 
 import java.util.Map;
 import java.util.EnumMap;
+import java.util.Locale;
 
 /**
  * @brief Verifica i vincoli sintattici e semantici sui dati di un'aula
@@ -49,7 +50,7 @@ public class ClassroomValidator
 
         Map<Field, String> errors = new EnumMap<>(Field.class);
 
-        String cleanCode = cleanValue(input.getCode()).toUpperCase();
+        String cleanCode = cleanValue(input.getCode()).toUpperCase(Locale.ROOT);
         String cleanName = cleanValue(input.getName());
         String cleanBuilding = cleanValue(input.getBuilding());
         String cleanFloor = cleanValue(input.getFloor());
@@ -76,16 +77,16 @@ public class ClassroomValidator
         if(cleanFloor.isEmpty())
             errors.put(Field.FLOOR, "Il piano è obbligatorio");
         else if(parsedFloor == null)
-            errors.put(Field.FLOOR, "Il pinao deve essere un numero intero");
+            errors.put(Field.FLOOR, "Il piano deve essere un numero intero");
         else if(parsedFloor < Constraints.MIN_FLOOR || parsedFloor > Constraints.MAX_FLOOR)
             errors.put(Field.FLOOR, "Il piano deve essere compreso tra " + Constraints.MIN_FLOOR + " e " + Constraints.MAX_FLOOR);
 
         if(cleanCapacity.isEmpty())
-            errors.put(Field.CAPACITY, "La capacità è obbligatoria");
+            errors.put(Field.CAPACITY, "La capienza è obbligatoria");
         else if(parsedCapacity == null)
-            errors.put(Field.CAPACITY, "La capacità deve essere un numero intero");
+            errors.put(Field.CAPACITY, "La capienza deve essere un numero intero");
         else if(parsedCapacity < Constraints.MIN_CAPACITY || parsedCapacity > Constraints.MAX_CAPACITY)
-            errors.put(Field.CAPACITY, "La capacità deve essere compresa tra " + Constraints.MIN_CAPACITY + " e " + Constraints.MAX_CAPACITY);
+            errors.put(Field.CAPACITY, "La capienza deve essere compresa tra " + Constraints.MIN_CAPACITY + " e " + Constraints.MAX_CAPACITY);
 
         if(!errors.isEmpty())
             throw new ValidationException(errors);

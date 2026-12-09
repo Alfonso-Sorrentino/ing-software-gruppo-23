@@ -13,6 +13,7 @@ import it.unisa.diem.softeng.group23.exception.ValidationException;
 
 import java.util.Map;
 import java.util.EnumMap;
+import java.util.Locale;
 
 /**
  * @brief Verifica i vincoli sintattici e semantici sui dati di un docente
@@ -48,7 +49,7 @@ public class LecturerValidator
 
         Map<Field, String> errors = new EnumMap<>(Field.class);
 
-        String cleanEmail = cleanValue(input.getEmail()).toLowerCase();
+        String cleanEmail = cleanValue(input.getEmail()).toLowerCase(Locale.ROOT);
         String cleanFirstName = cleanValue(input.getFirstName());
         String cleanLastName = cleanValue(input.getLastName());
 
