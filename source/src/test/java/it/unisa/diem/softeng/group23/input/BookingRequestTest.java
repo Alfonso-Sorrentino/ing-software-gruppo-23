@@ -14,6 +14,7 @@ public class BookingRequestTest
     private static final LocalTime START_TIME = LocalTime.of(9, 0);
     private static final LocalTime END_TIME = LocalTime.of(11, 0);
 
+    /** @brief TC-BR-01: una richiesta è ricorrente solo se ha un termine della serie */
     @Test
     public void testIsRecurring()
     {
