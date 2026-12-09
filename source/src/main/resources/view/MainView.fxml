@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import it.unisa.diem.softeng.group23.controller.Icon?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.group23.controller.MainController" prefWidth="1240" prefHeight="780">
+    <fx:define>
+        <ToggleGroup fx:id="navGroup"/>
+    </fx:define>
+
+    <top>
+        <VBox>
+            <HBox styleClass="masthead" alignment="CENTER_LEFT" spacing="12">
+                <StackPane styleClass="brand-mark">
+                    <Icon name="CALENDAR_CHECK" size="18"/>
+                </StackPane>
+
+                <VBox spacing="0" alignment="CENTER_LEFT">
+                    <Label text="Prenotazione Aule" styleClass="brand-title"/>
+                    <Label text="Dipartimento DIEM" styleClass="brand-subtitle"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <HBox styleClass="save-status" alignment="CENTER_LEFT" spacing="10">
+                    <StackPane styleClass="status-halo">
+                        <Circle fx:id="statusPulse" radius="4" styleClass="status-pulse"/>
+                        <Circle radius="4" styleClass="status-dot"/>
+                    </StackPane>
+
+                    <VBox spacing="1">
+                        <HBox spacing="5" alignment="CENTER_LEFT">
+                            <Label text="Tutto salvato" styleClass="save-title"/>
+                            <Label text="·" styleClass="save-caption"/>
+                            <Label fx:id="saveCaption" styleClass="save-caption"/>
+                            <Label fx:id="saveTime" styleClass="save-time"/>
+                        </HBox>
+
+                        <Label fx:id="archivePathLabel" styleClass="save-path">
+                            <graphic>
+                                <Icon name="FILE" size="11"/>
+                            </graphic>
+                        </Label>
+                    </VBox>
+                </HBox>
+            </HBox>
+
+            <HBox styleClass="tabstrip" alignment="CENTER_LEFT" spacing="4">
+                <ToggleButton fx:id="navCalendar" styleClass="nav-tab" toggleGroup="$navGroup" selected="true" contentDisplay="GRAPHIC_ONLY">
+                    <graphic>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Icon name="TIMELINE" size="16"/>
+                            <Label text="Calendario" styleClass="nav-label"/>
+                        </HBox>
+                    </graphic>
+                </ToggleButton>
+
+                <ToggleButton fx:id="navBookings" styleClass="nav-tab" toggleGroup="$navGroup" contentDisplay="GRAPHIC_ONLY">
+                    <graphic>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Icon name="CALENDAR" size="16"/>
+                            <Label text="Prenotazioni" styleClass="nav-label"/>
+                            <Label fx:id="bookingCount" styleClass="nav-count"/>
+                        </HBox>
+                    </graphic>
+                </ToggleButton>
+
+                <Region styleClass="tab-divider"/>
+
+                <ToggleButton fx:id="navClassrooms" styleClass="nav-tab" toggleGroup="$navGroup" contentDisplay="GRAPHIC_ONLY">
+                    <graphic>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Icon name="BUILDING" size="16"/>
+                            <Label text="Aule" styleClass="nav-label"/>
+                            <Label fx:id="classroomCount" styleClass="nav-count"/>
+                        </HBox>
+                    </graphic>
+                </ToggleButton>
+
+                <ToggleButton fx:id="navLecturers" styleClass="nav-tab" toggleGroup="$navGroup" contentDisplay="GRAPHIC_ONLY">
+                    <graphic>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Icon name="USERS" size="16"/>
+                            <Label text="Docenti" styleClass="nav-label"/>
+                            <Label fx:id="lecturerCount" styleClass="nav-count"/>
+                        </HBox>
+                    </graphic>
+                </ToggleButton>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <StackPane styleClass="workspace">
+            <fx:include fx:id="calendarTab" source="CalendarView.fxml"/>
+            <fx:include fx:id="bookingTab" source="BookingView.fxml"/>
+            <fx:include fx:id="classroomTab" source="ClassroomView.fxml"/>
+            <fx:include fx:id="lecturerTab" source="LecturerView.fxml"/>
+        </StackPane>
+    </center>
+</BorderPane>

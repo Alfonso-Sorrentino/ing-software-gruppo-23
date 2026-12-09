@@ -65,17 +65,19 @@ public class LecturerService
     }
 
     /**
-     * @brief Ricerca i docenti combinando tutti i criteri di ricerca indicati
+     * @brief Ricerca i docenti il cui cognome o la cui e-mail contengono il testo indicato
      * 
-     * Entrambi i criteri ammettono una corrispondenza parziale, senza distinzione di maiuscole e minuscole.
-     * Un criterio `null` o vuoto non è applicato.
+     * Il testo è confrontato sia con il cognome sia con l'email: un docente è incluso nei
+     * risultati se almeno uno dei due lo contiene. 
+     * Il confronto ammette una corrispondenza parziale, senza distinzione di maiuscole e minuscole, 
+     * dopo la rimozione degli spazi iniziali e finali. 
+     * Un testo `null` o vuoto non applica alcun filtro e restituisce tutti i docenti.
      * 
-     * @param[in] lastName  Testo da cercare nel cognome
-     * @param[in] email     Testo da cercare nell'email 
+     * @param[in] text  Testo da cercare nel cognome o nell'email
      * 
-     * @return Lista dei docenti che rispettano tutti i criteri, ordinati per cognome e nome, vuota se non ce ne sono
+     * @return Lista dei docenti corrispondenti, ordinati per cognome e nome, vuota se non ce ne sono
      */ 
-    public List<Lecturer> search(String lastName, String email)
+    public List<Lecturer> search(String text)
     {
         throw new UnsupportedOperationException("Da implementare");
     }
