@@ -86,7 +86,7 @@ public class AppContext
             return new LecturerController(lecturerService);
 
         if(type == BookingFormController.class)
-            return new BookingFormController(bookingService, classroomService, lecturerService);
+            return new BookingFormController(bookingService, classroomService, lecturerService, clock);
 
         if(type == ClassroomFormController.class)
             return new ClassroomFormController(classroomService);

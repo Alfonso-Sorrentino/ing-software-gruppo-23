@@ -11,6 +11,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.Clock;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 import it.unisa.diem.softeng.group23.exception.AppException;
@@ -63,7 +65,8 @@ public class BookingFormController
     private final BookingService bookingService;                ///< Servizio per inserimento, modifica e anteprima delle prenotazioni
     private final ClassroomService classroomService;            ///< Servizio da cui leggere l'elenco delle aule
     private final LecturerService lecturerService;              ///< Servizio da cui leggere l'elenco dei docenti
-    
+    private final Clock clock;                                  ///< Riferimento temporale sull'istante corrente
+
     private final ToggleGroup typeGroup = new ToggleGroup();    ///< Gruppo delle card del tipo di attività
     
     private Map<Field, Label> errorLabels;                      ///< Etichetta di errore di ciascun campo del modulo
@@ -100,14 +103,15 @@ public class BookingFormController
      * @param[in] classroomService Servizio delle aule, usato per popolare il menu delle aule
      * @param[in] lecturerService Servizio dei docenti, usato per popolare il menu dei docenti
      */
-    public BookingFormController(BookingService bookingService, ClassroomService classroomService, LecturerService lecturerService)
+    public BookingFormController(BookingService bookingService, ClassroomService classroomService, LecturerService lecturerService, Clock clock)
     {
-        if(bookingService == null || classroomService == null || lecturerService == null)
+        if(bookingService == null || classroomService == null || lecturerService == null || clock == null)
             throw new IllegalArgumentException("BookingFormController dependecies cannot be null");
 
         this.bookingService = bookingService;
         this.classroomService = classroomService;
         this.lecturerService = lecturerService;
+        this.clock = clock;
     }
 
 
@@ -118,7 +122,7 @@ public class BookingFormController
      * @brief Inizializza i componenti del modulo dopo il caricamento del file FXML
      *
      * Popola i menu e le card del tipo di attività, imposta il formato delle date, collega la ricorrenza 
-     * alla data di termine e aggiorna le fasce occupate al cambio di aula o di data.
+     * alla data di termine e aggiorna le fasce occupate al cambio di aula, docente o di data.
      */
     @FXML
     public void initialize()
@@ -169,7 +173,9 @@ public class BookingFormController
         });
 
         classroomBox.valueProperty().addListener((obs, oldRoom, newRoom) -> updateBusySlots());
+        lecturerBox.valueProperty().addListener((obs, oldLecturer, newLecturer) -> updateBusySlots());
         datePicker.valueProperty().addListener((obs, oldDate, newDate) -> updateBusySlots());
+
 
         errorLabels = Map.of(
             Field.CLASSROOM,    classroomError,
@@ -396,20 +402,31 @@ public class BookingFormController
 
     /**
      * @brief Mostra nel selettore degli orari le fasce già occupate nell'aula e nella data scelte
+     * 
+     * Una fascia è occupata se una prenotazione attiva, cioè non ancora conclusa, impegna l'aula o il docente scelti:
+     * sono gli stessi criteri usati da `ConflictChecker` alla conferma.
      * In modifica la prenotazione stessa è esclusa, altrimenti la sua fascia risulterebbe occupata.
+     * Senza data, o senza né aula né docente, non è segnalata alcuna fascia.
      */
     private void updateBusySlots()
     {
         Classroom classroom = classroomBox.getValue();
+        Lecturer lecturer = lecturerBox.getValue();
         LocalDate date = datePicker.getValue();
 
-        if(classroom == null || date == null)
+        if(classroom == null || lecturer == null || date == null)
         {
             timePicker.setBusySlots(List.of());
             return;
         }
 
-        timePicker.setBusySlots(bookingService.getBetween(date, date).stream().filter(booking -> booking.getClassroomId().equals(classroom.getId())).filter(booking -> editing == null || !booking.getId().equals(editing.getId())).toList());
+        LocalDateTime now = LocalDateTime.now(clock);
+
+        timePicker.setBusySlots(bookingService.getBetween(date, date).stream()
+            .filter(booking -> editing == null || !booking.getId().equals(editing.getId()))
+            .filter(booking -> !booking.isConcluded(now))
+            .filter(booking -> (classroom != null && booking.getClassroomId().equals(classroom.getId())) || (lecturer != null && booking.getLecturerId().equals(lecturer.getId())))
+            .toList());
     }
 
 
