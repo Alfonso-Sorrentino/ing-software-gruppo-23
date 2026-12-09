@@ -27,16 +27,6 @@ import it.unisa.diem.softeng.group23.service.ClassroomService;
  */
 public class ClassroomValidator 
 {
-    /** @brief Crea un nuovo validatore delle aule */
-    public ClassroomValidator()
-    {
-        throw new UnsupportedOperationException("Da implementare");
-    }
-
-
-    /*------------------METHODS------------------*/
-
-
     /**
      * @brief Verifica i vincoli dei dati di un'aula e ne restituisce la versione normalizzata
      * 
@@ -48,6 +38,6 @@ public class ClassroomValidator
      */
     public ClassroomInput validate(ClassroomInput input) throws ValidationException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return null;
     }
 }
