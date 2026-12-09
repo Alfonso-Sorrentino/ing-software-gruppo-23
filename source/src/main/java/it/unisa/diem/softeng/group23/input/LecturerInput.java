@@ -36,7 +36,9 @@ public class LecturerInput
      */
     public LecturerInput(String email, String firstName, String lastName)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        this.email = email;
+        this.firstName = firstName;
+        this.lastName = lastName;
     }
 
 
@@ -49,7 +51,7 @@ public class LecturerInput
      */
     public String getEmail()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return email;
     }
 
     /**
@@ -58,7 +60,7 @@ public class LecturerInput
      */
     public String getFirstName()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return firstName;
     }
 
     /**
@@ -67,6 +69,6 @@ public class LecturerInput
      */
     public String getLastName()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return lastName;
     }
 }
