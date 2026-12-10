@@ -43,12 +43,17 @@ public class LecturerService
      * @brief Costruttore del servizio LecturerService 
      * 
      * @param[in] store     Archivio corrente su cui leggere e applicare le modifiche
-     * @param[in] validator Validatore dei dai delle aule
+     * @param[in] validator Validatore dei dati delle aule
      * @param[in] clock     Riferimento temporale da cui ricavare data e ora correnti
      */
     public LecturerService(ArchiveStore store, LecturerValidator validator, Clock clock)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        if(store == null || validator == null || clock == null)
+            throw new IllegalArgumentException("LecturerService dependencies cannot be null");
+
+        this.store = store;
+        this.validator = validator;
+        this.clock = clock;
     }
 
 
@@ -61,7 +66,7 @@ public class LecturerService
      */
     public List<Lecturer> getAll()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return null;
     }
 
     /**
@@ -79,14 +84,14 @@ public class LecturerService
      */ 
     public List<Lecturer> search(String text)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return null;
     }
 
     /**
      * @brief Inserisce un nuovo docente
      * 
      * Verifica e normalizza i dati tramite il validatore.
-     * Controlla che l'email non sia già utilizzato da un altro docente.
+     * Controlla che l'email non sia già utilizzata da un altro docente.
      * Genera l'identificativo e registra il docente con un'unica modifica dell'archivio.
      * 
      * @param[in] input Dati del docente inseriti nel modulo
@@ -98,7 +103,7 @@ public class LecturerService
      */
     public Lecturer add(LecturerInput input) throws ValidationException, PersistenceException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return null;
     }
 
     /**
@@ -117,7 +122,7 @@ public class LecturerService
      */
     public Lecturer update(String id, LecturerInput input) throws ValidationException, PersistenceException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return null;
     }
 
     /**
@@ -132,7 +137,7 @@ public class LecturerService
      */
     public int countActiveBookings(String id)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return -1;
     }
 
     /**
@@ -145,11 +150,11 @@ public class LecturerService
      */
     public void delete(String id) throws ReferentialIntegrityException, PersistenceException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        
     }
     
     /**
-     * @brief Il metodo controlla se un'email è gia assegnato a un altro docente
+     * @brief Il metodo controlla se un'email è gia assegnata ad un altro docente
      * 
      * @param[in] email        Email da verificare
      * @param[in] excludedId   Identificativo del docente da escludere dal controllo
@@ -158,6 +163,6 @@ public class LecturerService
      */
     private boolean isEmailInUse(String email, String excludedId)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return false;
     }
 }
