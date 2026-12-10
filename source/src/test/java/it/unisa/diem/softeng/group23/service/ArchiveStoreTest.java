@@ -3,18 +3,18 @@ package it.unisa.diem.softeng.group23.service;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-import it.unisa.diem.softeng.group23.exception.PersistenceException;
 import it.unisa.diem.softeng.group23.model.Archive;
 import it.unisa.diem.softeng.group23.model.Classroom;
 import it.unisa.diem.softeng.group23.persistence.ArchiveRepository;
+import it.unisa.diem.softeng.group23.exception.PersistenceException;
 
-import java.io.IOException;
-import java.nio.file.Path;
+import java.util.List;
+import java.util.ArrayList;
 import java.time.Clock;
 import java.time.ZoneId;
-import java.util.ArrayList;
-import java.util.List;
 import java.time.LocalDateTime;
+import java.nio.file.Path;
+import java.io.IOException;
 
 public class ArchiveStoreTest
 {
@@ -86,9 +86,9 @@ public class ArchiveStoreTest
     /** @brief TC-AS-02: archivio, repository o clock assenti sono un errore di programmazione */
     public void testArchiveStoreNull()
     {
-        assertThrows(IllegalAccessException.class, () -> new ArchiveStore(null, repository, CLOCK));
-        assertThrows(IllegalAccessException.class, () -> new ArchiveStore(archive, null, CLOCK));
-        assertThrows(IllegalAccessException.class, () -> new ArchiveStore(archive, repository, null));
+        assertThrows(IllegalArgumentException.class, () -> new ArchiveStore(null, repository, CLOCK));
+        assertThrows(IllegalArgumentException.class, () -> new ArchiveStore(archive, null, CLOCK));
+        assertThrows(IllegalArgumentException.class, () -> new ArchiveStore(archive, repository, null));
     }
 
      /** @brief TC-AS-03: commit applica la modifica, salva l'archivio e aggiorna l'ora dell'ultimo salvataggio */
@@ -127,12 +127,12 @@ public class ArchiveStoreTest
         repository.fail = true;
 
         assertThrows(PersistenceException.class, () -> store.commit(a -> {
-            a.findClassroom("c-1").setCapacity(150);
-            a.getClassrooms().add(new Classroom("c-2", "F1", "Aula F1", "Edificio F", 0, 60));
+            a.findClassroom("cod1").setCapacity(150);
+            a.getClassrooms().add(new Classroom("cod2", "F1", "Aula F1", "Edificio F", 0, 60));
         }));
 
         assertEquals(1, store.getArchive().getClassrooms().size());
-        assertEquals(150, store.getArchive().findClassroom("c-1").getCapacity());
+        assertEquals(200, store.getArchive().findClassroom("cod1").getCapacity());
         assertNull(store.getLastSave());
         assertTrue(listener.notifications.isEmpty());
     }

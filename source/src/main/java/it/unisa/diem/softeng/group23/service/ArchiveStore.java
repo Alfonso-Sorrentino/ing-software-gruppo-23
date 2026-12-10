@@ -105,19 +105,45 @@ public class ArchiveStore
      * 
      * @param[in] change  Modifica da applicare all'archivio
      * 
+     * @throws IllegalArgumentException Se il parametro fornito vale `null`
      * @throws PersistenceException Se il salvataggio dell'archivio fallisce
      */
     public void commit(Consumer<Archive> change) throws PersistenceException
     {
-        
+        if(change == null)
+            throw new IllegalArgumentException("Archive change cannot be null");
+
+        Archive snapshot = archive.copy();
+        change.accept(archive);
+
+        try
+        {
+            repository.save(archive);
+        }
+        catch(PersistenceException exception)
+        {
+            archive = snapshot;
+            throw exception;
+        }
+
+        lastSave = LocalDateTime.now(clock);
+
+        for(ArchiveListener listener : listeners)
+            listener.archiveChanged(lastSave);
     }
 
     /**
      * @brief Registra un componente da notificare dopo ogni modifica riuscita dell'archivio
+     * 
      * @param[in] listener Componente da notificare
+     * 
+     * @throws IllegalArgumentException Se il parametro fornito vale `null`
      */
     public void addListener(ArchiveListener listener)
     {
-        
+        if(listener == null)
+            throw new IllegalArgumentException("Archive listener cannot be null");
+
+        listeners.add(listener);
     }
 }
