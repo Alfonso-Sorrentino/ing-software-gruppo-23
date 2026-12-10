@@ -60,7 +60,11 @@ public class BookingService
      */
     public BookingService(ArchiveStore store, BookingValidator validator, ConflictChecker checker, RecurrenceGenerator generator, Clock clock)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        this.store = store;
+        this.validator = validator;
+        this.checker = checker;
+        this.generator = generator;
+        this.clock = clock;
     }
 
 
@@ -73,7 +77,7 @@ public class BookingService
      */
     public List<Booking> getAll()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return store.getArchive().getBookings().stream().sorted().toList();
     }
 
     /**
@@ -85,7 +89,7 @@ public class BookingService
      */
     public List<Booking> filterByClassroom(String id)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return store.getArchive().getBookings().stream().filter(b -> b.getClassroomId().equals(id)).sorted().toList();
     }
 
     /**
@@ -97,7 +101,7 @@ public class BookingService
      */
     public List<Booking> filterByLecturer(String id)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return store.getArchive().getBookings().stream().filter(b -> b.getLecturerId().equals(id)).sorted().toList();
     }
 
     /**
@@ -271,6 +275,6 @@ public class BookingService
      */
     public List<Booking> getBetween(LocalDate from, LocalDate to)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return store.getArchive().getBookings().stream().filter(b -> (b.getDate().isEqual(from) || b.getDate().isAfter(from)) && (b.getDate().isEqual(to) || b.getDate().isBefore(to))).sorted().toList();
     }
 }
