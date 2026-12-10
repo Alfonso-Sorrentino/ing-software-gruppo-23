@@ -7,6 +7,7 @@ package it.unisa.diem.softeng.group23.service;
 
 import it.unisa.diem.softeng.group23.model.Booking;
 import it.unisa.diem.softeng.group23.exception.ConflictException;
+import it.unisa.diem.softeng.group23.exception.ConflictKind;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -36,12 +37,7 @@ import java.util.Set;
  * @see ConflictException
  */
 public class ConflictChecker
-{    
-    /** @brief Crea un controllore di conflitti */
-    public ConflictChecker()
-    {
-        throw new UnsupportedOperationException("Da implementare");
-    }
+{ 
 
 
     /*------------------METHODS------------------*/
@@ -60,7 +56,7 @@ public class ConflictChecker
      */
     public void check(Booking candidate, List<Booking> existing, LocalDateTime now) throws ConflictException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        check(candidate, existing, Set.of(), now);
     }
 
     /**
@@ -81,14 +77,24 @@ public class ConflictChecker
      */
     public void check(Booking candidate, List<Booking> existing, Set<String> excludedIds, LocalDateTime now) throws ConflictException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        for(Booking other : existing)
+        {
+            if(!excludedIds.contains(other.getId()) && !other.isConcluded(now) && other.overlaps(candidate.getDate(), candidate.getStartTime(), candidate.getEndTime()))
+            {
+                if(other.getClassroomId().equals(candidate.getClassroomId()))
+                    throw new ConflictException(ConflictKind.CLASSROOM, other);
+
+                if(other.getLecturerId().equals(candidate.getLecturerId()))
+                    throw new ConflictException(ConflictKind.LECTURER, other);
+            }
+        }
     }
 
     /**
      * @brief Indica se un'aula è libera in una fascia oraria
      *
      * Considera solo l'aula, non il docente. 
-     * Non verifica la validità della fascia, che è responsabilità di {@ref BookingValidator}
+     * Non verifica la validità della fascia, che è responsabilità di BookingValidator
      *
      * @param[in] classroomId   Identificativo dell'aula
      * @param[in] date          Giorno della fascia
@@ -101,6 +107,14 @@ public class ConflictChecker
      */
     public boolean isFree(String classroomId, LocalDate date, LocalTime startTime, LocalTime endTime, List<Booking> existing, LocalDateTime now)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        List<Booking> classBooking = existing.stream().filter(b -> b.getClassroomId().equals(classroomId)).toList();
+
+        for(Booking booking : classBooking)
+        {
+            if(!booking.isConcluded(now) && booking.overlaps(date, startTime, endTime))
+                return false;
+        }
+
+        return true;
     }
 }
