@@ -3,9 +3,15 @@ package it.unisa.diem.softeng.group23.service;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-import it.unisa.diem.softeng.group23.exception.*;
+import it.unisa.diem.softeng.group23.exception.Field;
+import it.unisa.diem.softeng.group23.exception.PersistenceException;
+import it.unisa.diem.softeng.group23.exception.ReferentialIntegrityException;
+import it.unisa.diem.softeng.group23.exception.ValidationException;
 import it.unisa.diem.softeng.group23.input.ClassroomInput;
-import it.unisa.diem.softeng.group23.model.*;
+import it.unisa.diem.softeng.group23.model.ActivityType;
+import it.unisa.diem.softeng.group23.model.Archive;
+import it.unisa.diem.softeng.group23.model.Booking;
+import it.unisa.diem.softeng.group23.model.Classroom;
 import it.unisa.diem.softeng.group23.persistence.ArchiveRepository;
 import it.unisa.diem.softeng.group23.validation.ClassroomValidator;
 
@@ -40,7 +46,7 @@ public class ClassroomServiceTest
 
         Clock clock = Clock.fixed(LocalDateTime.of(TODAY, NOW).atZone(ZONE).toInstant(), ZONE);
         repository = new FakeRepository();
-        store = new ArchiveStore(new Archive(List.of(p3, lab, f1), null, bookings), repository);
+        store = new ArchiveStore(new Archive(List.of(p3, lab, f1), null, bookings), repository, clock);
         service = new ClassroomService(store, new ClassroomValidator(), clock);
     }
 
