@@ -241,7 +241,7 @@ public class LecturerServiceTest
         assertNull(store.getArchive().findLecturer("lect3"));
         assertNull(store.getArchive().findBooking("book5"));
         assertEquals(2, store.getArchive().getLecturers().size());
-        assertEquals(4, store.getArchive().getBookings());
+        assertEquals(4, store.getArchive().getBookings().size());
         assertEquals(1, repository.saves);
         assertEquals(NOW, store.getLastSave());
     }
@@ -263,7 +263,7 @@ public class LecturerServiceTest
     public void testUnknownId()
     {
         assertThrows(IllegalArgumentException.class, () -> service.update( "lect4", new LecturerInput("m.vecchione@unisa.it", "Michele", "Vecchione")));
-        assertThrows(IllegalAccessException.class, () -> service.delete("lect4"));
+        assertThrows(IllegalArgumentException.class, () -> service.delete("lect4"));
         assertEquals(0, repository.saves);
     }
 }

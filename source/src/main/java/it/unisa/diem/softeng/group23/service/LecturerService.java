@@ -10,11 +10,16 @@ import it.unisa.diem.softeng.group23.validation.LecturerValidator;
 
 import it.unisa.diem.softeng.group23.exception.ValidationException;
 import it.unisa.diem.softeng.group23.input.LecturerInput;
+import it.unisa.diem.softeng.group23.exception.Field;
 import it.unisa.diem.softeng.group23.exception.PersistenceException;
 import it.unisa.diem.softeng.group23.exception.ReferentialIntegrityException;
 
+import java.util.Map;
+import java.util.UUID;
 import java.util.List;
+import java.util.Locale;
 import java.time.Clock;
+import java.time.LocalDateTime;
 
 /**
  * @class LecturerService
@@ -66,7 +71,7 @@ public class LecturerService
      */
     public List<Lecturer> getAll()
     {
-        return null;
+        return store.getArchive().getLecturers().stream().sorted().toList();
     }
 
     /**
@@ -84,7 +89,11 @@ public class LecturerService
      */ 
     public List<Lecturer> search(String text)
     {
-        return null;
+        String cleanText = (text == null ? "" : text.trim()).toLowerCase(Locale.ROOT);
+        return store.getArchive().getLecturers().stream()
+            .filter(lecturer -> lecturer.getEmail().contains(cleanText) || lecturer.getLastName().toLowerCase(Locale.ROOT).contains(cleanText))
+            .sorted()
+            .toList();
     }
 
     /**
@@ -103,7 +112,14 @@ public class LecturerService
      */
     public Lecturer add(LecturerInput input) throws ValidationException, PersistenceException
     {
-        return null;
+        LecturerInput validatedInput = validator.validate(input);
+        if(isEmailInUse(validatedInput.getEmail(), null))
+            throw new ValidationException(Map.of(Field.EMAIL, "Email già in uso"));
+
+        Lecturer newLecturer = new Lecturer(UUID.randomUUID().toString(), validatedInput.getEmail(), validatedInput.getFirstName(), validatedInput.getLastName());
+        store.commit(archive -> archive.getLecturers().add(newLecturer));
+
+        return newLecturer;
     }
 
     /**
@@ -115,6 +131,7 @@ public class LecturerService
      * @param[in] id      Identificativo del docente da modificare
      * @param[in] input   Nuovi dati del docente inseriti nel modulo
      * 
+     * @throws IllegalArgumentException Se l'archivio non contiene docenti con l'id indicato
      * @throws ValidationException  Se i dati non rispettano i vincoli o l'email appartiene a un altro docente
      * @throws PersistenceException Se il salvataggio dell'archivio fallisce
      * 
@@ -122,7 +139,21 @@ public class LecturerService
      */
     public Lecturer update(String id, LecturerInput input) throws ValidationException, PersistenceException
     {
-        return null;
+        if(store.getArchive().findLecturer(id) == null)
+            throw new IllegalArgumentException("Lecturer ID not found");
+
+        LecturerInput validatedInput = validator.validate(input);
+        if(isEmailInUse(validatedInput.getEmail(), id))
+            throw new ValidationException(Map.of(Field.EMAIL, "Email già in uso"));
+
+        store.commit(archive -> {
+            Lecturer lecturer = archive.findLecturer(id);
+            lecturer.setEmail(validatedInput.getEmail());
+            lecturer.setFirstName(validatedInput.getFirstName());
+            lecturer.setLastName(validatedInput.getLastName());
+        });
+
+        return store.getArchive().findLecturer(id);
     }
 
     /**
@@ -137,7 +168,11 @@ public class LecturerService
      */
     public int countActiveBookings(String id)
     {
-        return -1;
+        LocalDateTime now = LocalDateTime.now(clock);
+
+        return (int) store.getArchive().getBookings().stream()
+            .filter(booking -> booking.getLecturerId().equals(id) && !booking.isConcluded(now))
+            .count();
     }
 
     /**
@@ -145,12 +180,24 @@ public class LecturerService
      * 
      * @param[in] id Identificativo del docente da cancellare
      * 
+     * @throws IllegalArgumentException Se l'archivio non contiene docenti con l'id indicato
      * @throws ReferentialIntegrityException   Se il docente ha almeno una prenotazione attiva: viene indicato il numero di prenotazioni attive
      * @throws PersistenceException            Se il salvataggio dell'archivio fallisce
      */
     public void delete(String id) throws ReferentialIntegrityException, PersistenceException
     {
+        if(store.getArchive().findLecturer(id) == null)
+            throw new IllegalArgumentException("Lecturer ID not found");
         
+        int activeBookings = countActiveBookings(id);
+
+        if(activeBookings > 0)
+            throw new ReferentialIntegrityException(activeBookings);
+
+        store.commit(archive -> {
+            archive.getLecturers().removeIf(lecturer -> lecturer.getId().equals(id));
+            archive.getBookings().removeIf(booking -> booking.getLecturerId().equals(id));
+        });
     }
     
     /**
@@ -163,6 +210,7 @@ public class LecturerService
      */
     private boolean isEmailInUse(String email, String excludedId)
     {
-        return false;
+        return store.getArchive().getLecturers().stream()
+            .anyMatch(lecturer -> lecturer.getEmail().equalsIgnoreCase(email) && !lecturer.getId().equals(excludedId));
     }
 }
