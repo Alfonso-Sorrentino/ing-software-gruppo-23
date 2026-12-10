@@ -50,7 +50,9 @@ public class ClassroomService
      */
     public ClassroomService(ArchiveStore store, ClassroomValidator validator, Clock clock)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        this.store = store;
+        this.validator = validator;
+        this.clock = clock;
     }
 
 
@@ -63,7 +65,7 @@ public class ClassroomService
      */
     public List<Classroom> getAll()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return null;
     }
 
     /**
@@ -80,7 +82,7 @@ public class ClassroomService
      */
     public List<Classroom> search(String name, String code, Integer minCapacity) throws ValidationException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return null;
     }
 
     /**
@@ -99,7 +101,7 @@ public class ClassroomService
      */
     public Classroom add(ClassroomInput input) throws ValidationException, PersistenceException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return null;
     }
 
     /**
@@ -118,7 +120,7 @@ public class ClassroomService
      */
     public Classroom update(String id, ClassroomInput input) throws ValidationException, PersistenceException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return null;
     }
 
     /**
@@ -133,7 +135,7 @@ public class ClassroomService
      */
     public int countActiveBookings(String id)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return 0;
     }
 
     /**
@@ -146,7 +148,7 @@ public class ClassroomService
      */
     public void delete(String id) throws ReferentialIntegrityException, PersistenceException
     {
-        throw new UnsupportedOperationException("Da implementare");
+
     }
 
     /**
@@ -159,6 +161,6 @@ public class ClassroomService
      */
     private boolean isCodeInUse(String code, String excludedId)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return false;
     }
 }
