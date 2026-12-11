@@ -43,7 +43,11 @@ public class JsonArchiveRepository implements ArchiveRepository
      */
     public JsonArchiveRepository(Path path)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        if(path == null)
+            throw new IllegalArgumentException("LecturerService dependencies cannot be null");
+
+        this.path = path;
+        this.gson = JavaTimeAdapters.register(new GsonBuilder()).setPrettyPrinting().create();
     }
 
 
@@ -57,7 +61,7 @@ public class JsonArchiveRepository implements ArchiveRepository
     @Override
     public Archive load() throws PersistenceException
     {
-        throw new UnsupportedOperationException("Non ancora implementato");
+        return null;
     }
 
     /**
@@ -73,7 +77,7 @@ public class JsonArchiveRepository implements ArchiveRepository
     @Override
     public void save(Archive archive) throws PersistenceException
     {
-        throw new UnsupportedOperationException("Non ancora implementato");
+
     }
 
     /**
@@ -83,7 +87,7 @@ public class JsonArchiveRepository implements ArchiveRepository
     @Override
     public Path getLocation()
     {
-        throw new UnsupportedOperationException("Non ancora implementato");
+        return null;
     }
 
     /**
@@ -96,6 +100,6 @@ public class JsonArchiveRepository implements ArchiveRepository
      */
     private Path backupCorruptedFile()
     {
-        throw new UnsupportedOperationException("Non ancora implementato");
+        return null;
     }
 }

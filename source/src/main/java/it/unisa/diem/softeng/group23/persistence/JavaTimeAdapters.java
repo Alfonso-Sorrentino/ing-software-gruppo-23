@@ -20,13 +20,6 @@ import com.google.gson.GsonBuilder;
  */
 public final class JavaTimeAdapters 
 {
-    /** @brief Costruttore privato della classe */
-    private JavaTimeAdapters()
-    {
-        throw new UnsupportedOperationException("Da implementare");
-    }
-
-
     /**
      * @brief Registra sul builder gli adattatori per LocalDate, LocalTime e LocalDateTime.
      * 
@@ -36,6 +29,6 @@ public final class JavaTimeAdapters
      */
     public static GsonBuilder register(GsonBuilder builder)
     {
-        throw new UnsupportedOperationException("Non ancora implementato");
+        return null;
     }
 }
