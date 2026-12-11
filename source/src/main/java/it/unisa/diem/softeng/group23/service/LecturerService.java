@@ -180,7 +180,7 @@ public class LecturerService
      * 
      * @param[in] id Identificativo del docente da cancellare
      * 
-     * @throws IllegalArgumentException Se l'archivio non contiene docenti con l'id indicato
+     * @throws IllegalArgumentException        Se l'archivio non contiene docenti con l'id indicato
      * @throws ReferentialIntegrityException   Se il docente ha almeno una prenotazione attiva: viene indicato il numero di prenotazioni attive
      * @throws PersistenceException            Se il salvataggio dell'archivio fallisce
      */

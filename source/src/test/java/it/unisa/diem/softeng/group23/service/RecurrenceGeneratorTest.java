@@ -51,7 +51,7 @@ public class RecurrenceGeneratorTest
     {
         BookingRequest request = new BookingRequest("class1", "lect1", ActivityType.EXAM, "Ingegneria del Software", DATE, START_TIME, END_TIME);
 
-        List<Booking> recurrences = generator.generate(request, SERIES_ID);
+        List<Booking> recurrences = generator.generate(request, null);
         assertEquals(1, recurrences.size());
 
         Booking booking = recurrences.get(0);
@@ -98,11 +98,11 @@ public class RecurrenceGeneratorTest
     {
         List<Booking> bookings = generator.generate(recurringRequest(DATE.plusWeeks(4)), SERIES_ID);
 
-        Set<String> allId = new HashSet<>();
+        Set<String> allIds = new HashSet<>();
         for(Booking booking : bookings)
-            allId.add(booking.getId());
+            allIds.add(booking.getId());
 
-        assertEquals(bookings.size(), allId.size());
+        assertEquals(bookings.size(), allIds.size());
     }
 
     /** @brief TC-RG-05: se la data di termine cade in un altro giorno della settimana l'ultima occorrenza è quella precedente */
@@ -110,9 +110,9 @@ public class RecurrenceGeneratorTest
     public void testGenerateEndOnOtherWeekday()
     {
         LocalDate endDate = DATE.plusWeeks(3);
-        LocalDate otherDay = DATE.plusDays(6);      // Giorno: Domenica
+        LocalDate seriesEnd = endDate.plusDays(6);      // Giorno: Domenica
 
-        List<Booking> bookings = generator.generate(recurringRequest(otherDay), SERIES_ID);
+        List<Booking> bookings = generator.generate(recurringRequest(seriesEnd), SERIES_ID);
         assertEquals(List.of(DATE, DATE.plusWeeks(1), DATE.plusWeeks(2), endDate), dates(bookings));
     }
 
