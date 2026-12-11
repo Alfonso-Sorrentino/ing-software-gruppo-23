@@ -7,7 +7,12 @@ package it.unisa.diem.softeng.group23.service;
 
 import it.unisa.diem.softeng.group23.input.BookingRequest;
 import it.unisa.diem.softeng.group23.model.Booking;
+import it.unisa.diem.softeng.group23.validation.BookingValidator;
+
+import java.util.UUID;
 import java.util.List;
+import java.util.ArrayList;
+import java.time.LocalDate;
 
 /**
  * @class RecurrenceGenerator
@@ -25,16 +30,6 @@ import java.util.List;
  */
 public class RecurrenceGenerator
 {
-    /** @brief Crea un generatore di ricorrenze */
-    public RecurrenceGenerator()
-    {
-        throw new UnsupportedOperationException("Da implementare");
-    }
-
-
-    /*------------------METHODS------------------*/
-
-
     /**
      * @brief Genera le prenotazioni di una serie su base settimanale
      * 
@@ -45,10 +40,21 @@ public class RecurrenceGenerator
      * @param[in] request   Dati della prenotazione
      * @param[in] seriesId  Identificativo della serie da assegnare ad ogni prenotazione generata. `null` per prenotazione singola
      * 
+     * @throws IllegalArgumentException Se la richiesta di prenotazione fornita vale `null`
+     * 
      * @return Lista delle prenotazioni generate, ordinate per data
      */
     public List<Booking> generate(BookingRequest request, String seriesId)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        if(request == null)
+            throw new IllegalArgumentException("Request cannot be null");
+
+        List<Booking> recurrences = new ArrayList<>();
+        LocalDate endDate = request.isRecurring() ? request.getSeriesEnd() : request.getDate();
+
+        for(LocalDate date = request.getDate(); date.isBefore(endDate) || date.isEqual(endDate); date = date.plusWeeks(1))
+            recurrences.add(new Booking(UUID.randomUUID().toString(), request.getClassroomId(), request.getLecturerId(), request.getType(), request.getTitle(), date, request.getStartTime(), request.getEndTime(), seriesId));
+
+        return recurrences;
     }
 }

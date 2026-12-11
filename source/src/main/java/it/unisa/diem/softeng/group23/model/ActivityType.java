@@ -25,7 +25,7 @@ public enum ActivityType
      * @brief Costruttore per l'inizializzazione dell'etichetta
      * @param[in] label Etichetta da associare al tipo di attività
      */
-    ActivityType(String label)
+    private ActivityType(String label)
     {
         this.label = label;
     }

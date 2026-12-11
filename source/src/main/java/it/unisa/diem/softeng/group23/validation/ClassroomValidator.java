@@ -101,7 +101,7 @@ public class ClassroomValidator
      * 
      * @return Il testo senza spazi iniziali e finali, oppure una stringa vuota
      */
-    private static String cleanValue(String value)
+    private String cleanValue(String value)
     {
         return value == null ? "" : value.trim();
     }
@@ -113,7 +113,7 @@ public class ClassroomValidator
      * 
      * @return Il valore intero, `null` se il testo è vuoto o non è un numero intero
      */
-    private static Integer parseValue(String text)
+    private Integer parseValue(String text)
     {
         try
         {

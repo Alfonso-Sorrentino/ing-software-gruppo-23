@@ -78,7 +78,7 @@ public class ValidationException extends AppException
      * 
      * @return Il messaggio con l'elenco dei messaggi di errore
      */
-    private static String describe(Map<Field, String>errors)
+    private static String describe(Map<Field, String> errors)
     {
         if(errors == null || errors.isEmpty())
             throw new IllegalArgumentException("Validation errors cannot be null or empty");

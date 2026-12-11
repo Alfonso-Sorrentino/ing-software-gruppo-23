@@ -10,7 +10,9 @@ import it.unisa.diem.softeng.group23.persistence.ArchiveRepository;
 import it.unisa.diem.softeng.group23.exception.PersistenceException;
 
 import java.util.List;
+import java.util.ArrayList;
 import java.util.function.Consumer;
+import java.time.Clock;
 import java.time.LocalDateTime;
 
 /**
@@ -29,22 +31,33 @@ import java.time.LocalDateTime;
  */
 public class ArchiveStore
 {
-    private final Archive archive;                    ///< Archivio corrente in memoria
-    private final ArchiveRepository repository;       ///< Repository per le operazioni di lettura e salvataggio dell'archivio su supporto di memoria
-    private final List<ArchiveListener> listeners;    ///< Componenti da notificare dopo ogni modifica riuscita dell'archivio
-    private final LocalDateTime lastSave;             ///< Data e ora dell'ultimo salvataggio riuscito
+    private Archive archive;                            ///< Archivio corrente in memoria
+    private LocalDateTime lastSave;                     ///< Data e ora dell'ultimo salvataggio riuscito
+    private final ArchiveRepository repository;         ///< Repository per le operazioni di lettura e salvataggio dell'archivio su supporto di memoria
+    private final List<ArchiveListener> listeners;      ///< Componenti da notificare dopo ogni modifica riuscita dell'archivio
+    private final Clock clock;                          ///< Riferimento temporale sull'istante corrente
 
     /**
      * @brief Crea un nuovo gestore dell'archivio in memoria
      * 
-     *  Non ci sono listener registrati e l'ora dell'ultimo salvataggio non è impostata.
+     * Non ci sono listener registrati e l'ora dell'ultimo salvataggio non è impostata.
+     * 
+     * @throws IllegalArgumentException Se almeno uno dei parametri forniti vale `null`
      * 
      * @param[in] archive     Archivio iniziale da gestire in memoria
      * @param[in] repository  Repository da utilizzare per le operazioni di I/O e persistenza sull'archivio
+     * @param[in] clock       Riferimento temporale da cui ricavare data e ora correnti
      */
-    public ArchiveStore(Archive archive, ArchiveRepository repository)
+    public ArchiveStore(Archive archive, ArchiveRepository repository, Clock clock)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        if(archive == null || repository == null || clock == null)
+            throw new IllegalArgumentException("ArchiveStore dependencies cannot be null");
+
+        this.archive = archive;
+        this.lastSave = null;
+        this.repository = repository;
+        this.listeners = new ArrayList<>();
+        this.clock = clock;
     }
 
 
@@ -62,7 +75,7 @@ public class ArchiveStore
      */
     public Archive getArchive()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return archive;
     }
 
     /**
@@ -71,7 +84,7 @@ public class ArchiveStore
      */
     public LocalDateTime getLastSave()
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return lastSave;
     }
 
 
@@ -92,19 +105,45 @@ public class ArchiveStore
      * 
      * @param[in] change  Modifica da applicare all'archivio
      * 
+     * @throws IllegalArgumentException Se il parametro fornito vale `null`
      * @throws PersistenceException Se il salvataggio dell'archivio fallisce
      */
     public void commit(Consumer<Archive> change) throws PersistenceException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        if(change == null)
+            throw new IllegalArgumentException("Archive change cannot be null");
+
+        Archive snapshot = archive.copy();
+        change.accept(archive);
+
+        try
+        {
+            repository.save(archive);
+        }
+        catch(PersistenceException exception)
+        {
+            archive = snapshot;
+            throw exception;
+        }
+
+        lastSave = LocalDateTime.now(clock);
+
+        for(ArchiveListener listener : listeners)
+            listener.archiveChanged(lastSave);
     }
 
     /**
      * @brief Registra un componente da notificare dopo ogni modifica riuscita dell'archivio
+     * 
      * @param[in] listener Componente da notificare
+     * 
+     * @throws IllegalArgumentException Se il parametro fornito vale `null`
      */
     public void addListener(ArchiveListener listener)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        if(listener == null)
+            throw new IllegalArgumentException("Archive listener cannot be null");
+
+        listeners.add(listener);
     }
 }
