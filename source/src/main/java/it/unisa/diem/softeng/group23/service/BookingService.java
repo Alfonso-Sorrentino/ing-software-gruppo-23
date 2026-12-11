@@ -12,13 +12,20 @@ import it.unisa.diem.softeng.group23.validation.BookingValidator;
 
 import it.unisa.diem.softeng.group23.exception.ValidationException;
 import it.unisa.diem.softeng.group23.input.BookingRequest;
+import it.unisa.diem.softeng.group23.exception.Field;
 import it.unisa.diem.softeng.group23.exception.PersistenceException;
 import it.unisa.diem.softeng.group23.exception.ConflictException;
 import it.unisa.diem.softeng.group23.exception.BookingStartedException;
 
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Collectors;
 import java.time.LocalTime;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.Clock;
 
 /**
@@ -120,7 +127,12 @@ public class BookingService
      */
     public List<Classroom> findAvailableClassrooms(LocalDate date, LocalTime startTime, LocalTime endTime) throws ValidationException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        validator.validateSlot(date, startTime, endTime);
+
+        List<Booking> bookings = store.getArchive().getBookings();
+        LocalDateTime now = LocalDateTime.now(clock);
+
+        return store.getArchive().getClassrooms().stream().filter(c -> checker.isFree(c.getId(), date, startTime, endTime, bookings, now)).sorted().toList();
     }
 
     /**
@@ -138,7 +150,17 @@ public class BookingService
      */
     public Booking addSingle(BookingRequest request) throws ValidationException, ConflictException, PersistenceException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        BookingRequest validatedRequest = validator.validate(request);
+        Booking newBooking = new Booking(UUID.randomUUID().toString(), validatedRequest.getClassroomId(), validatedRequest.getLecturerId(), validatedRequest.getType(), validatedRequest.getTitle(), validatedRequest.getDate(), validatedRequest.getStartTime(), validatedRequest.getEndTime());
+
+        List<Booking> existing = store.getArchive().getBookings().stream().toList();
+        
+        checker.check(newBooking, existing, LocalDateTime.now(clock));
+
+        store.commit(a -> a.getBookings().add(newBooking));
+
+        return newBooking;
+            
     }
     
     /**
@@ -157,7 +179,17 @@ public class BookingService
      */
     public List<Booking> addRecurring(BookingRequest request) throws ValidationException, ConflictException, PersistenceException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        BookingRequest validatedReccurringRequest = validator.validate(request);
+        List<Booking> newRecurringBookings = generator.generate(validatedReccurringRequest, UUID.randomUUID().toString());
+
+        List<Booking> existing = store.getArchive().getBookings().stream().toList();
+
+        for(Booking validation : newRecurringBookings)
+            checker.check(validation, existing, LocalDateTime.now(clock));
+
+        store.commit(a -> a.getBookings().addAll(newRecurringBookings));
+
+        return newRecurringBookings;
     }
 
     /**
@@ -178,7 +210,22 @@ public class BookingService
      */
     public Booking update(String id, BookingRequest request) throws BookingStartedException, ValidationException, ConflictException, PersistenceException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        
+        Booking booking = store.getArchive().findBooking(id);
+        BookingRequest updateRequest = validator.validate(request);
+
+        Booking updateBooking = new Booking(id, updateRequest.getClassroomId(), updateRequest.getLecturerId(), updateRequest.getType(), updateRequest.getTitle(), updateRequest.getDate(), updateRequest.getStartTime(), updateRequest.getEndTime(), booking.getSeriesId());
+
+        List<Booking> existing = store.getArchive().getBookings().stream().toList();
+
+        if(booking.hasStarted(LocalDateTime.now(clock)) || booking.isConcluded(LocalDateTime.now(clock)))
+            throw new BookingStartedException(booking);
+
+        checker.check(updateBooking, existing, Set.of(id), LocalDateTime.now(clock));
+
+        store.commit(a -> a.getBookings().replaceAll(b -> b.getId().equals(id) ? updateBooking : b));
+
+        return updateBooking;
     }
 
     /**
@@ -197,7 +244,13 @@ public class BookingService
      */
     public List<Booking> previewFollowing(String id, BookingRequest request) throws BookingStartedException, ValidationException
     {
-        throw new UnsupportedOperationException("Da implemenare");
+        Booking selected = store.getArchive().findBooking(id);
+
+        if(selected.hasStarted(LocalDateTime.now(clock)))
+            throw new BookingStartedException(selected);
+
+        return buildFollowing(selected, request);
+
     }
 
     /**
@@ -219,7 +272,26 @@ public class BookingService
      */
     public List<Booking> updateFollowing(String id, BookingRequest request) throws BookingStartedException, ValidationException, ConflictException, PersistenceException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        Booking selected = store.getArchive().findBooking(id);
+
+        if(selected.hasStarted(LocalDateTime.now(clock)))
+            throw new BookingStartedException(selected);
+
+        List<Booking> replacements = buildFollowing(selected, request);
+        Set<String> replacedIds = following(selected).stream().map(Booking::getId).collect(Collectors.toSet());
+
+        List<Booking> existing = store.getArchive().getBookings();
+        LocalDateTime now = LocalDateTime.now(clock);
+
+        for(Booking occurrence : replacements)
+            checker.check(occurrence, existing, replacedIds, now);
+
+        store.commit(a -> {
+            a.getBookings().removeIf(b -> replacedIds.contains(b.getId()));
+            a.getBookings().addAll(replacements);
+        });
+
+        return replacements;
     }
 
     /**
@@ -232,7 +304,12 @@ public class BookingService
      */
     public void delete(String id) throws BookingStartedException, PersistenceException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        Booking booking = store.getArchive().findBooking(id);
+
+        if(booking.hasStarted(LocalDateTime.now(clock)))
+            throw new BookingStartedException(booking);
+
+        store.commit(a -> a.getBookings().removeIf(b -> b.getId().equals(id)));
     }
 
     /**
@@ -247,7 +324,7 @@ public class BookingService
      */
     public int countFollowing(String id)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return following(store.getArchive().findBooking(id)).size();
     }
 
     /**
@@ -262,7 +339,14 @@ public class BookingService
      */
     public int deleteFollowing(String id) throws BookingStartedException, PersistenceException
     {
-        throw new UnsupportedOperationException("Da implementare");
+        Booking selected = store.getArchive().findBooking(id);
+        if(selected.hasStarted(LocalDateTime.now(clock)))
+            throw new BookingStartedException(selected);
+
+        Set<String> ids = following(selected).stream().map(Booking::getId).collect(Collectors.toSet());
+        store.commit(a -> a.getBookings().removeIf(b -> ids.contains(b.getId())));
+
+        return ids.size();
     }
 
     /**
@@ -276,5 +360,57 @@ public class BookingService
     public List<Booking> getBetween(LocalDate from, LocalDate to)
     {
         return store.getArchive().getBookings().stream().filter(b -> (b.getDate().isEqual(from) || b.getDate().isAfter(from)) && (b.getDate().isEqual(to) || b.getDate().isBefore(to))).sorted().toList();
+    }
+
+        /**
+     * @brief Restituisce l'occorrenza selezionata e le successive della stessa serie non ancora iniziate
+     *
+     * Per una prenotazione singola restituisce solo la prenotazione stessa.
+     *
+     * @param[in] selected Occorrenza da cui partire
+     *
+     * @return Occorrenze coinvolte, ordinate per data
+     */
+    private List<Booking> following(Booking selected)
+    {
+        if(!selected.isRecurring())
+            return List.of(selected);
+
+        LocalDateTime now = LocalDateTime.now(clock);
+
+        return getAll().stream()
+            .filter(b -> selected.getSeriesId().equals(b.getSeriesId()))
+            .filter(b -> !b.getStartDateTime().isBefore(selected.getStartDateTime()))
+            .filter(b -> !b.hasStarted(now))
+            .toList();
+    }
+
+    /**
+     * @brief Valida i nuovi dati e genera le occorrenze che sostituiranno quella selezionata e le successive
+     *
+     * La nuova data deve essere successiva all'ultima occorrenza della serie che resta invariata.
+     *
+     * @param[in] selected  Occorrenza da cui parte la modifica
+     * @param[in] request   Nuovi dati, compresa la data di termine della serie
+     *
+     * @throws ValidationException Se i dati non rispettano i vincoli o la nuova data non è successiva all'ultima occorrenza invariata
+     *
+     * @return Nuove occorrenze, ordinate per data, con lo stesso identificativo di serie
+     */
+    private List<Booking> buildFollowing(Booking selected, BookingRequest request) throws ValidationException
+    {
+        BookingRequest validated = validator.validate(request);
+
+        LocalDate lastKept = getAll().stream()
+            .filter(b -> selected.isRecurring() && selected.getSeriesId().equals(b.getSeriesId()))
+            .filter(b -> b.getStartDateTime().isBefore(selected.getStartDateTime()))
+            .map(Booking::getDate)
+            .max(Comparator.naturalOrder())
+            .orElse(null);
+
+        if(lastKept != null && !validated.getDate().isAfter(lastKept))
+            throw new ValidationException(Map.of(Field.DATE, "La nuova data deve essere successiva all'ultima occorrenza non modificata"));
+
+        return generator.generate(validated, selected.getSeriesId());
     }
 }
