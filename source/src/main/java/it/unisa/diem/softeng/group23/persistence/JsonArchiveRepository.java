@@ -48,7 +48,7 @@ public class JsonArchiveRepository implements ArchiveRepository
     public JsonArchiveRepository(Path path)
     {
         if(path == null)
-            throw new IllegalArgumentException("LecturerService dependencies cannot be null");
+            throw new IllegalArgumentException("JSON Archive Repository dependencie cannot be null");
 
         this.path = path;
         this.gson = JsonArchiveRepository.register(new GsonBuilder()).setPrettyPrinting().create();
@@ -65,19 +65,19 @@ public class JsonArchiveRepository implements ArchiveRepository
     @Override
     public Archive load() throws PersistenceException
     {
-        if(!Files.exists(path))
+        if(Files.notExists(path))
             return new Archive();
 
         try
         {
             Archive archive = gson.fromJson(Files.readString(path), Archive.class);
 
-            if(archive == null || archive.getClassrooms() == null || archive.getLecturers() == null || archive.getBookings() == null)
+            if(archive == null || archive.getClassrooms() == null || archive.getClassrooms().contains(null) || archive.getLecturers() == null || archive.getLecturers().contains(null) || archive.getBookings() == null || archive.getBookings().contains(null))
                 throw new JsonParseException("Archivio incompleto");
 
             return archive;
         }
-        catch(IOException | JsonParseException | DateTimeException e)
+        catch(IOException | RuntimeException e)
         {
             Path backup = backupCorruptedFile();
 
@@ -150,7 +150,7 @@ public class JsonArchiveRepository implements ArchiveRepository
      */
     private Path backupCorruptedFile()
     {
-        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
+        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy_HH-mm-ss"));
         Path backup = path.resolveSibling(path.getFileName() + ".backup-" + timestamp);
 
         try
