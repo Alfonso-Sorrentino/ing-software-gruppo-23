@@ -9,10 +9,10 @@ import it.unisa.diem.softeng.group23.input.BookingRequest;
 import it.unisa.diem.softeng.group23.model.Booking;
 import it.unisa.diem.softeng.group23.validation.BookingValidator;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
+import java.util.List;
+import java.util.ArrayList;
+import java.time.LocalDate;
 
 /**
  * @class RecurrenceGenerator
