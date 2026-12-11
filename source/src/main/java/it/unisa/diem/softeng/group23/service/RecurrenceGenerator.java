@@ -7,6 +7,7 @@ package it.unisa.diem.softeng.group23.service;
 
 import it.unisa.diem.softeng.group23.input.BookingRequest;
 import it.unisa.diem.softeng.group23.model.Booking;
+
 import java.util.List;
 
 /**
@@ -25,16 +26,6 @@ import java.util.List;
  */
 public class RecurrenceGenerator
 {
-    /** @brief Crea un generatore di ricorrenze */
-    public RecurrenceGenerator()
-    {
-        throw new UnsupportedOperationException("Da implementare");
-    }
-
-
-    /*------------------METHODS------------------*/
-
-
     /**
      * @brief Genera le prenotazioni di una serie su base settimanale
      * 
@@ -49,6 +40,6 @@ public class RecurrenceGenerator
      */
     public List<Booking> generate(BookingRequest request, String seriesId)
     {
-        throw new UnsupportedOperationException("Da implementare");
+        return null;
     }
 }
