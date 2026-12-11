@@ -362,7 +362,7 @@ public class BookingService
         return store.getArchive().getBookings().stream().filter(b -> (b.getDate().isEqual(from) || b.getDate().isAfter(from)) && (b.getDate().isEqual(to) || b.getDate().isBefore(to))).sorted().toList();
     }
 
-        /**
+    /**
      * @brief Restituisce l'occorrenza selezionata e le successive della stessa serie non ancora iniziate
      *
      * Per una prenotazione singola restituisce solo la prenotazione stessa.

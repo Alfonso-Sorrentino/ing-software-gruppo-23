@@ -12,18 +12,16 @@ import it.unisa.diem.softeng.group23.model.Lecturer;
 import it.unisa.diem.softeng.group23.persistence.ArchiveRepository;
 import it.unisa.diem.softeng.group23.validation.BookingValidator;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 
-import java.nio.file.Path;
+import java.util.List;
 import java.time.Clock;
+import java.time.ZoneId;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.ZoneId;
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
+import java.nio.file.Path;
 
 public class BookingServiceTest
 {
