@@ -8,15 +8,22 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.group23.controller.BookingController" styleClass="page">
     <HBox styleClass="page-header" alignment="CENTER_LEFT">
-        <VBox spacing="2">
-            <Label text="Prenotazioni" styleClass="page-title"/>
-            <Label text="Tutte le prenotazioni in ordine cronologico. Le prenotazioni concluse sono in grigio." styleClass="page-subtitle"/>
-        </VBox>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <StackPane styleClass="page-icon">
+                <Icon name="CALENDAR" size="23"/>
+            </StackPane>
+
+            <VBox>
+                <Label text="Prenotazioni" styleClass="page-title"/>
+                <Label text="Tutte le prenotazioni in ordine cronologico. Le prenotazioni concluse sono in grigio" styleClass="page-subtitle"/>
+            </VBox>
+        </HBox>
 
         <Region HBox.hgrow="ALWAYS"/>
         
@@ -47,8 +54,6 @@
                 <Label text="Aula" styleClass="field-label"/>
                 <ComboBox fx:id="classroomFilter" prefWidth="240"/>
             </VBox>
-            
-            <Label text="oppure" styleClass="toolbar-or"/>
             
             <VBox styleClass="field">
                 <Label text="Docente" styleClass="field-label"/>

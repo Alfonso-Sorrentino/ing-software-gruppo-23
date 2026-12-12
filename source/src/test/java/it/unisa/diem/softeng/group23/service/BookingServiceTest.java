@@ -2,6 +2,7 @@ package it.unisa.diem.softeng.group23.service;
 
 import it.unisa.diem.softeng.group23.exception.BookingStartedException;
 import it.unisa.diem.softeng.group23.exception.ConflictException;
+import it.unisa.diem.softeng.group23.exception.PersistenceException;
 import it.unisa.diem.softeng.group23.exception.ValidationException;
 import it.unisa.diem.softeng.group23.input.BookingRequest;
 import it.unisa.diem.softeng.group23.model.ActivityType;
@@ -80,7 +81,7 @@ public class BookingServiceTest
 
 
     /** @brief Inserisce nell'archivio una prenotazione già iniziata rispetto al clock: oggi 09:00–11:00, sono le 10:00 */
-    private void insertStarted() throws Exception
+    private void insertStarted() throws PersistenceException
     {
         Booking started = new Booking("S1", "C2", "L2", ActivityType.LECTURE, "In corso", NOW.toLocalDate(), LocalTime.of(9, 0), LocalTime.of(11, 0));
         store.commit(archive -> archive.getBookings().add(started));
@@ -96,6 +97,22 @@ public class BookingServiceTest
     private BookingRequest followingRequest(LocalDate from)
     {
         return new BookingRequest("C1", "L1", ActivityType.LECTURE, "Analisi I", from, LocalTime.of(14, 0), LocalTime.of(16, 0), SERIES_END);
+    }
+
+    /** @brief Inserisce tre prenotazioni con aule e docenti diversi: B1 (C1, L1), B2 (C1, L2), B3 (C2, L1) */
+    private void insertForFilter() throws PersistenceException
+    {
+        Booking first = new Booking("B1", "C1", "L1", ActivityType.LECTURE, "Analisi I", DATE, LocalTime.of(9, 0), LocalTime.of(11, 0));
+        Booking second = new Booking("B2", "C1", "L2", ActivityType.EXAM, "Fisica", DATE.plusDays(1), LocalTime.of(9, 0), LocalTime.of(11, 0));
+        Booking third = new Booking("B3", "C2", "L1", ActivityType.SEMINAR, "Seminario", DATE.plusDays(2), LocalTime.of(9, 0), LocalTime.of(11, 0));
+
+        store.commit(archive -> archive.getBookings().addAll(List.of(first, second, third)));
+    }
+
+    /** @brief Restituisce gli identificativi delle prenotazioni, nell'ordine della lista */
+    private List<String> ids(List<Booking> bookings)
+    {
+        return bookings.stream().map(Booking::getId).toList();
     }
 
 
@@ -328,5 +345,35 @@ public class BookingServiceTest
         List<Classroom> free = service.findAvailableClassrooms(DATE, LocalTime.of(10, 0), LocalTime.of(12, 0));
 
         assertEquals(List.of("A00", "A02"), free.stream().map(Classroom::getCode).toList());
+    }
+
+
+    /*------------------FILTER------------------*/
+
+
+    /** @brief TC-BS-17: filter senza filtri restituisce tutte le prenotazioni ordinate per data */
+    @Test
+    public void filterWithoutFilters() throws Exception
+    {
+        insertForFilter();
+        assertEquals(List.of("B1", "B2", "B3"), ids(service.filter(null, null)));
+    }
+
+    /** @brief TC-BS-18: filter con un solo filtro restituisce le prenotazioni dell'aula o del docente indicati */
+    @Test
+    public void filterSingle() throws Exception
+    {
+        insertForFilter();
+        assertEquals(List.of("B1", "B2"), ids(service.filter("C1", null)));
+        assertEquals(List.of("B1", "B3"), ids(service.filter(null, "L1")));
+    }
+
+    /** @brief TC-BS-19: filter con entrambi i filtri restituisce solo le prenotazioni dell'aula tenute dal docente, vuota se non ce ne sono */
+    @Test
+    public void filterCombined() throws Exception
+    {
+        insertForFilter();
+        assertEquals(List.of("B1"), ids(service.filter("C1", "L1")));
+        assertTrue(service.filter("C2", "L2").isEmpty());
     }
 }

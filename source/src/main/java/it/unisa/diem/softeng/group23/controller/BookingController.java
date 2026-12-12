@@ -14,6 +14,7 @@ import it.unisa.diem.softeng.group23.service.ClassroomService;
 import it.unisa.diem.softeng.group23.service.LecturerService;
 
 import java.util.Map;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.function.Function;
@@ -55,7 +56,7 @@ public class BookingController
 {
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy");     ///< Formato delle date in tabella
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");          ///< Formato degli orari in tabella
-    private static final PseudoClass CONCLUDED = PseudoClass.getPseudoClass("concluded");                       ///< Stato CSS delle righe concluse, mostrate in grigio
+    private static final PseudoClass CONCLUDED = PseudoClass.getPseudoClass("concluded");           ///< Stato CSS delle righe concluse, mostrate in grigio
 
     private final BookingService bookingService;                    ///< Servizio da cui si leggono, si filtrano e si eliminano le prenotazioni
     private final ClassroomService classroomService;                ///< Servizio da cui si leggono le aule proposte nel filtro
@@ -121,7 +122,7 @@ public class BookingController
             @Override
             public String toString(Classroom classroom)
             {
-                return classroom == null ? "" : classroom.getCode() + " – " + classroom.getName();
+                return classroom == null ? "Tutte le aule" : classroom.getCode() + " – " + classroom.getName();
             }
 
             @Override
@@ -136,7 +137,7 @@ public class BookingController
             @Override
             public String toString(Lecturer lecturer)
             {
-                return lecturer == null ? "" : lecturer.getFullName();
+                return lecturer == null ? "Tutti i docenti" : lecturer.getFullName() + " – " + lecturer.getEmail();
             }
 
             @Override
@@ -147,28 +148,14 @@ public class BookingController
         });
 
         classroomFilter.valueProperty().addListener((obs, oldValue, newValue) -> {
-            if (updatingFilters || newValue == null)
-                return;
-
-            updatingFilters = true;
-            lecturerFilter.setValue(null);
-            updatingFilters = false;
-
-            refresh();
+            if(!updatingFilters)
+                refresh();
         });
 
         lecturerFilter.valueProperty().addListener((obs, oldValue, newValue) -> {
-            if (updatingFilters || newValue == null)
-                return;
-
-            updatingFilters = true;
-            classroomFilter.setValue(null);
-            updatingFilters = false;
-
-            refresh();
+            if(!updatingFilters)
+                refresh();
         });
-
-        table.setPlaceholder(new Label("Nessuna prenotazione da mostrare"));
 
         dateColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDate().format(DATE_FORMAT)));
         startColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getStartTime().format(TIME_FORMAT)));
@@ -213,6 +200,11 @@ public class BookingController
     /**
      * @brief Ricarica le opzioni dei filtri e l'elenco delle prenotazioni
      *
+     * Ogni filtro inizia con una voce vuota, mostrata come "Tutte le aule" o "Tutti i docenti",
+     * che corrisponde a nessun filtro. I due filtri si combinano: con entrambi impostati sono
+     * mostrate le prenotazioni dell'aula tenute dal docente. La scelta corrente è mantenuta
+     * se l'aula o il docente esistono ancora.
+     * 
      * Invocato da `MainController` dopo ogni modifica salvata dell'archivio e a ogni
      * cambio di filtro da parte dell'operatore.
      */
@@ -226,21 +218,28 @@ public class BookingController
         Classroom selectedClassroom = classroomFilter.getValue();
         Lecturer selectedLecturer = lecturerFilter.getValue();
 
+        List<Classroom> classroomOptions = new ArrayList<>();
+        classroomOptions.add(null);
+        classroomOptions.addAll(classrooms);
+
+        List<Lecturer> lecturerOptions = new ArrayList<>();
+        lecturerOptions.add(null);
+        lecturerOptions.addAll(lecturers);
+
         updatingFilters = true;
-        classroomFilter.getItems().setAll(classrooms);
-        lecturerFilter.getItems().setAll(lecturers);
+        classroomFilter.getItems().setAll(classroomOptions);
+        lecturerFilter.getItems().setAll(lecturerOptions);
         classroomFilter.setValue(selectedClassroom == null ? null : classroomsById.get(selectedClassroom.getId()));
         lecturerFilter.setValue(selectedLecturer == null ? null : lecturersById.get(selectedLecturer.getId()));
         updatingFilters = false;
 
-        List<Booking> bookings;
-        if (classroomFilter.getValue() != null)
-            bookings = bookingService.filterByClassroom(classroomFilter.getValue().getId());
-        else if (lecturerFilter.getValue() != null)
-            bookings = bookingService.filterByLecturer(lecturerFilter.getValue().getId());
-        else
-            bookings = bookingService.getAll();
+        String classroomId = classroomFilter.getValue() == null ? null : classroomFilter.getValue().getId();
+        String lecturerId = lecturerFilter.getValue() == null ? null : lecturerFilter.getValue().getId();
+        boolean filtering = classroomId != null || lecturerId != null;
 
+        List<Booking> bookings = bookingService.filter(classroomId, lecturerId);
+
+        table.setPlaceholder(new Label(filtering ? "Nessuna prenotazione corrisponde ai filtri" : "Nessuna prenotazione registrata"));
         table.getItems().setAll(bookings);
         countLabel.setText(bookings.size() + (bookings.size() == 1 ? " prenotazione" : " prenotazioni"));
     }

@@ -88,27 +88,24 @@ public class BookingService
     }
 
     /**
-     * @brief Restutuisce le prenotazioni di un aula
-     * 
-     * @param[in] id Identificativo dell'aula
-     * 
-     * @return Lista delle prenotazioni dell'aula, ordinate per data e ora di inizio. Vuota se non ce ne sono 
+     * @brief Restituisce le prenotazioni che rispettano i filtri indicati
+     *
+     * I filtri si combinano: se sono indicati entrambi, sono restituite le prenotazioni
+     * dell'aula tenute dal docente. Un filtro `null` non è applicato, quindi senza filtri
+     * sono restituite tutte le prenotazioni.
+     *
+     * @param[in] classroomId Identificativo dell'aula
+     * @param[in] lecturerId  Identificativo del docente
+     *
+     * @return Lista non modificabile delle prenotazioni corrispondenti, ordinata per data e ora di inizio. Vuota se non ce ne sono
      */
-    public List<Booking> filterByClassroom(String id)
+    public List<Booking> filter(String classroomId, String lecturerId)
     {
-        return store.getArchive().getBookings().stream().filter(b -> b.getClassroomId().equals(id)).sorted().toList();
-    }
-
-    /**
-     * @brief Restituisce le prenotazioni di un docente
-     * 
-     * @param[in] id Identificativo interno del docente
-     * 
-     * @return Lista delle prenotazioni del docente, ordinata per data e ora. Vuota se non ce ne sono
-     */
-    public List<Booking> filterByLecturer(String id)
-    {
-        return store.getArchive().getBookings().stream().filter(b -> b.getLecturerId().equals(id)).sorted().toList();
+        return store.getArchive().getBookings().stream()
+            .filter(booking -> classroomId == null || booking.getClassroomId().equals(classroomId))
+            .filter(booking -> lecturerId == null || booking.getLecturerId().equals(lecturerId))
+            .sorted()
+            .toList();
     }
 
     /**
