@@ -129,6 +129,15 @@ public class CalendarController
     public void initialize()
     {
         datePicker.setEditable(false);
+        
+        datePicker.skinProperty().addListener((obs, oldSkin, newSkin) -> {
+            StackPane arrowButton = (StackPane) datePicker.lookup(".arrow-button");
+            Icon icon = new Icon();
+            icon.setName("CALENDAR");
+            icon.setSize(16);
+            arrowButton.getChildren().add(icon);
+        });
+
         datePicker.setDayCellFactory(picker -> new DateCell()
         {
             @Override

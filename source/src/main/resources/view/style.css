@@ -233,3 +233,351 @@
     -fx-text-fill: #64748B;
     -fx-font-size: 12px;
 }
+
+/* ---------- Calendar Tab ---------- */
+.mode-switch {
+    -fx-background-color: #E3E8EF;
+    -fx-background-radius: 9;
+    -fx-padding: 3.5;
+    -fx-spacing: 5;
+    -fx-pref-height: 38;
+    -fx-min-height: 38;
+    -fx-max-height: 38;
+}
+
+.mode-option {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 7;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-border-radius: 7;
+    -fx-text-fill: #475569;
+    -fx-font-weight: bold;
+    -fx-padding: 0 16;
+    -fx-pref-height: 32;
+    -fx-min-height: 32;
+    -fx-max-height: 32;
+    -fx-cursor: hand;
+}
+
+.mode-option:hover {
+    -fx-background-color: #F1F4F8;
+    -fx-text-fill: black;
+}
+
+.mode-option:selected,
+.mode-option:selected:hover {
+    -fx-background-color: white;
+    -fx-text-fill: #1D4ED8;
+    -fx-effect: dropshadow(gaussian, #0F172A1F, 4, 0, 0, 1);
+}
+
+.segmented {
+    -fx-background-color: #CBD5E1, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 9, 8;
+    -fx-padding: 1;
+    -fx-pref-height: 38;
+    -fx-min-height: 38;
+    -fx-max-height: 38;
+}
+
+.segmented > .button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 0 10;
+    -fx-pref-height: 36;
+    -fx-min-height: 36;
+    -fx-max-height: 36;
+    -fx-cursor: hand;
+}
+
+.segmented > .seg-left {
+    -fx-background-radius: 8 0 0 8;
+}
+
+.segmented > .seg-right {
+    -fx-background-radius: 0 8 8 0;
+}
+
+.segmented > .button:hover {
+    -fx-background-color: #F1F5F9;
+}
+
+.segmented > .button:pressed {
+    -fx-background-color: #E3E8EF;
+}
+
+.segmented > .button:focus-visible {
+    -fx-background-color: #F1F5F9;
+}
+
+.segmented > .date-picker {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent #E3E8EF;
+    -fx-border-width: 0 1;
+    -fx-padding: 0;
+    -fx-pref-height: 36;
+    -fx-min-height: 36;
+    -fx-max-height: 36;
+}
+
+.segmented > .date-picker:showing {
+    -fx-background-color: #F5F8FF;
+}
+
+.segmented > .date-picker > .text-field,
+.segmented > .date-picker > .text-field:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-padding: 0 8;
+}
+
+.segmented > .date-picker > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 0 17;
+    -fx-cursor: hand;
+    -fx-border-color: transparent transparent transparent #CBD5E1;
+    -fx-border-width: 0 0 0 1;
+    -fx-border-style: segments(3, 3);
+    -fx-border-insets: 8 0 8 0;
+}
+
+.segmented > .date-picker > .arrow-button .icon {
+    -fx-stroke: #475569;
+    -fx-stroke-width: 2;
+}
+
+.segmented > .date-picker > .arrow-button:hover {
+    -fx-background-color: #F1F5F9;
+}
+
+.segmented > .date-picker > .arrow-button:hover .icon {
+    -fx-stroke: #0F172A;
+}
+
+.segmented > .date-picker > .arrow-button > .arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* ---------- DatePicker Popup ---------- */
+
+.date-picker-popup .spinner > .button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-padding: 6 8;
+    -fx-pref-height: -1;
+    -fx-min-height: -1;
+    -fx-max-height: -1;
+}
+
+.date-picker-popup .spinner > .button:hover {
+    -fx-background-color: #F1F5F9;
+}
+
+.date-picker-popup .spinner > .button:armed {
+    -fx-background-color: #E3E8EF;
+}
+
+.date-picker-popup .spinner > .button > .left-arrow,
+.date-picker-popup .spinner > .button > .right-arrow {
+    -fx-background-color: #475569;
+}
+
+/* ---------- Default Button ---------- */
+
+.button {
+    -fx-background-color: #CBD5E1, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-text-fill: #0F172A;
+    -fx-font-weight: bold;
+    -fx-graphic-text-gap: 7;
+    -fx-padding: 0 14;
+    -fx-pref-height: 36;
+    -fx-min-height: 36;
+    -fx-max-height: 36;
+    -fx-cursor: hand;
+}
+
+.button .icon {
+    -fx-stroke: #334155;
+}
+
+.button:hover {
+    -fx-background-color: #94A3B8, #F8FAFC;
+}
+
+.button:armed {
+    -fx-background-color: #94A3B8, #EEF2F6;
+}
+
+.button:focus-visible {
+    -fx-background-color: #BFD3FB, #2563EB, white;
+    -fx-background-insets: -3, 0, 1.5;
+    -fx-background-radius: 10, 8, 6.5;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+}
+
+
+/* ---------- Primary Button ---------- */
+
+.button:default,
+.button.primary {
+    -fx-background-color: #2563EB;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+}
+
+.button:default .icon,
+.button.primary .icon {
+    -fx-stroke: white;
+}
+
+.button:default:hover,
+.button.primary:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.button:default:armed,
+.button.primary:armed {
+    -fx-background-color: #1E40AF;
+}
+
+.button:default:focus-visible,
+.button.primary:focus-visible {
+    -fx-background-color: #BFD3FB, #2563EB;
+    -fx-background-insets: -3, 0;
+    -fx-background-radius: 10, 8;
+}
+
+
+/* ---------- Soft Button ---------- */
+
+.button.soft {
+    -fx-background-color: #EEF2F6;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+}
+
+.button.soft:hover {
+    -fx-background-color: #E3E8EF;
+}
+
+.button.soft:armed {
+    -fx-background-color: #CBD5E1;
+}
+
+.button.soft:focus-visible {
+    -fx-background-color: #BFD3FB, #EEF2F6;
+    -fx-background-insets: -3, 0;
+    -fx-background-radius: 10, 8;
+}
+
+
+/* ---------- Ghost Button ---------- */
+
+.button.ghost {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-text-fill: #475569;
+}
+
+.button.ghost .icon {
+    -fx-stroke: #64748B;
+}
+
+.button.ghost:hover {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #0F172A;
+}
+
+.button.ghost:armed {
+    -fx-background-color: #E3E8EF;
+}
+
+.button.ghost:focus-visible {
+    -fx-background-color: #BFD3FB, #F1F5F9;
+    -fx-background-insets: -3, 0;
+    -fx-background-radius: 10, 8;
+}
+
+
+/* ---------- Danger Button ---------- */
+
+.button.danger {
+    -fx-background-color: #FECACA, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-text-fill: #B91C1C;
+}
+
+.button.danger .icon {
+    -fx-stroke: #B91C1C;
+}
+
+.button.danger:hover {
+    -fx-background-color: #FCA5A5, #FEF2F2;
+}
+
+.button.danger:armed {
+    -fx-background-color: #F87171, #FEE2E2;
+}
+
+.button.danger:focus-visible {
+    -fx-background-color: #FECACA, #DC2626, white;
+    -fx-background-insets: -3, 0, 1.5;
+    -fx-background-radius: 10, 8, 6.5;
+}
+
+
+/* ---------- Full Danger Button ---------- */
+
+.button.danger-filled,
+.button.danger-filled:default {
+    -fx-background-color: #DC2626;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, #DC262640, 6, 0, 0, 2);
+}
+
+.button.danger-filled .icon {
+    -fx-stroke: white;
+}
+
+.button.danger-filled:hover {
+    -fx-background-color: #B91C1C;
+}
+
+.button.danger-filled:armed {
+    -fx-background-color: #991B1B;
+}
+
+.button.danger-filled:focus-visible {
+    -fx-background-color: #FECACA, #DC2626;
+    -fx-background-insets: -3, 0;
+    -fx-background-radius: 10, 8;
+}
+
+
+/* Pulsante con sola icona: meno spazio ai lati */
+.button.icon-button {
+    -fx-padding: 0 10;
+}
