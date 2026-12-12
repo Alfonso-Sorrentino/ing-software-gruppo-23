@@ -6,5 +6,6 @@
 
 target/
 source/docs/
+source/data/
 
 .DS_Store
