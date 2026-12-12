@@ -14,10 +14,16 @@
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.group23.controller.LecturerController" styleClass="page">
     <HBox styleClass="page-header" alignment="CENTER_LEFT">
-        <VBox spacing="2">
-            <Label text="Docenti" styleClass="page-title"/>
-            <Label text="I docenti responsabili delle prenotazioni, in ordine di cognome. Doppio clic su una riga per modificarla." styleClass="page-subtitle"/>
-        </VBox>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <StackPane styleClass="page-icon">
+                <Icon name="USERS" size="23"/>
+            </StackPane>
+
+            <VBox>
+                <Label text="Docenti" styleClass="page-title"/>
+                <Label text="I docenti responsabili delle prenotazioni, in ordine di cognome. Doppio clic su una riga per modificarla" styleClass="page-subtitle"/>
+            </VBox>
+        </HBox>
         
         <Region HBox.hgrow="ALWAYS"/>
         
@@ -44,7 +50,7 @@
                 </StackPane>
             </VBox>
 
-            <Button text="Azzera" styleClass="ghost" onAction="#onClearSearch">
+            <Button text="Rimuovi Filtro" styleClass="ghost" onAction="#onClearSearch">
                 <graphic>
                     <Icon name="CLOSE" size="14"/>
                 </graphic>

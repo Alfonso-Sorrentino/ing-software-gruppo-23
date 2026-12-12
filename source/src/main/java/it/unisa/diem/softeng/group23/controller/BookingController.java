@@ -6,6 +6,7 @@
 package it.unisa.diem.softeng.group23.controller;
 
 import it.unisa.diem.softeng.group23.exception.AppException;
+import it.unisa.diem.softeng.group23.model.ActivityType;
 import it.unisa.diem.softeng.group23.model.Booking;
 import it.unisa.diem.softeng.group23.model.Classroom;
 import it.unisa.diem.softeng.group23.model.Lecturer;
@@ -16,6 +17,7 @@ import it.unisa.diem.softeng.group23.service.LecturerService;
 import java.util.Map;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 import java.util.function.Function;
 import java.time.Clock;
@@ -26,6 +28,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
@@ -34,6 +37,7 @@ import javafx.stage.Window;
 import javafx.util.StringConverter;
 import javafx.css.PseudoClass;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.SimpleObjectProperty;
 
 /**
  * @class BookingController
@@ -78,9 +82,9 @@ public class BookingController
     @FXML private TableColumn<Booking, String> endColumn;           ///< Colonna dell'ora di fine
     @FXML private TableColumn<Booking, String> classroomColumn;     ///< Colonna del codice dell'aula
     @FXML private TableColumn<Booking, String> lecturerColumn;      ///< Colonna del docente responsabile
-    @FXML private TableColumn<Booking, String> typeColumn;          ///< Colonna del tipo di attività
+    @FXML private TableColumn<Booking, ActivityType> typeColumn;    ///< Colonna del tipo di attività
     @FXML private TableColumn<Booking, String> titleColumn;         ///< Colonna della denominazione
-    @FXML private TableColumn<Booking, String> seriesColumn;        ///< Colonna che indica l'appartenenza a una serie
+    @FXML private TableColumn<Booking, Boolean> seriesColumn;       ///< Colonna che indica l'appartenenza a una serie
 
 
     /**
@@ -162,9 +166,31 @@ public class BookingController
         endColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEndTime().format(TIME_FORMAT)));
         classroomColumn.setCellValueFactory(c -> new SimpleStringProperty(classroomsById.get(c.getValue().getClassroomId()).getCode()));
         lecturerColumn.setCellValueFactory(c -> new SimpleStringProperty(lecturersById.get(c.getValue().getLecturerId()).getFullName()));
-        typeColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getType().getLabel()));
+        typeColumn.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getType()));
+        typeColumn.setCellFactory(column -> new TableCell<>()
+        {
+            @Override
+            protected void updateItem(ActivityType type, boolean empty)
+            {
+                super.updateItem(type, empty);
+                setText(null);
+                setGraphic(empty || type == null ? null : createTypeChip(type));
+            }
+        });
+
         titleColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTitle()));
-        seriesColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().isRecurring() ? "sì" : "no"));
+        
+        seriesColumn.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().isRecurring()));
+        seriesColumn.setCellFactory(column -> new TableCell<>()
+        {
+            @Override
+            protected void updateItem(Boolean recurring, boolean empty)
+            {
+                super.updateItem(recurring, empty);
+                setText(null);
+                setGraphic(empty || recurring == null || recurring == false ? null : createSeriesChip());
+            }
+        });
 
         table.setRowFactory(t ->{
 
@@ -357,6 +383,35 @@ public class BookingController
         {
             Dialogs.error(window(), e.getMessage());
         }
+    }
+
+     /**
+     * @brief Crea la chip colorata con il nome del tipo di attività
+     *
+     * @param[in] type Tipo di attività
+     *
+     * @return Etichetta con le classi di stile
+     */
+    private static Label createTypeChip(ActivityType type)
+    {
+        Label chip = new Label(type.getLabel());
+        chip.getStyleClass().addAll("chip", "chip-" + type.name().toLowerCase(Locale.ROOT));
+        return chip;
+    }
+
+    /**
+     * @brief Crea la chip che segnala una prenotazione appartenente a una serie
+     * @return Etichetta "Serie" con l'icona della ripetizione e la relativa classe di stile
+     */
+    private static Label createSeriesChip()
+    {
+        Icon icon = new Icon();
+        icon.setName("REPEAT");
+        icon.setSize(12);
+
+        Label chip = new Label("Serie", icon);
+        chip.getStyleClass().addAll("chip", "chip-series");
+        return chip;
     }
 
     /**

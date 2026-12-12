@@ -32,6 +32,9 @@ import javafx.fxml.FXML;
 import javafx.stage.Window;
 import javafx.stage.Stage;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
@@ -391,12 +394,50 @@ public class BookingFormController
     {
         for(ActivityType type : ActivityType.values())
         {
-            ToggleButton card = new ToggleButton(type.getLabel());
+            Region swatch = new Region();
+            swatch.getStyleClass().add("type-swatch");
+
+            Label name = new Label(type.getLabel());
+            name.getStyleClass().add("type-name");
+
+            HBox header = new HBox(swatch, name);
+            header.getStyleClass().add("type-header");
+
+            Label description = new Label(describe(type));
+            description.getStyleClass().add("type-description");
+
+            VBox content = new VBox(header, description);
+            content.getStyleClass().add("type-content");
+
+            ToggleButton card = new ToggleButton();
+            card.setGraphic(content);
             card.setUserData(type);
             card.setToggleGroup(typeGroup);
+            card.setMaxWidth(Double.MAX_VALUE);
             card.getStyleClass().addAll("type-card", "type-" + type.name().toLowerCase(Locale.ROOT));
+            HBox.setHgrow(card, Priority.ALWAYS);
+
             typeCards.getChildren().add(card);
         }
+    }
+
+    /**
+     * @brief Restituisce la descrizione breve di un tipo di attività, mostrata sotto il nome nella card
+     *
+     * @param[in] type Tipo di attività
+     *
+     * @return Descrizione del tipo
+     */
+    private static String describe(ActivityType type)
+    {
+        return switch(type)
+        {
+            case LECTURE -> "Corso o esercitazione";
+            case EXAM    -> "Prova scritta o orale";
+            case SEMINAR -> "Incontro o conferenza";
+            case LAB     -> "Attività pratica";
+            case OTHER   -> "Riunioni e altro";
+        };
     }
 
     /**

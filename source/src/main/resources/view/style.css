@@ -685,6 +685,113 @@
 }
 
 
+/* ---------- Time Picker ---------- */
+
+.time-range-picker {
+    -fx-spacing: 8;
+}
+
+.trp-caption {
+    -fx-text-fill: #334155;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.trp-grid {
+    -fx-hgap: 6;
+    -fx-vgap: 6;
+}
+
+.button.trp-time {
+    -fx-background-color: #E3E8EF, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 6, 5;
+    -fx-text-fill: #334155;
+    -fx-font-family: "Consolas";
+    -fx-font-size: 12px;
+    -fx-font-weight: normal;
+    -fx-padding: 0;
+    -fx-pref-height: 30;
+    -fx-min-height: 30;
+    -fx-max-height: 30;
+}
+
+.button.trp-time:hover {
+    -fx-background-color: #94A3B8, #F8FAFC;
+}
+
+.button.trp-time:focus-visible {
+    -fx-background-color: #BFD3FB, #2563EB, white;
+    -fx-background-insets: -2, 0, 1.5;
+    -fx-background-radius: 8, 6, 4.5;
+}
+
+.button.trp-time:busy {
+    -fx-background-color: #FECACA, #FEF2F2;
+    -fx-text-fill: #B91C1C;
+}
+
+.button.trp-time:in-range {
+    -fx-background-color: #BFD3FB, #EFF4FF;
+    -fx-text-fill: #1D4ED8;
+}
+
+.button.trp-time:selected {
+    -fx-background-color: #2563EB;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.button.trp-time:busy:in-range,
+.button.trp-time:busy:selected {
+    -fx-background-color: #DC2626;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.trp-footer {
+    -fx-alignment: center-left;
+}
+
+.trp-summary {
+    -fx-text-fill: #1D4ED8;
+    -fx-font-family: "Consolas";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.trp-legend {
+    -fx-spacing: 12;
+    -fx-alignment: center-right;
+}
+
+.trp-legend-item {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 11px;
+    -fx-graphic-text-gap: 5;
+}
+
+.trp-swatch {
+    -fx-min-width: 10;
+    -fx-min-height: 10;
+    -fx-max-width: 10;
+    -fx-max-height: 10;
+    -fx-background-radius: 3;
+}
+
+.trp-swatch-busy {
+    -fx-background-color: #FCA5A5;
+}
+
+.trp-swatch-selected {
+    -fx-background-color: #2563EB;
+}
+
+
 /* ---------- Tables ---------- */
 
 .table-view {
@@ -946,6 +1053,81 @@
     -fx-background-color: transparent;
     -fx-padding: 0;
 }
+
+
+/* ---------- Booking Form Tab: Type Cards ---------- */
+
+.type-cards {
+    -fx-spacing: 10;
+}
+
+.type-card {
+    -fx-background-color: #E3E8EF, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 12, 11;
+    -fx-padding: 13;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+}
+
+.type-card:hover {
+    -fx-background-color: #94A3B8, #F8FAFC;
+}
+
+.type-card:focus-visible {
+    -fx-background-color: #BFD3FB, #94A3B8, white;
+    -fx-background-insets: -3, 0, 1;
+    -fx-background-radius: 14, 12, 11;
+}
+
+.type-content {
+    -fx-spacing: 6;
+}
+
+.type-header {
+    -fx-spacing: 9;
+    -fx-alignment: center-left;
+}
+
+.type-swatch {
+    -fx-min-width: 10;
+    -fx-min-height: 10;
+    -fx-max-width: 10;
+    -fx-max-height: 10;
+    -fx-background-radius: 6;
+}
+
+.type-name {
+    -fx-text-fill: #0F172A;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.type-description {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 12px;
+}
+
+.type-lecture .type-swatch { -fx-background-color: #3B82F6; }
+.type-exam .type-swatch    { -fx-background-color: #EA580C; }
+.type-seminar .type-swatch { -fx-background-color: #8B5CF6; }
+.type-lab .type-swatch     { -fx-background-color: #10B981; }
+.type-other .type-swatch   { -fx-background-color: #EC4899; }
+
+.type-card:selected {
+    -fx-effect: dropshadow(gaussian, #0F172A1A, 8, 0, 0, 2);
+}
+
+.type-card.type-lecture:selected { -fx-background-color: #3B82F6, #EAF1FE; -fx-background-insets: 0, 2; }
+.type-card.type-lecture:selected .type-name { -fx-text-fill: #1D4ED8; }
+.type-card.type-exam:selected { -fx-background-color: #EA580C, #FFF3EA; -fx-background-insets: 0, 2; }
+.type-card.type-exam:selected .type-name { -fx-text-fill: #C2410C; }
+.type-card.type-seminar:selected { -fx-background-color: #8B5CF6, #F3EEFE; -fx-background-insets: 0, 2; }
+.type-card.type-seminar:selected .type-name { -fx-text-fill: #6D28D9; }
+.type-card.type-lab:selected { -fx-background-color: #10B981, #E8F7F0; -fx-background-insets: 0, 2; }
+.type-card.type-lab:selected .type-name { -fx-text-fill: #047857; }
+.type-card.type-other:selected { -fx-background-color: #EC4899, #FDF2F8; -fx-background-insets: 0, 2; }
+.type-card.type-other:selected .type-name { -fx-text-fill: #BE185D; }
 
 
 /* ---------- Calendar Tab: Legend ---------- */
@@ -1341,4 +1523,179 @@
 .scroll-bar > .decrement-button > .decrement-arrow {
     -fx-padding: 0;
     -fx-shape: null;
+}
+
+
+/* ---------- Dialogs and Modals ---------- */
+
+.form-root {
+    -fx-background-color: white;
+}
+
+.scroll-pane.form-root,
+.scroll-pane.form-root > .viewport {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.form-body {
+    -fx-padding: 16 24 20 24;
+    -fx-spacing: 10;
+}
+
+.form-section {
+    -fx-text-fill: #2563EB;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 0 0 0;
+}
+
+.form-row {
+    -fx-spacing: 14;
+}
+
+.form-footer {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #EEF2F6 transparent transparent transparent;
+    -fx-padding: 12 24;
+    -fx-spacing: 8;
+}
+
+.icon-tile {
+    -fx-background-color: #EFF4FF;
+    -fx-background-radius: 12;
+    -fx-min-width: 44;
+    -fx-min-height: 44;
+    -fx-max-width: 44;
+    -fx-max-height: 44;
+}
+
+.icon-tile .icon {
+    -fx-stroke: #2563EB;
+    -fx-stroke-width: 2;
+}
+
+.inset-panel {
+    -fx-background-color: #E3E8EF, #F8FAFC;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10, 9;
+    -fx-padding: 14 16;
+    -fx-spacing: 8;
+}
+
+.inset-panel .icon {
+    -fx-stroke: #2563EB;
+}
+
+.info-line {
+    -fx-text-fill: #475569;
+    -fx-font-size: 12px;
+    -fx-graphic-text-gap: 6;
+}
+
+.info-line .icon {
+    -fx-stroke: #2563EB;
+}
+
+.results-table {
+    -fx-border-color: #E3E8EF;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 1;
+}
+
+.dialog-pane {
+    -fx-background-color: white;
+    -fx-min-width: 420;
+}
+
+.dialog-pane > .header-panel {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #EEF2F6 transparent;
+    -fx-padding: 18 22;
+}
+
+.dialog-pane > .header-panel .label {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 18px;
+}
+
+.dialog-pane > .content {
+    -fx-padding: 18 22;
+}
+
+.dialog-pane > .content.label {
+    -fx-text-fill: #334155;
+    -fx-line-spacing: 2;
+}
+
+.dialog-pane > .button-bar > .container {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #EEF2F6 transparent transparent transparent;
+    -fx-padding: 12 22;
+}
+
+
+
+/* ---------- Chips and Activity Type ---------- */
+
+.chip {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 2 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-graphic-text-gap: 5;
+}
+
+.chip-lecture {
+    -fx-background-color: #EAF1FE;
+    -fx-border-color: #BCD0FA;
+    -fx-text-fill: #1D4ED8;
+}
+
+.chip-exam {
+    -fx-background-color: #FFF3EA;
+    -fx-border-color: #F8C9A6;
+    -fx-text-fill: #C2410C;
+}
+
+.chip-seminar {
+    -fx-background-color: #F3EEFE;
+    -fx-border-color: #D3C3F7;
+    -fx-text-fill: #6D28D9;
+}
+
+.chip-lab {
+    -fx-background-color: #E8F7F0;
+    -fx-border-color: #A8DEC4;
+    -fx-text-fill: #047857;
+}
+
+.chip-other {
+    -fx-background-color: #FDF2F8;
+    -fx-border-color: #F9A8D4;
+    -fx-text-fill: #BE185D;
+}
+
+.chip-series {
+    -fx-background-color: white;
+    -fx-border-color: #CBD5E1;
+    -fx-text-fill: #334155;
+}
+
+.chip-series .icon {
+    -fx-stroke: #334155;
+}
+
+.table-row-cell:concluded .chip {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E3E8EF;
+    -fx-text-fill: #94A3B8;
+}
+
+.table-row-cell:concluded .chip .icon {
+    -fx-stroke: #94A3B8;
 }

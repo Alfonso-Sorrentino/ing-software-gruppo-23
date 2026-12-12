@@ -13,14 +13,14 @@
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.group23.controller.AvailabilityController" styleClass="form-root" prefWidth="800" prefHeight="580">
-    <HBox styleClass="form-header" spacing="14" alignment="CENTER_LEFT">
-        <StackPane styleClass="icon-tile">
+    <HBox styleClass="masthead" spacing="14" alignment="CENTER_LEFT">
+        <StackPane styleClass="brand-mark">
             <Icon name="SEARCH" size="20"/>
         </StackPane>
 
         <VBox spacing="3">
-            <Label text="Cerca aule disponibili" styleClass="form-title"/>
-            <Label text="Aule senza prenotazioni sovrapposte nella fascia scelta. Dai risultati puoi avviare la prenotazione." styleClass="form-subtitle"/>
+            <Label text="Cerca aule disponibili" styleClass="brand-title"/>
+            <Label text="Aule senza prenotazioni sovrapposte nella fascia scelta. Dai risultati puoi avviare la prenotazione." styleClass="brand-subtitle"/>
         </VBox>
     </HBox>
 
@@ -77,10 +77,11 @@
     </VBox>
 
     <HBox styleClass="form-footer" alignment="CENTER_RIGHT">
+        <Label text="Invio per salvare · Esc per annullare" styleClass="hint"/>
+        
         <Region HBox.hgrow="ALWAYS"/>
-        
-        <Button text="Chiudi" cancelButton="true" styleClass="soft" onAction="#onClose"/>
-        
+
+        <Button text="Chiudi" cancelButton="true" onAction="#onClose"/>
         <Button fx:id="bookButton" text="Prenota l'aula selezionata" styleClass="primary" onAction="#onBook">
             <graphic>
                 <Icon name="CALENDAR" size="15"/>

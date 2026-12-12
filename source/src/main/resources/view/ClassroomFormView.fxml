@@ -10,14 +10,14 @@
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.group23.controller.ClassroomFormController" styleClass="form-root" prefWidth="540">
-    <HBox styleClass="form-header" spacing="14" alignment="CENTER_LEFT">
-        <StackPane styleClass="icon-tile">
+    <HBox styleClass="masthead" spacing="14" alignment="CENTER_LEFT">
+        <StackPane styleClass="brand-mark">
             <Icon name="BUILDING" size="20"/>
         </StackPane>
 
         <VBox spacing="3">
-            <Label fx:id="titleLabel" styleClass="form-title"/>
-            <Label text="Tutti i campi sono obbligatori." styleClass="form-subtitle"/>
+            <Label fx:id="titleLabel" styleClass="brand-title"/>
+            <Label text="Tutti i campi sono obbligatori." styleClass="brand-subtitle"/>
         </VBox>
     </HBox>
 
@@ -62,7 +62,7 @@
     <HBox styleClass="form-footer" alignment="CENTER_RIGHT">
         <Label text="Invio per salvare · Esc per annullare" styleClass="hint"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <Button text="Annulla" cancelButton="true" styleClass="soft" onAction="#onCancel"/>
+        <Button text="Annulla" cancelButton="true" onAction="#onCancel"/>
         <Button text="Salva" defaultButton="true" onAction="#onSave"/>
     </HBox>
 </VBox>

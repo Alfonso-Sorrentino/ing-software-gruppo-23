@@ -15,18 +15,18 @@
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.group23.controller.BookingFormController" styleClass="form-root" prefWidth="780" minWidth="780" maxWidth="780" prefHeight="640" minHeight="640" maxHeight="640">
-    <HBox styleClass="form-header" spacing="14" alignment="CENTER_LEFT">
-        <StackPane styleClass="icon-tile">
+    <HBox styleClass="masthead" spacing="14" alignment="CENTER_LEFT">
+        <StackPane styleClass="brand-mark">
             <Icon name="CALENDAR" size="20"/>
         </StackPane>
 
         <VBox spacing="3">
-            <Label fx:id="formTitle" text="Nuova prenotazione" styleClass="form-title"/>
-            <Label text="Tutti i campi sono obbligatori. Dal lunedì al sabato, dalle 08:00 alle 20:00, a passi di 30 minuti." styleClass="form-subtitle" wrapText="true"/>
+            <Label fx:id="formTitle" text="Nuova prenotazione" styleClass="brand-title"/>
+            <Label text="Tutti i campi sono obbligatori. Dal lunedì al sabato, dalle 08:00 alle 20:00, a passi di 30 minuti." styleClass="brand-subtitle" wrapText="true"/>
         </VBox>
     </HBox>
 
-    <ScrollPane styleClass="form-scroll" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+    <ScrollPane styleClass="form-root" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
         <VBox styleClass="form-body">
             <Label text="DOVE E CHI" styleClass="form-section"/>
             
@@ -97,7 +97,7 @@
     <HBox styleClass="form-footer" alignment="CENTER_RIGHT">
         <Label text="Invio per confermare · Esc per annullare" styleClass="hint"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <Button text="Annulla" cancelButton="true" styleClass="soft" onAction="#onCancel"/>
+        <Button text="Annulla" cancelButton="true" onAction="#onCancel"/>
         <Button fx:id="confirmButton" text="Conferma prenotazione" defaultButton="true" onAction="#onConfirm"/>
     </HBox>
 </VBox>
