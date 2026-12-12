@@ -12,6 +12,7 @@ import java.util.function.Consumer;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -119,6 +120,22 @@ public final class ViewLoader
     }
 
     /**
+     * @brief Adatta la finestra che contiene il nodo alla dimensione attuale del contenuto
+     *
+     * Da chiamare quando il contenuto cambia altezza dopo l'apertura, ad esempio quando
+     * compaiono o scompaiono i messaggi di errore di un modulo.
+     *
+     * @param[in] node Nodo qualsiasi della finestra da adattare
+     */
+    public static void fitWindow(Node node)
+    {
+        Scene scene = node.getScene();
+
+        if(scene != null && scene.getWindow() != null)
+            scene.getWindow().sizeToScene();
+    }
+
+    /**
      * @brief Applica il foglio di stile dell'applicazione a una vista
      *
      * Ogni finestra ha una propria scena, che non eredita lo stile delle altre: per questo
@@ -128,6 +145,8 @@ public final class ViewLoader
      */
     public static void applyStyle(Parent root)
     {
-        root.getStylesheets().add(ViewLoader.class.getResource(STYLESHEET).toExternalForm());
+        URL styleSheet = ViewLoader.class.getResource(STYLESHEET);
+        if(styleSheet != null)
+            root.getStylesheets().add(styleSheet.toExternalForm());
     }
 }

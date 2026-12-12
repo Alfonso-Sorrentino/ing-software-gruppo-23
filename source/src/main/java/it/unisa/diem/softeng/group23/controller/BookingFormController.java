@@ -363,6 +363,7 @@ public class BookingFormController
     private void showErrors(ValidationException e)
     {
         e.getErrors().forEach((field, text) -> errorLabels.getOrDefault(field, generalError).setText(text));
+        ViewLoader.fitWindow(generalError);
     }
 
     /**
@@ -432,6 +433,7 @@ public class BookingFormController
     private void clearErrors()
     {
         errorLabels.values().forEach(label -> label.setText(""));
+        ViewLoader.fitWindow(generalError);
     }
 
     /**

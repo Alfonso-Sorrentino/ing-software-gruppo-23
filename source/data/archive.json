@@ -1,0 +1,12 @@
+{
+  "classrooms": [],
+  "lecturers": [
+    {
+      "id": "a5140e68-1932-4aa3-b62b-d5956e315551",
+      "email": "o@unisa.it",
+      "firstName": "Mario",
+      "lastName": "Di Nola"
+    }
+  ],
+  "bookings": []
+}

@@ -72,15 +72,13 @@ public class LecturerController
     /**
      * @brief Prepara la vista dopo il caricamento del file FXML
      *
-     * Invocato automaticamente da `FXMLLoader`. Imposta il messaggio da mostrare quando
-     * la tabella è vuota, collega a `refresh()` le modifiche del campo di ricerca e mostra
-     * l'elenco iniziale dei docenti.
+     * Invocato automaticamente da `FXMLLoader`. Imposta le colonne della tabella, collega
+     * il doppio clic alla modifica e il tasto Canc alla cancellazione, collega a `refresh()`
+     * le modifiche del campo di ricerca e mostra l'elenco iniziale dei docenti.
      */
     @FXML
     public void initialize()
     {
-        table.setPlaceholder(new Label("Nessun docente da mostrare"));
-
         lastNameColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getLastName()));
         firstNameColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getFirstName()));
         emailColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEmail()));
@@ -117,8 +115,14 @@ public class LecturerController
      */
     public void refresh()
     {
+        String text = searchField.getText();
+        boolean filtering = text != null && !text.isBlank();
+
         List<Lecturer> lecturers = lecturerService.search(searchField.getText());
+
+        table.setPlaceholder(new Label(filtering ? "Nessun docente corrisponde alla ricerca" : "Nessun docente registrato"));
         table.getItems().setAll(lecturers);
+
         countLabel.setText(lecturers.size() + (lecturers.size() == 1 ? " docente" : " docenti"));
     }
 

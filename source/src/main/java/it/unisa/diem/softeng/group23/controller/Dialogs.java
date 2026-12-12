@@ -11,6 +11,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ButtonBar.ButtonData;
+import javafx.scene.layout.Region;
 
 /**
  * @class Dialogs
@@ -149,6 +150,7 @@ public final class Dialogs
         if(owner != null)
             alert.initOwner(owner);
 
+         alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
         ViewLoader.applyStyle(alert.getDialogPane());
 
         return alert;

@@ -82,7 +82,7 @@ public class ClassroomController
     /**
      * @brief Prepara la vista dopo il caricamento del file FXML
      *
-     * Invocato automaticamente da FXMLLoader. Imposta le colonne della tabella, collega
+     * Invocato automaticamente da `FXMLLoader`. Imposta le colonne della tabella, collega
      * il doppio clic alla modifica e il tasto Canc alla cancellazione, collega a `refresh()`
      * le modifiche dei filtri e mostra l'elenco iniziale delle aule.
      */
@@ -168,7 +168,7 @@ public class ClassroomController
             }
         }
 
-        table.setPlaceholder(new Label(filtering ? "Nessuna aula corrisponde ai criteri di ricerca" : "Nessuna aula registrata: usa «Nuova aula» per inserirne una"));
+        table.setPlaceholder(new Label(filtering ? "Nessuna aula corrisponde ai criteri di ricerca" : "Nessuna aula registrata"));
         table.getItems().setAll(classrooms);
 
         countLabel.setText(classrooms.size() + (classrooms.size() == 1 ? " aula" : " aule"));
