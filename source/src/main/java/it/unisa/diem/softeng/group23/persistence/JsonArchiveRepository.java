@@ -8,16 +8,20 @@ package it.unisa.diem.softeng.group23.persistence;
 import it.unisa.diem.softeng.group23.exception.PersistenceException;
 import it.unisa.diem.softeng.group23.model.Archive;
 
-import com.google.gson.*;
-
 import java.io.IOException;
-import java.nio.file.*;
-import java.time.*;
+import java.nio.file.Path;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+
+import com.google.gson.*;
 
 /**
  * @class JsonArchiveRepository
- * @brief   Carica e salva l'archivio in un file JSON tramite la libreria Gson
+ * @brief Carica e salva l'archivio in un file JSON tramite la libreria Gson
  *
  * Il salvataggio scrive l'archivio su un file temporaneo nella stessa cartella e lo sostituisce al 
  * file originale con uno spostamento atomico, così il file non resta mai scritto a metà. 
@@ -30,8 +34,8 @@ import java.time.format.DateTimeFormatter;
  *
  * Le date e gli orari sono scritti e letti tramite gli adattatori del metodo privato `register`.
  *
- * @see     ArchiveRepository
- * @see     Archive
+ * @see ArchiveRepository
+ * @see Archive
  */
 public class JsonArchiveRepository implements ArchiveRepository
 {
@@ -54,6 +58,16 @@ public class JsonArchiveRepository implements ArchiveRepository
         this.gson = JsonArchiveRepository.register(new GsonBuilder()).setPrettyPrinting().create();
     }
 
+
+    /**
+     * @brief Restituisce il percorso del file in cui è memorizzato l'archivio
+     * @return Percorso del file JSON dell'archivio.
+     */
+    @Override
+    public Path getLocation()
+    {
+        return path;
+    }
 
     /**
      * @brief Carica l'archivio dal file JSON.
@@ -121,21 +135,11 @@ public class JsonArchiveRepository implements ArchiveRepository
             }
             catch(IOException ignored)
             {
-                // il file temporaneo non è stato creato o non si può eliminare: l'errore da segnalare resta quello originale
+                // Il file temporaneo non è stato creato o non si può eliminare: l'errore da segnalare resta quello originale
             }
 
             throw new PersistenceException("Impossibile salvare l'archivio in " + path, e);
         }
-    }
-
-    /**
-     * @brief Restituisce il percorso del file in cui è memorizzato l'archivio
-     * @return Percorso del file JSON dell'archivio.
-     */
-    @Override
-    public Path getLocation()
-    {
-        return path;
     }
 
     /**
