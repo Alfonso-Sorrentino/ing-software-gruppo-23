@@ -70,7 +70,7 @@ public class JsonArchiveRepository implements ArchiveRepository
     }
 
     /**
-     * @brief Carica l'archivio dal file JSON.
+     * @brief Carica l'archivio dal file JSON
      *
      * @throws PersistenceException Se il file esiste ma non può essere letto o interpretato. Il file originale è conservato in una copia di backup
      * 
@@ -87,7 +87,7 @@ public class JsonArchiveRepository implements ArchiveRepository
             Archive archive = gson.fromJson(Files.readString(path), Archive.class);
 
             if(archive == null || archive.getClassrooms() == null || archive.getClassrooms().contains(null) || archive.getLecturers() == null || archive.getLecturers().contains(null) || archive.getBookings() == null || archive.getBookings().contains(null))
-                throw new JsonParseException("Archivio incompleto");
+                throw new JsonParseException("Archivio incompleto o corrotto");
 
             return archive;
         }

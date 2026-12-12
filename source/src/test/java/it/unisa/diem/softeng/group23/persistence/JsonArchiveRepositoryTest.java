@@ -1,8 +1,8 @@
 package it.unisa.diem.softeng.group23.persistence;
 
 import org.junit.jupiter.api.*;
-import org.junit.jupiter.api.io.TempDir;
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.io.TempDir;
 
 import it.unisa.diem.softeng.group23.exception.PersistenceException;
 import it.unisa.diem.softeng.group23.model.ActivityType;
@@ -11,20 +11,22 @@ import it.unisa.diem.softeng.group23.model.Booking;
 import it.unisa.diem.softeng.group23.model.Classroom;
 import it.unisa.diem.softeng.group23.model.Lecturer;
 
-import java.io.IOException;
-import java.nio.file.*;
-import java.time.*;
-import java.util.*;
+import java.util.List;
 import java.util.stream.Stream;
+import java.nio.file.Path;
+import java.nio.file.Files;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 public class JsonArchiveRepositoryTest
 {
     @TempDir
-    public Path folder;             // cartella temporanea creata da JUnit per ogni test e poi cancellata
+    public Path folder;             // Cartella temporanea creata da JUnit per ogni test e poi cancellata
 
     private Path file;
-    private JsonArchiveRepository repository;
     private Archive archive;
+    private JsonArchiveRepository repository;
 
     @BeforeEach
     public void setup()
@@ -32,11 +34,11 @@ public class JsonArchiveRepositoryTest
         file = folder.resolve("archivio.json");
         repository = new JsonArchiveRepository(file);
 
-        Classroom p3 = new Classroom("c-1", "P3", "Aula P3", "Edificio E", 2, 120);
-        Lecturer rossi = new Lecturer("l-1", "mario.rossi@unisa.it", "Mario", "Rossi");
-        Booking analisi = new Booking("b-1", "c-1", "l-1", ActivityType.LECTURE, "Analisi I", LocalDate.of(2026, 12, 15), LocalTime.of(9, 0), LocalTime.of(11, 0), "s-1");
+        Classroom classroom = new Classroom("c-1", "P3", "Aula P3", "Edificio E", 2, 120);
+        Lecturer lecturer = new Lecturer("l-1", "mario.rossi@unisa.it", "Mario", "Rossi");
+        Booking booking = new Booking("b-1", "c-1", "l-1", ActivityType.LECTURE, "Analisi I", LocalDate.of(2026, 12, 15), LocalTime.of(9, 0), LocalTime.of(11, 0), "s-1");
 
-        archive = new Archive(List.of(p3), List.of(rossi), List.of(analisi));
+        archive = new Archive(List.of(classroom), List.of(lecturer), List.of(booking));
     }
 
     /** @brief Restituisce i nomi dei file presenti nella cartella del test */
@@ -139,8 +141,8 @@ public class JsonArchiveRepositoryTest
     @Test
     public void testSave3() throws IOException
     {
-        Files.createDirectory(file);                                  // la destinazione è una cartella non vuota:
-        Files.writeString(file.resolve("dati.txt"), "contenuto");     // lo spostamento finale non può riuscire
+        Files.createDirectory(file);          // La destinazione è una cartella non vuota: in questo modo lo spostamento finale non può riuscire
+        Files.writeString(file.resolve("dati.txt"), "contenuto");
 
         assertThrows(PersistenceException.class, () -> repository.save(archive));
 
