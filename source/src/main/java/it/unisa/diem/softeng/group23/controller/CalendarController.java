@@ -250,15 +250,18 @@ public class CalendarController
         List<Classroom> classrooms = classroomService.getAll();
         if(classrooms.isEmpty())
         {
-            summaryLabel.setText("");
-            Label empty = new Label("Nessuna aula registrata: inserire un'aula per consultarne le prenotazioni");
+            summaryLabel.setText("Nessuna aula registrata a sistema");
+            Label empty = new Label("Inserire un'aula per consultarne le prenotazioni");
             empty.getStyleClass().add("cal-empty");
             rowsBox.getChildren().add(empty);
             return;
         }
 
         List<Booking> bookings = bookingService.getBetween(from, to);
-        summaryLabel.setText("Prenotazioni per il periodo indicato: " + bookings.size());
+        if(bookings.size() == 0)
+            summaryLabel.setText("Non ci sono prenotazioni per il periodo indicato");
+        else
+            summaryLabel.setText("Prenotazioni per il periodo indicato: " + bookings.size());
 
         if(week)
             showWeek(from, classrooms, bookings);

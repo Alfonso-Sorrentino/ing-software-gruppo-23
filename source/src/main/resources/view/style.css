@@ -1,0 +1,235 @@
+.root {
+    -fx-font-family: "Calibri";
+    -fx-font-size: 13px;
+    -fx-background-color: #F3F5F9;
+    -fx-accent: #2563EB;
+    -fx-focus-color: #2563EB;
+    -fx-faint-focus-color: #2563EB22;
+    -fx-selection-bar: #DBE7FE;
+    -fx-selection-bar-non-focused: #EFF4FF;
+    -fx-selection-bar-text: #0F172A;
+    -fx-text-background-color: #0F172A;
+}
+
+.label {
+    -fx-text-fill: #0F172A;
+}
+
+/* ---------- Icone ---------- */
+
+.icon {
+    -fx-fill: transparent;
+    -fx-stroke: #475569;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+/* ---------- Intestazione ---------- */
+
+.masthead {
+    -fx-background-color: linear-gradient(to right, #0F1E36, #142849);
+    -fx-padding: 14;
+}
+
+.brand-mark {
+    -fx-background-color: linear-gradient(to bottom right, #3B82F6, #2563EB);
+    -fx-background-radius: 10;
+    -fx-min-width: 38;
+    -fx-min-height: 38;
+    -fx-max-width: 38;
+    -fx-max-height: 38;
+    -fx-effect: dropshadow(gaussian, #2563EB66, 10, 0, 0, 2);
+}
+
+.brand-mark .icon {
+    -fx-stroke: white;
+    -fx-stroke-width: 2;
+}
+
+.brand-title {
+    -fx-text-fill: white;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #8FA0BC;
+    -fx-font-size: 12px;
+}
+
+.save-status {
+    -fx-background-color: #FFFFFF14;
+    -fx-background-radius: 10;
+    -fx-padding: 7 15;
+}
+
+.status-halo {
+    -fx-min-width: 15;
+    -fx-min-height: 15;
+    -fx-max-width: 15;
+    -fx-max-height: 15;
+}
+
+.status-dot {
+    -fx-fill: #22C55E;
+}
+
+.status-pulse {
+    -fx-fill: #22C55E;
+}
+
+.save-title {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.save-caption {
+    -fx-text-fill: #98a7be;
+    -fx-font-size: 13px;
+}
+
+.save-time {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+}
+
+.save-path {
+    -fx-text-fill: white;
+    -fx-font-family: "Consolas";
+    -fx-font-size: 11px;
+    -fx-graphic-text-gap: 5;
+}
+
+.save-path .icon {
+    -fx-stroke: white;
+    -fx-stroke-width: 2;
+}
+
+/* ---------- Schede di navigazione ---------- */
+
+.tabstrip {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #E3E8EF transparent;
+    -fx-padding: 8 13;
+}
+
+.nav-tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 7 13;
+    -fx-cursor: hand;
+}
+
+.nav-tab:hover,
+.nav-tab:focused {
+    -fx-background-color: #F3F5F9;
+}
+
+.nav-tab:selected,
+.nav-tab:selected:hover,
+.nav-tab:selected:focused {
+    -fx-background-color: #EFF4FF;
+}
+
+.nav-tab .icon {
+    -fx-stroke: #64748B;
+    -fx-stroke-width: 2.5;
+}
+
+.nav-tab:selected .icon {
+    -fx-stroke: #2563EB;
+}
+
+.nav-label {
+    -fx-text-fill: #475569;
+    -fx-font-size: 13px;
+}
+
+.nav-tab:hover .nav-label {
+    -fx-text-fill: #0F172A;
+}
+
+.nav-tab:selected .nav-label {
+    -fx-text-fill: #2563EB;
+    -fx-font-weight: bold;
+}
+
+.nav-count {
+    -fx-background-color: #EEF2F6;
+    -fx-background-radius: 9;
+    -fx-text-fill: #475569;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 1 7;
+}
+
+.nav-tab:selected .nav-count {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+}
+
+/* ---------- Pagine ---------- */
+
+.page {
+    -fx-padding: 22 28 24 28;
+    -fx-spacing: 16;
+}
+
+.page-header {
+    -fx-spacing: 10;
+}
+
+.page-icon {
+    -fx-background-color: #f2f6ff;
+    -fx-background-radius: 12;
+    -fx-border-color: #c5d7fc;
+    -fx-border-radius: 12;
+    -fx-min-width: 43;
+    -fx-min-height: 43;
+    -fx-max-width: 43;
+    -fx-max-height: 43;
+}
+
+.page-icon .icon {
+    -fx-stroke: #2563EB;
+    -fx-stroke-width: 2.3;
+}
+
+.page-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.page-subtitle {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 12px;
+}
+
+/* ---------- Card ---------- */
+
+.card {
+    -fx-background-color: #E3E8EF, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 1;
+}
+
+.card-header {
+    -fx-padding: 16 20 14 20;
+    -fx-spacing: 16;
+    -fx-border-color: transparent transparent #EEF2F6 transparent;
+}
+
+.card-title {
+    -fx-font-size: 17px;
+}
+
+.card-subtitle {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 12px;
+}

@@ -10,6 +10,7 @@
 <?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.group23.controller.CalendarController" styleClass="page">
@@ -18,10 +19,16 @@
     </fx:define>
 
     <HBox styleClass="page-header" alignment="CENTER_LEFT">
-        <VBox spacing="2">
-            <Label text="Calendario" styleClass="page-title"/>
-            <Label text="Consulta l'occupazione delle aule per giorno o per settimana. Le prenotazioni si gestiscono dall'area Prenotazioni." styleClass="page-subtitle"/>
-        </VBox>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <StackPane styleClass="page-icon">
+                <Icon name="TIMELINE" size="23"/>
+            </StackPane>
+
+            <VBox>
+                <Label text="Calendario" styleClass="page-title"/>
+                <Label text="Consulta l'occupazione delle aule per giorno o per settimana" styleClass="page-subtitle"/>
+            </VBox>
+        </HBox>
         
         <Region HBox.hgrow="ALWAYS"/>
         

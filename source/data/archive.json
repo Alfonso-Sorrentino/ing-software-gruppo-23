@@ -1,5 +1,14 @@
 {
-  "classrooms": [],
+  "classrooms": [
+    {
+      "id": "c2a632e2-3512-474a-a932-4fdabcef37a2",
+      "code": "COD-1",
+      "name": "Aula H",
+      "building": "E2",
+      "floor": 1,
+      "capacity": 200
+    }
+  ],
   "lecturers": [
     {
       "id": "a5140e68-1932-4aa3-b62b-d5956e315551",

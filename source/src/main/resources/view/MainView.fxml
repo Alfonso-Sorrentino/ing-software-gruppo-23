@@ -18,42 +18,44 @@
 
     <top>
         <VBox>
-            <HBox styleClass="masthead" alignment="CENTER_LEFT" spacing="12">
-                <StackPane styleClass="brand-mark">
-                    <Icon name="CALENDAR_CHECK" size="18"/>
-                </StackPane>
+            <HBox styleClass="masthead" alignment="CENTER_LEFT" spacing="10">
+                <HBox alignment="CENTER_LEFT" spacing="13">
+                    <StackPane styleClass="brand-mark">
+                        <Icon name="CALENDAR_CHECK" size="21"/>
+                    </StackPane>
 
-                <VBox spacing="0" alignment="CENTER_LEFT">
-                    <Label text="Prenotazione Aule" styleClass="brand-title"/>
-                    <Label text="Dipartimento DIEM" styleClass="brand-subtitle"/>
-                </VBox>
+                    <VBox spacing="0" alignment="CENTER_LEFT">
+                        <Label text="Prenotazione Aule" styleClass="brand-title"/>
+                        <Label text="Dipartimento DIEM" styleClass="brand-subtitle"/>
+                    </VBox>
+                </HBox>
 
                 <Region HBox.hgrow="ALWAYS"/>
 
-                <HBox styleClass="save-status" alignment="CENTER_LEFT" spacing="10">
+                <HBox styleClass="save-status" alignment="CENTER_LEFT" spacing="13">
                     <StackPane styleClass="status-halo">
                         <Circle fx:id="statusPulse" radius="4" styleClass="status-pulse"/>
                         <Circle radius="4" styleClass="status-dot"/>
                     </StackPane>
 
-                    <VBox spacing="1">
+                    <VBox spacing="2">
                         <HBox spacing="5" alignment="CENTER_LEFT">
                             <Label text="Tutto salvato" styleClass="save-title"/>
-                            <Label text="·" styleClass="save-caption"/>
+                            <Label text="•" styleClass="save-caption"/>
                             <Label fx:id="saveCaption" styleClass="save-caption"/>
                             <Label fx:id="saveTime" styleClass="save-time"/>
                         </HBox>
 
                         <Label fx:id="archivePathLabel" styleClass="save-path">
                             <graphic>
-                                <Icon name="FILE" size="11"/>
+                                <Icon name="FILE" size="13"/>
                             </graphic>
                         </Label>
                     </VBox>
                 </HBox>
             </HBox>
 
-            <HBox styleClass="tabstrip" alignment="CENTER_LEFT" spacing="4">
+            <HBox styleClass="tabstrip" alignment="CENTER_LEFT" spacing="8">
                 <ToggleButton fx:id="navCalendar" styleClass="nav-tab" toggleGroup="$navGroup" selected="true" contentDisplay="GRAPHIC_ONLY">
                     <graphic>
                         <HBox spacing="8" alignment="CENTER_LEFT">
@@ -72,8 +74,6 @@
                         </HBox>
                     </graphic>
                 </ToggleButton>
-
-                <Region styleClass="tab-divider"/>
 
                 <ToggleButton fx:id="navClassrooms" styleClass="nav-tab" toggleGroup="$navGroup" contentDisplay="GRAPHIC_ONLY">
                     <graphic>
