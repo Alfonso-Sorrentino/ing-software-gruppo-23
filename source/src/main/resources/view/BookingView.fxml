@@ -60,7 +60,7 @@
                 <ComboBox fx:id="lecturerFilter" prefWidth="300"/>
             </VBox>
             
-            <Button text="Rimuovi filtro" styleClass="ghost" onAction="#onRemoveFilter">
+            <Button text="Rimuovi filtri" styleClass="ghost" onAction="#onRemoveFilter">
                 <graphic>
                     <Icon name="CLOSE" size="14"/>
                 </graphic>

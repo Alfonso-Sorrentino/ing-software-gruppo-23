@@ -14,10 +14,16 @@
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.group23.controller.ClassroomController" styleClass="page">
     <HBox styleClass="page-header" alignment="CENTER_LEFT">
-        <VBox spacing="2">
-            <Label text="Aule" styleClass="page-title"/>
-            <Label text="Le aule prenotabili del dipartimento. Doppio clic su una riga per modificarla." styleClass="page-subtitle"/>
-        </VBox>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <StackPane styleClass="page-icon">
+                <Icon name="BUILDING" size="23"/>
+            </StackPane>
+
+            <VBox>
+                <Label text="Aule" styleClass="page-title"/>
+                <Label text="Le aule prenotabili del dipartimento. Doppio clic su una riga per modificarla" styleClass="page-subtitle"/>
+            </VBox>
+        </HBox>
 
         <Region HBox.hgrow="ALWAYS"/>
         
@@ -28,7 +34,7 @@
         </Button>
     </HBox>
 
-    <VBox styleClass="card" VBox.vgrow="ALWAYS">
+    <VBox styleClass="card" VBox.vgrow="ALWAYS" spacing="15">
         <HBox styleClass="toolbar" alignment="BOTTOM_LEFT">
             <VBox styleClass="field" HBox.hgrow="ALWAYS" maxWidth="320">
                 <Label text="Nome" styleClass="field-label"/>
@@ -53,7 +59,7 @@
                 <TextField fx:id="minCapacityFilter" promptText="n. posti"/>
             </VBox>
             
-            <Button text="Azzera" styleClass="ghost" onAction="#onClearFilters">
+            <Button text="Rimuovi Filtri" styleClass="ghost" onAction="#onClearFilters">
                 <graphic>
                     <Icon name="CLOSE" size="14"/>
                 </graphic>
