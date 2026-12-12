@@ -77,7 +77,7 @@
                 <Label fx:id="summaryLabel" styleClass="card-subtitle"/>
             </VBox>
             
-            <HBox styleClass="legend" spacing="12" alignment="CENTER_RIGHT" minWidth="-Infinity">
+            <HBox styleClass="legend" spacing="15" alignment="CENTER_RIGHT" minWidth="-Infinity">
                 <Label text="Lezione" styleClass="legend-item">
                     <graphic><Region styleClass="legend-swatch, swatch-lecture"/></graphic>
                 </Label>

@@ -15,7 +15,7 @@
     -fx-text-fill: #0F172A;
 }
 
-/* ---------- Icone ---------- */
+/* ---------- Icons ---------- */
 
 .icon {
     -fx-fill: transparent;
@@ -25,7 +25,7 @@
     -fx-stroke-line-join: round;
 }
 
-/* ---------- Intestazione ---------- */
+/* ---------- Header ---------- */
 
 .masthead {
     -fx-background-color: linear-gradient(to right, #0F1E36, #142849);
@@ -172,7 +172,7 @@
     -fx-text-fill: white;
 }
 
-/* ---------- Pagine ---------- */
+/* ---------- General Tabs ---------- */
 
 .page {
     -fx-padding: 22 28 24 28;
@@ -209,7 +209,7 @@
     -fx-font-size: 12px;
 }
 
-/* ---------- Card ---------- */
+/* ---------- Information Card ---------- */
 
 .card {
     -fx-background-color: #E3E8EF, white;
@@ -370,29 +370,367 @@
     -fx-padding: 0;
 }
 
-/* ---------- DatePicker Popup ---------- */
+.legend-item {
+    -fx-text-fill: #475569;
+    -fx-font-size: 11px;
+    -fx-graphic-text-gap: 6;
+}
 
-.date-picker-popup .spinner > .button {
-    -fx-background-color: transparent;
+.legend-swatch {
+    -fx-min-width: 10;
+    -fx-min-height: 10;
+    -fx-max-width: 10;
+    -fx-max-height: 10;
+    -fx-background-radius: 3;
+}
+
+.swatch-lecture { -fx-background-color: #3B82F6 }
+.swatch-exam { -fx-background-color: #EA580C }
+.swatch-seminar { -fx-background-color: #8B5CF6 }
+.swatch-lab { -fx-background-color: #10B981 }
+.swatch-other { -fx-background-color: #EC4899 }
+.swatch-concluded { -fx-background-color: #CBD5E1 }
+
+.cal-scroll,
+.cal-scroll > .viewport {
+    -fx-background-color: white;
     -fx-background-insets: 0;
+    -fx-background-radius: 0 0 11 11;
+    -fx-padding: 0;
+}
+
+.cal-rows {
+    -fx-padding: 4 20 16 20;
+}
+
+.cal-row {
+    -fx-border-color: transparent transparent #EEF2F6 transparent;
+}
+
+.cal-row:hover {
+    -fx-background-color: #F8FAFC;
+}
+
+.cal-room {
+    -fx-padding: 12 8;
+    -fx-spacing: 4;
+    -fx-alignment: center-left;
+}
+
+.cal-room-code {
+    -fx-background-color: #EFF4FF;
     -fx-background-radius: 6;
-    -fx-padding: 6 8;
-    -fx-pref-height: -1;
-    -fx-min-height: -1;
-    -fx-max-height: -1;
+    -fx-padding: 1 7;
+    -fx-font-family: "Consolas";
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-text-fill: #1D4ED8;
 }
 
-.date-picker-popup .spinner > .button:hover {
-    -fx-background-color: #F1F5F9;
+.cal-row:hover .cal-room-code {
+    -fx-background-color: #DBE7FE;
 }
 
-.date-picker-popup .spinner > .button:armed {
+.cal-room-meta {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 12px;
+}
+
+.cal-axis {
+    -fx-border-color: transparent transparent #E3E8EF transparent;
+}
+
+.cal-header-row:hover {
+    -fx-background-color: transparent;
+}
+
+.cal-hour-label {
+    -fx-text-fill: #64748B;
+    -fx-font-family: "Consolas";
+    -fx-font-size: 12px;
+}
+
+.cal-now-badge {
+    -fx-background-color: #DC2626;
+    -fx-background-radius: 9;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 8;
+    -fx-alignment: center;
+}
+
+.cal-track {
+    -fx-background-color: transparent;
+}
+
+.cal-hour-line {
     -fx-background-color: #E3E8EF;
 }
 
-.date-picker-popup .spinner > .button > .left-arrow,
-.date-picker-popup .spinner > .button > .right-arrow {
+.cal-half-line {
+    -fx-background-color: #F1F5F9;
+}
+
+.cal-past {
+    -fx-background-color: linear-gradient(from 0px 0px to 8px 8px, repeat, #EEF2F6 0%, #EEF2F6 30%, #F8FAFC 30%, #F8FAFC 100%);
+}
+
+.cal-now-line {
+    -fx-background-color: #DC2626;
+    -fx-pref-width: 2;
+}
+
+.cal-closed {
+    -fx-background-color: linear-gradient(from 0px 0px to 12px 12px, repeat, #F8FAFC 0%, #F8FAFC 50%, #EEF2F6 50%, #EEF2F6 100%);
+    -fx-background-radius: 6;
+    -fx-text-fill: #94A3B8;
+    -fx-alignment: center;
+    -fx-font-weight: bold;
+}
+
+.cal-empty {
+    -fx-text-fill: #64748B;
+    -fx-padding: 40 0;
+}
+
+.cal-block {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-width: 0 0 0 3;
+    -fx-padding: 4;
+    -fx-spacing: 1;
+    -fx-alignment: center-left;
+    -fx-effect: dropshadow(gaussian, #0F172A14, 4, 0, 0, 1);
+}
+
+.cal-block-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.cal-block-meta {
+    -fx-font-size: 11px;
+}
+
+.block-lecture { -fx-background-color: #EAF1FE; -fx-border-color: #3B82F6; }
+.block-lecture .label { -fx-text-fill: #1D4ED8; }
+.block-exam { -fx-background-color: #FFF3EA; -fx-border-color: #EA580C; }
+.block-exam .label { -fx-text-fill: #C2410C; }
+.block-seminar { -fx-background-color: #F3EEFE; -fx-border-color: #8B5CF6; }
+.block-seminar .label { -fx-text-fill: #6D28D9; }
+.block-lab { -fx-background-color: #E8F7F0; -fx-border-color: #10B981; }
+.block-lab .label { -fx-text-fill: #047857; }
+.block-other { -fx-background-color: #FDF2F8; -fx-border-color: #EC4899; }
+.block-other .label { -fx-text-fill: #BE185D; }
+
+.cal-block.block-concluded {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #CBD5E1;
+    -fx-effect: null;
+}
+
+.cal-block.block-concluded .label {
+    -fx-text-fill: #94A3B8;
+}
+
+.week-grid {
+    -fx-padding: 4 0 0 0;
+}
+
+.week-corner {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 0 4;
+    -fx-border-color: transparent transparent #E3E8EF transparent;
+}
+
+.week-day-header {
+    -fx-alignment: center-left;
+    -fx-padding: 8 10;
+    -fx-border-color: transparent transparent #E3E8EF transparent;
+}
+
+.week-day-name {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.week-day-number {
+    -fx-text-fill: #0F172A;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.week-day-header.week-today .week-day-number {
+    -fx-background-color: #2563EB;
+    -fx-background-radius: 12;
+    -fx-text-fill: white;
+    -fx-padding: 0 7;
+}
+
+.week-day-header.week-today .week-day-name {
+    -fx-text-fill: #1D4ED8;
+}
+
+.week-cell {
+    -fx-padding: 6;
+    -fx-spacing: 4;
+    -fx-border-color: transparent transparent #EEF2F6 #EEF2F6;
+}
+
+.week-cell.week-today {
+    -fx-background-color: #F5F8FF;
+}
+
+.week-cell.week-past {
+    -fx-background-color: #FAFBFC;
+}
+
+.week-empty {
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 11px;
+    -fx-padding: 4 4;
+}
+
+.week-event {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-width: 0 0 0 3;
+    -fx-padding: 4 7;
+}
+
+.week-event-time {
+    -fx-font-family: "Consolas";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.week-event-title {
+    -fx-font-size: 12px;
+}
+
+.week-event.block-concluded {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #CBD5E1;
+}
+
+.week-event.block-concluded .label {
+    -fx-text-fill: #94A3B8;
+}
+
+.tooltip {
+    -fx-background-color: #0F1E36;
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-padding: 7 10;
+    -fx-effect: dropshadow(gaussian, #0F172A40, 10, 0, 0, 3);
+}
+
+/* ---------- DatePicker Popup ---------- */
+
+.date-picker {
+    -fx-show-week-numbers: false;
+}
+
+.date-picker-popup {
+    -fx-background-color: #CBD5E1, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 12, 11;
+    -fx-padding: 4;
+    -fx-effect: dropshadow(gaussian, #0F172A2E, 20, 0, 0, 8);
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 3 5;
+}
+
+.date-picker-popup > .month-year-pane > .spinner {
+    -fx-spacing: 5;
+}
+
+.date-picker-popup > .month-year-pane > .spinner > .label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+}
+
+.date-picker-popup > .month-year-pane > .spinner > .left-button,
+.date-picker-popup > .month-year-pane > .spinner > .right-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 7;
+    -fx-padding: 6;
+    -fx-cursor: hand;
+}
+
+.date-picker-popup > .month-year-pane > .spinner > .left-button:hover,
+.date-picker-popup > .month-year-pane > .spinner > .right-button:hover {
+    -fx-background-color: #EFF4FF;
+}
+
+.date-picker-popup > .month-year-pane > .spinner > .left-button > .left-arrow,
+.date-picker-popup > .month-year-pane > .spinner > .right-button > .right-arrow {
     -fx-background-color: #475569;
+}
+
+.date-picker-popup > .calendar-grid {
+    -fx-background-color: transparent;
+    -fx-padding: 8;
+    -fx-hgap: 1.5;
+    -fx-vgap: 1.5;
+}
+
+.date-picker-popup > * > .date-cell {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-text-fill: #0F172A;
+    -fx-font-size: 12px;
+    -fx-padding: 0;
+    -fx-pref-width: 34;
+    -fx-pref-height: 32;
+    -fx-alignment: center;
+    -fx-cursor: hand;
+}
+
+.date-picker-popup > * > .date-cell:hover,
+.date-picker-popup > * > .date-cell:focused {
+    -fx-background-color: #EFF4FF;
+    -fx-text-fill: #1D4ED8;
+}
+
+.date-picker-popup > * > .previous-month,
+.date-picker-popup > * > .next-month {
+    -fx-background-color: transparent;
+    -fx-text-fill: #CBD5E1;
+}
+
+.date-picker-popup > * > .today {
+    -fx-background-color: #2563EB, white;
+    -fx-background-insets: 0, 1.5;
+    -fx-text-fill: #1D4ED8;
+    -fx-font-weight: bold;
+}
+
+.date-picker-popup > * > .selected,
+.date-picker-popup > * > .selected:hover,
+.date-picker-popup > * > .selected:focused {
+    -fx-background-color: #2563EB;
+    -fx-background-insets: 0;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.date-picker-popup > * > .date-cell:disabled {
+    -fx-opacity: 1;
+    -fx-text-fill: #CBD5E1;
+    -fx-background-color: transparent;
+    -fx-cursor: default;
 }
 
 /* ---------- Default Button ---------- */

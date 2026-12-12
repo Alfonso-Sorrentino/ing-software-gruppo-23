@@ -62,19 +62,21 @@ public class CalendarController
 {
     private static final Locale LOCALE = Locale.ITALIAN;            ///< Lingua di date e giorni
 
-    private static final DateTimeFormatter DAY_TITLE = DateTimeFormatter.ofPattern("EEEE d MMMM yyyy", LOCALE);             ///< Titolo della vista giornaliera
-    private static final DateTimeFormatter WEEK_FROM = DateTimeFormatter.ofPattern("d MMMM", LOCALE);                       ///< Primo giorno nel titolo della vista settimanale
-    private static final DateTimeFormatter WEEK_TO = DateTimeFormatter.ofPattern("d MMMM yyyy", LOCALE);                    ///< Ultimo giorno nel titolo della vista settimanale
-    private static final DateTimeFormatter DAY_NAME = DateTimeFormatter.ofPattern("EEE", LOCALE);                           ///< Nome del giorno nell'intestazione settimanale
-    private static final DateTimeFormatter DAY_NUMBER = DateTimeFormatter.ofPattern("d");                                   ///< Numero del giorno nell'intestazione settimanale
-    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");                                ///< Data nei dettagli di una prenotazione
-    private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm");                                     ///< Formattazione orari
-    
+    private static final DateTimeFormatter DAY_TITLE = DateTimeFormatter.ofPattern("EEEE d MMMM yyyy", LOCALE);      ///< Titolo della vista giornaliera
+    private static final DateTimeFormatter WEEK_FROM = DateTimeFormatter.ofPattern("d MMMM", LOCALE);                ///< Primo giorno nel titolo della vista settimanale
+    private static final DateTimeFormatter WEEK_TO = DateTimeFormatter.ofPattern("d MMMM yyyy", LOCALE);             ///< Ultimo giorno nel titolo della vista settimanale
+    private static final DateTimeFormatter DAY_NAME = DateTimeFormatter.ofPattern("EEE", LOCALE);                    ///< Nome del giorno nell'intestazione settimanale
+    private static final DateTimeFormatter DAY_NUMBER = DateTimeFormatter.ofPattern("d");                            ///< Numero del giorno nell'intestazione settimanale
+    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");                         ///< Data nei dettagli di una prenotazione
+    private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm");                              ///< Formattazione orari
+     private static final DateTimeFormatter HOUR = DateTimeFormatter.ofPattern("HH");                                ///< Ora nell'intestazione della vista giornaliera
+
     private static final int WEEK_LENGTH = 6;                       ///< Giorni mostrati nella vista settimanale
     private static final double ROOM_COLUMN_WIDTH = 170;            ///< Larghezza della colonna delle aule
     private static final double DAY_COLUMN_WIDTH = 80;              ///< Larghezza di partenza delle colonne dei giorni
 
-    private static final double TRACK_HEIGHT = 48;                  ///< Altezza della linea temporale di un'aula
+    private static final double TRACK_HEIGHT = 65;                  ///< Altezza della linea temporale di un'aula
+    private static final double HEADER_HEIGHT = 25;                 ///< Altezza della riga delle ore nella vista giornaliera
     private static final double OPENING_MINUTES = ChronoUnit.MINUTES.between(Constraints.OPENING_TIME, Constraints.CLOSING_TIME);    ///< Durata della fascia di apertura in minuti
 
     private final ClassroomService classroomService;                ///< Servizio da cui leggere le aule da mostrare
@@ -281,8 +283,9 @@ public class CalendarController
     /**
      * @brief Disegna la vista giornaliera: una linea temporale dalle 08:00 alle 20:00 per ogni aula
      *
-     * Ogni prenotazione è posizionata in proporzione al proprio orario e la sua larghezza
-     * si adatta alla larghezza della finestra.
+     * L'intestazione riporta le ore, centrate sulle rispettive linee della griglia.
+     * Ogni linea temporale mostra la griglia delle ore e delle mezz'ore e tratteggia la parte
+     * del giorno già trascorsa. Ogni prenotazione è posizionata in proporzione al proprio orario.
      *
      * @param[in] classrooms  Aule da mostrare
      * @param[in] bookings    Prenotazioni del giorno visualizzato
@@ -291,24 +294,27 @@ public class CalendarController
     {
         VBox content = new VBox();
 
-        Label corner = new Label("Aula");
-        corner.getStyleClass().add("week-corner");
+        Region corner = new Region();
         corner.setMinWidth(ROOM_COLUMN_WIDTH);
 
-        HBox header = new HBox(corner);
-        header.getStyleClass().addAll("cal-axis", "cal-header-row");
+        Pane hours = new Pane();
+        hours.setPrefWidth(0);
+        HBox.setHgrow(hours, Priority.ALWAYS);
 
         for(LocalTime hour = Constraints.OPENING_TIME; hour.isBefore(Constraints.CLOSING_TIME); hour = hour.plusHours(1))
         {
-            Label label = new Label(hour.format(TIME));
+            Label label = new Label(hour.format(HOUR));
             label.getStyleClass().add("cal-hour-label");
-            label.setPrefWidth(0);
-            label.setMaxWidth(Double.MAX_VALUE);
-            HBox.setHgrow(label, Priority.ALWAYS);
-
-            header.getChildren().add(label);
+            label.layoutXProperty().bind(hours.widthProperty().multiply(position(hour)).subtract(label.widthProperty().divide(2)));
+            label.layoutYProperty().bind(hours.heightProperty().subtract(label.heightProperty()).divide(2));
+            hours.getChildren().add(label);
         }
 
+        HBox header = new HBox(corner, hours);
+        header.getStyleClass().addAll("cal-axis", "cal-header-row");
+        header.setMinHeight(HEADER_HEIGHT);
+        header.setPrefHeight(HEADER_HEIGHT);
+        header.setMaxHeight(HEADER_HEIGHT);
         content.getChildren().add(header);
 
         for(Classroom classroom : classrooms)
@@ -319,12 +325,15 @@ public class CalendarController
             track.setMinHeight(TRACK_HEIGHT);
             HBox.setHgrow(track, Priority.ALWAYS);
 
+            addPastArea(track);
+            addGrid(track);
+
             for(Booking booking : bookings)
             {
                 if(!booking.getClassroomId().equals(classroom.getId()))
                     continue;
 
-                double start = ChronoUnit.MINUTES.between(Constraints.OPENING_TIME, booking.getStartTime()) / OPENING_MINUTES;
+                double start = position(booking.getStartTime());
                 double length = ChronoUnit.MINUTES.between(booking.getStartTime(), booking.getEndTime()) / OPENING_MINUTES;
 
                 VBox event = createEvent(booking);
@@ -344,6 +353,59 @@ public class CalendarController
         boolean showNow = now.toLocalDate().equals(datePicker.getValue()) && !time.isBefore(Constraints.OPENING_TIME) && time.isBefore(Constraints.CLOSING_TIME);
 
         rowsBox.getChildren().add(showNow ? new StackPane(content, createNowLine(time)) : content);
+    }
+
+    /**
+     * @brief Restituisce la posizione di un orario nella fascia di apertura
+     *
+     * @param[in] time Orario
+     *
+     * @return Frazione da 0 (apertura) a 1 (chiusura)
+     */
+    private double position(LocalTime time)
+    {
+        return ChronoUnit.MINUTES.between(Constraints.OPENING_TIME, time) / OPENING_MINUTES;
+    }
+
+    /**
+     * @brief Disegna le linee delle ore e delle mezz'ore su una linea temporale
+     * @param[in] track Linea temporale di un'aula
+     */
+    private void addGrid(Pane track)
+    {
+        for(LocalTime time = Constraints.OPENING_TIME; time.isBefore(Constraints.CLOSING_TIME) || time.equals(Constraints.CLOSING_TIME); time = time.plusMinutes(30))
+        {
+            Region line = new Region();
+            line.getStyleClass().add(time.getMinute() == 0 ? "cal-hour-line" : "cal-half-line");
+            line.setPrefWidth(1);
+            line.layoutXProperty().bind(track.widthProperty().multiply(position(time)));
+            line.prefHeightProperty().bind(track.heightProperty());
+            track.getChildren().add(line);
+        }
+    }
+
+    /**
+     * @brief Tratteggia la parte del giorno visualizzato già trascorsa
+     * @param[in] track Linea temporale di un'aula
+     */
+    private void addPastArea(Pane track)
+    {
+        LocalDateTime now = LocalDateTime.now(clock);
+        LocalDate date = datePicker.getValue();
+        double elapsed;
+
+        if(date.isBefore(now.toLocalDate()))
+            elapsed = 1;
+        else if(date.isEqual(now.toLocalDate()))
+            elapsed = Math.min(1, Math.max(0, position(now.toLocalTime())));
+        else
+            elapsed = 0;
+
+        Region past = new Region();
+        past.getStyleClass().add("cal-past");
+        past.prefWidthProperty().bind(track.widthProperty().multiply(elapsed));
+        past.prefHeightProperty().bind(track.heightProperty());
+        track.getChildren().add(past);
     }
 
     /**
@@ -387,6 +449,7 @@ public class CalendarController
 
             HBox header = new HBox(name, number);
             header.getStyleClass().add("week-day-header");
+            header.setSpacing(5);
             if(day.equals(today))
                 header.getStyleClass().add("week-today");
             grid.add(header, d + 1, 0);
@@ -436,7 +499,7 @@ public class CalendarController
         Label code = new Label(classroom.getCode());
         code.getStyleClass().add("cal-room-code");
 
-        Label name = new Label(classroom.getName());
+        Label name = new Label(classroom.getName() + " · " + classroom.getCapacity() + " posti");
         name.getStyleClass().add("cal-room-meta");
 
         VBox cell = new VBox(code, name);
@@ -489,8 +552,6 @@ public class CalendarController
      */
     private Pane createNowLine(LocalTime time)
     {
-        double position = ChronoUnit.MINUTES.between(Constraints.OPENING_TIME, time) / OPENING_MINUTES;
-
         Pane overlay = new Pane();
         overlay.setMouseTransparent(true);
         overlay.setMinSize(0, 0);
@@ -502,13 +563,14 @@ public class CalendarController
         Region line = new Region();
         line.getStyleClass().add("cal-now-line");
 
-        DoubleBinding x = overlay.widthProperty().subtract(ROOM_COLUMN_WIDTH).multiply(position).add(ROOM_COLUMN_WIDTH);
-
-        line.layoutXProperty().bind(x.subtract(line.widthProperty().divide(2)));
-        line.layoutYProperty().bind(badge.heightProperty());
-        line.prefHeightProperty().bind(overlay.heightProperty().subtract(badge.heightProperty()));
+        DoubleBinding x = overlay.widthProperty().subtract(ROOM_COLUMN_WIDTH).multiply(position(time)).add(ROOM_COLUMN_WIDTH);
 
         badge.layoutXProperty().bind(x.subtract(badge.widthProperty().divide(2)));
+        badge.layoutYProperty().bind(badge.heightProperty().negate().add(HEADER_HEIGHT).divide(2));
+
+        line.layoutXProperty().bind(x.subtract(line.widthProperty().divide(2)));
+        line.setLayoutY(HEADER_HEIGHT);
+        line.prefHeightProperty().bind(overlay.heightProperty().subtract(HEADER_HEIGHT));
 
         overlay.getChildren().addAll(line, badge);
         return overlay;
