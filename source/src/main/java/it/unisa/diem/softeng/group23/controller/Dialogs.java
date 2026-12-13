@@ -144,13 +144,13 @@ public final class Dialogs
         icon.setSize(ICON_SIZE);
 
         StackPane tile = new StackPane(icon);
-        tile.getStyleClass().add("icon-tile");
+        tile.getStyleClass().add("brand-mark");
         alert.setGraphic(tile);
 
         if(owner != null)
             alert.initOwner(owner);
 
-         alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
+        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
         ViewLoader.applyStyle(alert.getDialogPane());
 
         return alert;

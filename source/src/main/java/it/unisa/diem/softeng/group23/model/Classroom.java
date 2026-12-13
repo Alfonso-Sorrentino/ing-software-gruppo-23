@@ -180,21 +180,4 @@ public class Classroom implements Comparable<Classroom>
 
         return this.getCode().compareToIgnoreCase(other.getCode());
     }
-
-    /**
-     * @brief Restituisce tutte le informazioni di un'aula sottoforma di stringa. 
-     * @return Una stringa con codice, nome, edificio, piano e capienza dell'aula
-     */
-    @Override 
-    public String toString()
-    {
-        StringBuffer msg = new StringBuffer();
-        msg.append(getCode() + " \n");
-        msg.append(getName() + " \n");
-        msg.append(getBuilding() + " \n");
-        msg.append(getFloor() + " \n");
-        msg.append(getCapacity());
-
-        return msg.toString();
-    }
 }

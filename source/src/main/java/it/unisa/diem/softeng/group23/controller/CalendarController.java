@@ -72,6 +72,7 @@ public class CalendarController
      private static final DateTimeFormatter HOUR = DateTimeFormatter.ofPattern("HH");                                ///< Ora nell'intestazione della vista giornaliera
 
     private static final int WEEK_LENGTH = 6;                       ///< Giorni mostrati nella vista settimanale
+    private static final double BLOCK_GAP = 8;                      ///< Spazio sopra e sotto un blocco di prenotazione nella vista giornaliera
     private static final double ROOM_COLUMN_WIDTH = 170;            ///< Larghezza della colonna delle aule
     private static final double DAY_COLUMN_WIDTH = 80;              ///< Larghezza di partenza delle colonne dei giorni
 
@@ -339,7 +340,8 @@ public class CalendarController
                 VBox event = createEvent(booking);
                 event.layoutXProperty().bind(track.widthProperty().multiply(start));
                 event.prefWidthProperty().bind(track.widthProperty().multiply(length));
-                event.prefHeightProperty().bind(track.heightProperty());
+                event.setLayoutY(BLOCK_GAP);
+                event.prefHeightProperty().bind(track.heightProperty().subtract(2 * BLOCK_GAP));
                 track.getChildren().add(event);
             }
 

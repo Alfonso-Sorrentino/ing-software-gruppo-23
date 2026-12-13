@@ -28,51 +28,59 @@
 
     <ScrollPane styleClass="form-root" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
         <VBox styleClass="form-body">
-            <Label text="DOVE E CHI" styleClass="form-section"/>
-            
-            <HBox styleClass="form-row">
-                <VBox styleClass="field" HBox.hgrow="ALWAYS" prefWidth="300">
-                    <Label text="Aula" styleClass="field-label"/>
-                    <ComboBox fx:id="classroomBox" maxWidth="Infinity"/>
-                    <Label fx:id="classroomError" styleClass="error-label" wrapText="true"/>
-                </VBox>
+            <VBox spacing="7">
+                <Label text="AULA E RESPONSABILE" styleClass="form-section"/>
                 
-                <VBox styleClass="field" HBox.hgrow="ALWAYS" prefWidth="340">
-                    <Label text="Docente responsabile" styleClass="field-label"/>
-                    <ComboBox fx:id="lecturerBox" maxWidth="Infinity"/>
-                    <Label fx:id="lecturerError" styleClass="error-label" wrapText="true"/>
-                </VBox>
-            </HBox>
-
-            <Label text="ATTIVITÀ" styleClass="form-section"/>
-            
-            <VBox styleClass="field">
-                <Label text="Tipo" styleClass="field-label"/>
-                <HBox fx:id="typeCards" styleClass="type-cards"/>
-                <Label fx:id="typeError" styleClass="error-label" wrapText="true"/>
+                <HBox styleClass="form-row">
+                    <VBox styleClass="field" HBox.hgrow="ALWAYS" prefWidth="300">
+                        <Label text="Aula" styleClass="field-label"/>
+                        <ComboBox fx:id="classroomBox" maxWidth="Infinity"/>
+                        <Label fx:id="classroomError" styleClass="error-label" wrapText="true"/>
+                    </VBox>
+                    
+                    <VBox styleClass="field" HBox.hgrow="ALWAYS" prefWidth="340">
+                        <Label text="Docente responsabile" styleClass="field-label"/>
+                        <ComboBox fx:id="lecturerBox" maxWidth="Infinity"/>
+                        <Label fx:id="lecturerError" styleClass="error-label" wrapText="true"/>
+                    </VBox>
+                </HBox>
             </VBox>
 
-            <VBox styleClass="field">
-                <Label text="Denominazione" styleClass="field-label"/>
-                <TextField fx:id="titleField" promptText="es. Ingegneria del Software"/>
-                <Label fx:id="titleError" styleClass="error-label" wrapText="true"/>
-            </VBox>
-
-            <Label text="QUANDO" styleClass="form-section"/>
-            
-            <HBox styleClass="form-row" alignment="TOP_LEFT">
-                <VBox styleClass="field" minWidth="180" prefWidth="180">
-                    <Label text="Data" styleClass="field-label"/>
-                    <DatePicker fx:id="datePicker" styleClass="date-field" maxWidth="Infinity"/>
-                    <Label fx:id="dateError" styleClass="error-label" wrapText="true"/>
-                </VBox>
+            <VBox spacing="7">
+                <Label text="ATTIVITÀ" styleClass="form-section"/>
                 
-                <VBox styleClass="field" HBox.hgrow="ALWAYS">
-                    <TimeRangePicker fx:id="timePicker"/>
-                    <Label fx:id="startError" styleClass="error-label" wrapText="true"/>
-                    <Label fx:id="endError" styleClass="error-label" wrapText="true"/>
+                <VBox spacing="15">
+                    <VBox styleClass="field">
+                        <Label text="Tipo" styleClass="field-label"/>
+                        <HBox fx:id="typeCards" styleClass="type-cards"/>
+                        <Label fx:id="typeError" styleClass="error-label" wrapText="true"/>
+                    </VBox>
+
+                    <VBox styleClass="field">
+                        <Label text="Denominazione" styleClass="field-label"/>
+                        <TextField fx:id="titleField" promptText="es. Ingegneria del Software"/>
+                        <Label fx:id="titleError" styleClass="error-label" wrapText="true"/>
+                    </VBox>
                 </VBox>
-            </HBox>
+            </VBox>
+                
+            <VBox spacing="7">
+                <Label text="DATA E ORA" styleClass="form-section"/>
+                
+                <HBox styleClass="form-row" alignment="TOP_LEFT">
+                    <VBox styleClass="field" minWidth="180" prefWidth="180">
+                        <Label text="Data" styleClass="field-label"/>
+                        <DatePicker fx:id="datePicker" styleClass="date-field" maxWidth="Infinity"/>
+                        <Label fx:id="dateError" styleClass="error-label" wrapText="true"/>
+                    </VBox>
+                    
+                    <VBox styleClass="field" HBox.hgrow="ALWAYS">
+                        <TimeRangePicker fx:id="timePicker"/>
+                        <Label fx:id="startError" styleClass="error-label" wrapText="true"/>
+                        <Label fx:id="endError" styleClass="error-label" wrapText="true"/>
+                    </VBox>
+                </HBox>
+            </VBox>
 
             <VBox styleClass="inset-panel">
                 <CheckBox fx:id="recurringCheck" text="Ripeti ogni settimana">

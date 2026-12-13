@@ -75,6 +75,7 @@ public class BookingController
     @FXML private ComboBox<Classroom> classroomFilter;              ///< Menu a discesa per il filtraggio delle prenotazioni in base all'aula selezionata
     @FXML private ComboBox<Lecturer> lecturerFilter;                ///< Menu a discesa per il filtraggio delle prenotazioni in base al docente selezionato
     @FXML private Label countLabel;                                 ///< Numero di prenotazioni mostrate
+    @FXML private Button editButton;                                ///< Pulsante di modifica, abilitato solo con una riga selezionata
     @FXML private Button deleteButton;                              ///< Pulsante di cancellazione, abilitato solo con una riga selezionata
 
     @FXML private TableColumn<Booking, String> dateColumn;          ///< Colonna della data
@@ -218,6 +219,7 @@ public class BookingController
                 onDelete();
         });
 
+        editButton.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());
         deleteButton.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());
 
         refresh();
