@@ -13,13 +13,13 @@ package it.unisa.diem.softeng.group23.model;
  */
 public enum ActivityType 
 {
-    LECTURE("Lezione"),         ///< Lezione didattica
-    EXAM("Esame"),              ///< Prova d'esame
-    SEMINAR("Seminario"),       ///< Seminario
-    LAB("Laboratorio"),         ///< Attività di laboratorio
-    OTHER("Altro");             ///< Qualsiasi altra attività
+    LECTURE("Lezione"),             ///< Lezione didattica
+    EXAM("Esame"),                  ///< Prova d'esame
+    SEMINAR("Seminario"),           ///< Seminario
+    LAB("Laboratorio"),             ///< Attività di laboratorio
+    OTHER("Altro");                 ///< Qualsiasi altra attività
 
-    private final String label;        ///< Etichetta in italiano mostrata nell'interfaccia utente
+    private final String label;     ///< Etichetta in italiano mostrata nell'interfaccia utente
 
     /**
      * @brief Costruttore per l'inizializzazione dell'etichetta
