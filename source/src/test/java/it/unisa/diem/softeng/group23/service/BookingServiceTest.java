@@ -376,4 +376,15 @@ public class BookingServiceTest
         assertEquals(List.of("B1"), ids(service.filter("C1", "L1")));
         assertTrue(service.filter("C2", "L2").isEmpty());
     }
+
+    /** @brief TC-BS-20: getBetween restituisce le prenotazioni del periodo, estremi inclusi, ordinate per data */
+    @Test
+    public void getBetweenPeriod() throws Exception
+    {
+        insertForFilter();
+
+        assertEquals(List.of("B2", "B3"), ids(service.getBetween(DATE.plusDays(1), DATE.plusDays(2))));
+        assertEquals(List.of("B1"), ids(service.getBetween(DATE, DATE)));
+        assertTrue(service.getBetween(DATE.plusDays(3), DATE.plusDays(9)).isEmpty());
+    }
 }

@@ -77,6 +77,7 @@ public class ArchiveStoreTest
     }
 
     /** @brief TC-AS-01: lo store parte dall'archivio ricevuto, senza alcun salvataggio */
+    @Test
     public void testArchiveStore()
     {
         assertSame(archive, store.getArchive());
@@ -84,6 +85,7 @@ public class ArchiveStoreTest
     } 
 
     /** @brief TC-AS-02: archivio, repository o clock assenti sono un errore di programmazione */
+    @Test
     public void testArchiveStoreNull()
     {
         assertThrows(IllegalArgumentException.class, () -> new ArchiveStore(null, repository, CLOCK));
