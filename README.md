@@ -18,20 +18,33 @@ L'operatore di dipartimento può gestire aule e docenti, prenotare le aule per l
 
 | | |
 |---|---|
-| Linguaggio | Java 8 |
-| Interfaccia | JavaFX con FXML |
+| Linguaggio | Java 17 |
+| Interfaccia | JavaFX 21 con FXML |
 | Persistenza | File JSON locale (Gson) |
-| Build | Maven |
+| Build | Maven, tramite Maven Wrapper |
+| Test | JUnit 5 |
 | Documentazione | Doxygen |
+
+## Requisiti
+
+- **JDK 17 o superiore.** L'installer del JDK imposta di solito `JAVA_HOME` e il `PATH`; se non lo fa, `JAVA_HOME` deve puntare alla cartella del JDK.
+- **Maven non serve:** il progetto include il Maven Wrapper, che al primo avvio scarica da solo la versione corretta.
+
+Se la versione di Java non è adatta, la build si ferma subito con un messaggio che lo indica.
 
 ## Avvio
 
-```bash
-mvn clean package
-mvn exec:java
-```
+Tutti i comandi vanno eseguiti dalla cartella `source`, dove si trova il `pom.xml`.
 
-Al primo avvio l'archivio è vuoto. I dati vengono salvati in `data/archivio.json`, nella cartella da cui si avvia l'applicazione. Se il file risulta danneggiato, ne viene conservata una copia di backup e l'applicazione parte con un archivio vuoto.
+| Operazione | Windows | macOS / Linux |
+|---|---|---|
+| Avviare l'applicazione | `.\mvnw.cmd javafx:run` | `./mvnw javafx:run` |
+| Eseguire i test | `.\mvnw.cmd test` | `./mvnw test` |
+| Compilare da zero | `.\mvnw.cmd clean package` | `./mvnw clean package` |
+
+Su macOS e Linux, se lo script non risulta eseguibile, basta `chmod +x mvnw`.
+
+Al primo avvio l'archivio è vuoto. I dati vengono salvati in `data/archive.json`, nella cartella da cui si avvia l'applicazione (`source/data/` se si usano i comandi sopra). Se il file risulta danneggiato, ne viene conservata una copia di backup e l'applicazione parte con un archivio vuoto.
 
 ## Architettura
 
@@ -48,14 +61,17 @@ it.unisa.diem.softeng.group23
 └── exception     errori comunicati all'interfaccia
 ```
 
-Le viste FXML si trovano nelle risorse, nello stesso percorso del package radice.
+Le viste FXML e il foglio di stile `style.css` si trovano in `source/src/main/resources/view`.
 
 ## Documentazione
 
-- **Documento di Specifica (SRS):** requisiti, casi d'uso e vincoli sui dati
-- **Documento di Progettazione:** architettura, diagrammi UML e scelte progettuali
+La cartella `documents` contiene:
+
+- **Documento di Specifica (SRS),** in `01_srs`: requisiti, casi d'uso e vincoli sui dati
+- **Documento di Progettazione (SDD),** in `02_sdd`: architettura, diagrammi UML e scelte progettuali
 - **Diagrammi PlantUML:** sorgenti di tutti i diagrammi di classe, sequenza, attività e stato
-- **Documentazione del codice:** generabile con `doxygen` a partire dai commenti delle classi
+
+La **documentazione del codice** si genera con `doxygen` dalla cartella `source`, a partire dai commenti delle classi.
 
 ## Gruppo 23
 
