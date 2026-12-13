@@ -9,11 +9,8 @@ import it.unisa.diem.softeng.group23.model.Booking;
 import it.unisa.diem.softeng.group23.exception.ConflictException;
 import it.unisa.diem.softeng.group23.exception.ConflictKind;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.util.List;
-import java.util.Set;
+import java.time.*;
+import java.util.*;
 
 /**
  * @class ConflictChecker
