@@ -30,7 +30,7 @@ L'operatore di dipartimento può gestire aule e docenti, prenotare le aule per l
 - **JDK 17 o superiore.** L'installer del JDK imposta di solito `JAVA_HOME` e il `PATH`; se non lo fa, `JAVA_HOME` deve puntare alla cartella del JDK.
 - **Maven non serve:** il progetto include il Maven Wrapper, che al primo avvio scarica da solo la versione corretta.
 
-Se la versione di Java non è adatta, la build si ferma subito con un messaggio che lo indica.
+Se la compilazione si ferma con l'errore `release version 17 not supported`, il JDK in uso è più vecchio della versione 17: installane uno più recente o fai puntare `JAVA_HOME` a quello giusto.
 
 ## Avvio
 
