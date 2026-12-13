@@ -115,8 +115,8 @@ public class BookingController
     /**
      * @brief Prepara la vista dopo il caricamento del file FXML
      *
-     * Invocato automaticamente da `FXMLLoader`. Imposta il messaggio da mostrare quando
-     * l'elenco è vuoto, collega a `refresh()` la scelta dei filtri e mostra l'elenco iniziale.
+     * Invocato automaticamente da `FXMLLoader`. Imposta le colonne della tabella e l'aspetto delle voci dei filtri,
+     * collega a `refresh()` la scelta dei filtri, il doppio clic alla modifica e il tasto Canc alla cancellazione, e mostra l'elenco iniziale.
      */
     @FXML
     public void initialize()

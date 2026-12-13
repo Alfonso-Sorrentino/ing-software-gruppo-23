@@ -95,11 +95,9 @@ public class ArchiveStore
      * @brief Applica una modifica all'archivio, lo salva e notifica i listener come un'unica operazione
      *
      * Conserva una copia dello stato corrente con `Archive.copy()`, applica la modifica in memoria e salva 
-     * l'archivio con `ArchiveRepository.save()` in maniera atomica. 
-     * Se la scrittura o lo spostamento falliscono, elimina il file temporaneo, ripristina lo stato in
-     * memoria dalla copia e solleva `PersistenceException`. In questo modo l'archivio su disco resta intatto.
-     * Se l'aggiornamento del file ha successo, aggiorna l'ora dell'ultimo salvataggio e chiama `archiveChanged()` 
-     * su ogni listener.
+     * l'archivio con `ArchiveRepository.save()`, che scrive il file in maniera atomica. 
+     * Se il salvataggio fallisce, ripristina lo stato in memoria dalla copia e rilancia la `PersistenceException` ricevuta dal repository.
+     * In questo modo l'archivio su disco resta intatto.
      *
      * I servizi completano i controlli di dominio prima di invocarlo, quindi la modifica non genera errori di dominio.
      * 

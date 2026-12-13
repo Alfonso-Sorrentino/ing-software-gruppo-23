@@ -148,7 +148,7 @@ public class JsonArchiveRepository implements ArchiveRepository
      * È invocato da `load()` quando il file esiste ma è illeggibile o incoerente,
      * prima di segnalare l'errore, in modo che il contenuto originale non vada perso.
      * La copia è nella stessa cartella e il suo nome contiene data e ora, ad esempio
-     * `archivio.json.backup-20261215-093000`.
+     * `archive.json.backup-15-12-2026_09-30-00`.
      * 
      * @return Percorso della copia di backup creata, oppure `null` se la copia non è riuscita.
      */

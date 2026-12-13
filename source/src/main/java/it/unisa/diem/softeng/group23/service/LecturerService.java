@@ -48,7 +48,7 @@ public class LecturerService
      * @brief Costruttore del servizio LecturerService 
      * 
      * @param[in] store     Archivio corrente su cui leggere e applicare le modifiche
-     * @param[in] validator Validatore dei dati delle aule
+     * @param[in] validator Validatore dei dati dei docenti
      * @param[in] clock     Riferimento temporale da cui ricavare data e ora correnti
      */
     public LecturerService(ArchiveStore store, LecturerValidator validator, Clock clock)

@@ -1,5 +1,5 @@
 /**
- * @file Classoroom.java
+ * @file Classroom.java
  * @brief Definisce la classe Classroom per la gestione delle aule
  */
 

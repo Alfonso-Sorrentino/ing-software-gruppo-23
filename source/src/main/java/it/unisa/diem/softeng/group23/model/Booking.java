@@ -16,7 +16,9 @@ import java.time.LocalDateTime;
  * @brief Prenotazione di un'aula da parte di un docente in una fascia oraria di un giorno
  *
  * È una prenotazione singola (`seriesId = null`) oppure un'occorrenza di una serie ricorrente (`seriesId != null`).
- * La classe è immutabile: una modifica crea una nuova istanza con lo stesso `id` e lo stesso `seriesId`. Aula e docente sono referenziati tramite id.
+ * La classe è immutabile: La classe è immutabile: la modifica di una singola prenotazione crea una nuova istanza con lo stesso `id` e lo stesso `seriesId`,
+ * mentre la modifica delle occorrenze successive crea nuove istanze con nuovi `id` e lo stesso `seriesId`.
+ * Aula e docente sono referenziati tramite id.
  *
  * La fascia oraria è l'intervallo [`startTime`, `endTime`), chiuso a sinistra e aperto a destra: due fasce adiacenti non si sovrappongono.
  * Lo stato della prenotazione non è memorizzato ma derivato dall'istante passato ai metodi `hasStarted()` e `isConcluded()`.
@@ -141,11 +143,11 @@ public class Booking implements Comparable<Booking>
     }
 
     /**
-     * @brief Restituisce la data di svolgimento dell'attività.
+     * @brief Restituisce la data di svolgimento dell'occorrenza.
      * 
-     * Per una prenotazione ricorrente restuisce la data della prima occorrenza
+     * Per una prenotazione ricorrente ogni occorrenza ha la propria data.
      * 
-     * @return Data schedulata per la prenotazione
+     * @return Data dell'occorrenza
      */
     public LocalDate getDate()
     {

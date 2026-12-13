@@ -16,7 +16,7 @@ package it.unisa.diem.softeng.group23.model;
  *
  * L'ordinamento naturale è per cognome e nome, a parità, identificativo.
  *
- * @see LectureValidator
+ * @see LecturerValidator
  * @see Constraints
  */
 public class Lecturer implements Comparable<Lecturer>

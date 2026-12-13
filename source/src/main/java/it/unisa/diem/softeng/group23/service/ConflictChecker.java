@@ -19,9 +19,8 @@ import java.util.Set;
  * @class ConflictChecker
  * @brief Verifica che una prenotazione non si sovrapponga ad oltre per aula o per docente
  * 
- * Due prenotazioni si sovrappongono se:
- * - hanno la stessa aula
- * - hanno lo steso docente
+ * Due prenotazioni sono in conflitto se:
+ * - hanno la stessa aula oppure lo stesso docente
  * - cadono nello stesso giorno
  * - le loro fasce orarie si intersecano
  * 

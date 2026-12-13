@@ -51,7 +51,7 @@ public class App extends Application
      * @brief Avvia l'interfaccia grafica. Viene invocato da JavaFX dopo `launch()`.
      *
      * Esegue, in ordine:
-     * 1. Crea il `JsonArchiveRepository` sul file data/archivio.json e carica l'archivio:
+     * 1. Crea il `JsonArchiveRepository` sul file data/archive.json e carica l'archivio:
      *    se il file non esiste parte con un archivio vuoto. Se è illeggibile, il repository
      *    ne salva una copia di backup, l'operatore è avvisato con `Dialogs.error()` e
      *    l'applicazione parte con un archivio vuoto
@@ -77,7 +77,7 @@ public class App extends Application
         LecturerService lecturerService = new LecturerService(store, new LecturerValidator(), clock);
         BookingService bookingService = new BookingService(store, new BookingValidator(clock), new ConflictChecker(), new RecurrenceGenerator(), clock);
 
-        context = new AppContext(store, classroomService, lecturerService, bookingService, ARCHIVE_PATH, clock);
+        context = new AppContext(store, classroomService, lecturerService, bookingService, repository.getLocation(), clock);
 
         Thread.currentThread().setUncaughtExceptionHandler((thread, e) -> {
             e.printStackTrace();

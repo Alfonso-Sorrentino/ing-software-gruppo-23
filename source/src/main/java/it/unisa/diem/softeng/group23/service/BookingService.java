@@ -38,7 +38,8 @@ import java.time.Clock;
  * Delega la generazione delle occorrenze al RecurrenceGenerator.
  * Delega il rilevamento delle sovrapposizioni di aule e docenti al ConflictChecker. 
  * Ogni modifica passa da `ArchiveStore.commit()`.
- * La prenotazione mantiene il proprio identificativo e l'eventuale appartenenza ad una serie quando viene modificata.
+ * Una prenotazione modificata singolarmente mantiene il proprio identificativo e l'eventuale serie.
+ * La modifica delle occorrenze successive sostituisce le occorrenze con nuove istanze, con nuovi identificativi e lo stesso identificativo di serie. 
  * 
  * L'istante corrente è letto da un Clock passato al costruttore, per rendere i test riproducibili.
  * 

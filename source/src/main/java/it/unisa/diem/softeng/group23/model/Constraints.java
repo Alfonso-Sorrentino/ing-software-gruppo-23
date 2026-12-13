@@ -38,7 +38,7 @@ public final class Constraints
 
     public static final String EMAIL_DOMAIN = "unisa.it";                                   ///< Dominio email consentito
 
-    ///// Pattern email istituzionale in minuscolo: lettere, cifre, punto, trattino e underscore prima della @, senza punto iniziale o finale
+    /// Pattern email istituzionale in minuscolo: lettere, cifre, punto, trattino e underscore prima della @, senza punto iniziale o finale
     public static final Pattern EMAIL = Pattern.compile("^[a-z0-9_-](?:[a-z0-9._-]*[a-z0-9_-])?@" + Pattern.quote(EMAIL_DOMAIN) + "$");
 
     public static final Pattern PERSON_NAME = Pattern.compile("^[\\p{L}' -]+$");     ///< Formato consentito per nome/cognome del docente
