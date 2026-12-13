@@ -1,0 +1,43 @@
+actor "Operatore" as Op
+participant ":ClassroomController" as CC
+participant ":ClassroomService" as CS
+participant ":ArchiveStore" as ST
+
+Op -> CC : digita nome, codice e/o capienza minima
+CC -> CC : refresh() (listener sui campi di filtro)
+CC -> CC : parseMinCapacity()
+alt capienza minima non numerica
+  CC -> CC : filterError = "La capienza minima deve essere un numero intero"
+  note right : ricerca non eseguita
+else campo vuoto o numero intero
+  alt nessun filtro compilato
+    CC -> CS : getAll()
+    CS --> CC : tutte le aule (UC-04)
+    CC -> CC : mostra le aule
+  else almeno un filtro
+    CC -> CS : search(name, code, minCapacity)
+    note right : minCapacity = null se il campo è vuoto
+    alt minCapacity < MIN_CAPACITY
+      CS --> CC : ValidationException(CAPACITY)
+      CC -> CC : filterError = messaggio dell'errore
+    else criteri validi
+      CS -> CS : getAll()
+      CS -> ST : getArchive()
+      ST --> CS : archive
+      CS -> CS : filtra: nome e codice parziali ignorando le maiuscole,\ncapienza >= minima
+      CS --> CC : aule trovate
+      alt nessun risultato
+        CC -> CC : placeholder "Nessuna aula corrisponde ai criteri di ricerca"
+      else risultati presenti
+        CC -> CC : mostra le aule trovate
+      end
+    end
+  end
+end
+opt l'operatore svuota i criteri
+  Op -> CC : preme Pulisci filtri
+  CC -> CC : onClearFilters(): svuota i tre campi
+  CC -> CC : refresh()
+  CC -> CS : getAll()
+  CS --> CC : tutte le aule (UC-04)
+end

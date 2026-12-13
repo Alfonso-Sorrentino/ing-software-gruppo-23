@@ -1,0 +1,57 @@
+actor "Operatore" as Op
+participant ":MainController" as MC
+participant ":BookingController" as BC
+participant ":LecturerService" as LS
+participant ":BookingFormController" as FC
+participant ":BookingService" as BS
+participant ":BookingValidator" as BV
+participant ":ConflictChecker" as CK
+participant ":ArchiveStore" as ST
+participant ":JsonArchiveRepository" as RP
+
+Op -> BC : preme "Nuova prenotazione"
+BC -> BC : onNew()
+BC -> LS : getAll()
+LS --> BC : docenti
+alt nessun docente registrato
+  BC -> BC : Dialogs.error(window(), "Nessun docente registrato: ...")
+else almeno un docente
+  BC -> FC : ViewLoader.openModal("BookingFormView.fxml", window(), c -> { })
+  FC -> FC : initialize(): carica aule e docenti nelle liste
+  Op -> FC : sceglie aula, docente, tipo, titolo, data e orario e conferma
+  FC -> FC : onConfirm()
+  FC -> FC : clearErrors()
+  FC -> FC : buildRequest(): new BookingRequest(...) senza data di termine
+  FC -> BS : addSingle(request)
+  BS -> BV : validate(request)
+  alt vincoli §4.3 violati
+    BV --> BS : ValidationException(errors)
+    BS --> FC : ValidationException(errors)
+    FC -> FC : showErrors(e)
+  else richiesta valida
+    BV --> BS : request normalizzata
+    BS -> BS : new Booking(UUID, ...) con seriesId = null
+    BS -> CK : check(booking, prenotazioni, now)
+    alt aula occupata o docente impegnato
+      CK --> BS : ConflictException(kind, existing)
+      BS --> FC : ConflictException
+      FC -> FC : showConflict(e): Dialogs.error con i dati\ndella prenotazione esistente
+    else nessun conflitto
+      BS -> ST : commit(archive -> archive.getBookings().add(booking))
+      ST -> RP : save(archive)
+      alt salvataggio fallito
+        RP --> ST : PersistenceException
+        ST -> ST : ripristina lo snapshot
+        ST --> BS : PersistenceException
+        BS --> FC : PersistenceException
+        FC -> FC : Dialogs.error(window(), e.getMessage())
+      else salvataggio riuscito
+        ST -> MC : archiveChanged(savedAt)
+        MC -> MC : refreshTabs()
+        MC -> BC : refresh()
+        BS --> FC : prenotazione creata
+        FC -> FC : onCancel(): chiude la finestra
+      end
+    end
+  end
+end

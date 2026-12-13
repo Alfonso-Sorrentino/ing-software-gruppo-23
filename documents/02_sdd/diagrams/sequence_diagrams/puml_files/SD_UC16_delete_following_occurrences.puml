@@ -1,0 +1,37 @@
+actor "Operatore" as Op
+participant ":MainController" as MC
+participant ":BookingController" as BC
+participant "Dialogs" as DL
+participant ":BookingService" as BS
+participant ":ArchiveStore" as ST
+participant ":JsonArchiveRepository" as RP
+
+Op -> BC : sceglie "Anche le successive" (da UC-15)
+BC -> BS : countFollowing(id)
+BS -> BS : following(selected): stessa serie,\nnon precedenti e non ancora iniziate
+BS --> BC : n
+alt n <= 1 (nessuna occorrenza successiva)
+  BC -> DL : confirmDeletion(window(), "La prenotazione verrà cancellata")
+  DL --> BC : true / false
+  opt operatore conferma
+    BC -> BS : delete(id)
+    BS -> ST : commit(archive -> rimuove la prenotazione)
+    ST -> RP : save(archive)
+    ST -> MC : archiveChanged(savedAt)
+    MC -> BC : refresh()
+  end
+else n > 1
+  BC -> DL : confirmDeletion(window(), "Verranno cancellate n occorrenze")
+  DL --> BC : true / false
+  opt operatore conferma
+    BC -> BS : deleteFollowing(id)
+    BS -> BS : following(selected): id da rimuovere
+    BS -> ST : commit(archive -> rimuove l'occorrenza e le successive)
+    ST -> RP : save(archive)
+    ST -> MC : archiveChanged(savedAt)
+    MC -> MC : refreshTabs()
+    MC -> BC : refresh()
+    BS --> BC : numero di occorrenze rimosse
+  end
+end
+note over BC, RP : se save() fallisce, ArchiveStore ripristina lo snapshot e la PersistenceException\narriva a onDelete(), che la mostra con Dialogs.error(window(), e.getMessage())

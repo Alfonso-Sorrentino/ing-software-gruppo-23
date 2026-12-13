@@ -1,0 +1,80 @@
+@startuml CD03_validation
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+
+skinparam linetype ortho
+skinparam nodesep 100
+skinparam ranksep 100
+
+hide circle
+set separator none
+
+skinparam classAttributeIconSize 0
+
+skinparam class {
+  BackgroundColor #F5F7FA
+  BorderColor #4A5A6A
+  HeaderBackgroundColor #EBF5FB
+  FontStyle bold
+}
+skinparam package {
+  BackgroundColor transparent
+  BorderColor #181818
+  FontStyle bold
+}
+
+package "it.unisa.diem.softeng.group23.validation" as validation
+{  
+  class ClassroomValidator {
+    + ClassroomValidator()
+    + validate(input : ClassroomInput) : ClassroomInput
+    - cleanValue(value : String) : String
+    - parseValue(text : String) : Integer
+  }
+  
+  class LecturerValidator {
+    + LecturerValidator()
+    + validate(input : LecturerInput) : LecturerInput
+    - cleanValue(value : String) : String
+  }
+  
+  class BookingValidator {
+    - clock : Clock {readOnly}
+    + BookingValidator(clock : Clock)
+    + validate(request : BookingRequest) : BookingRequest
+    + validateSlot(date : LocalDate, start : LocalTime, end : LocalTime) : void
+    - checkSlot(date : LocalDate, start : LocalTime, end : LocalTime, errors : Map<Field, String>)
+    - isBlank(text : String) : boolean
+  }
+}
+
+package "it.unisa.diem.softeng.group23.exception"
+{
+  class ValidationException <<exception>>
+}
+
+package "it.unisa.diem.softeng.group23.input"
+{
+  class ClassroomInput <<value object>>
+  class LecturerInput <<value object>>
+  class BookingRequest <<value object>>
+}
+
+package "it.unisa.diem.softeng.group23.model" as model
+{
+  class Constraints <<utility>>
+}
+
+ClassroomValidator ..u.> ValidationException : «throws»
+LecturerValidator ..u.> ValidationException : «throws»
+BookingValidator ..u.> ValidationException : «throws»
+ClassroomValidator .d.> ClassroomInput
+LecturerValidator .d.> LecturerInput
+BookingValidator .d.> BookingRequest
+validation ..> Constraints : «use»
+
+@enduml

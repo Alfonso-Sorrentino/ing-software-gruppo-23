@@ -1,0 +1,162 @@
+@startuml CD00_overview
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+
+skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 60
+
+hide circle
+hide members
+set separator none
+
+skinparam classAttributeIconSize 0
+
+skinparam class {
+  BackgroundColor #F5F7FA
+  BorderColor #4A5A6A
+  HeaderBackgroundColor #EBF5FB
+  FontStyle bold
+}
+
+skinparam package {
+  BackgroundColor transparent
+  BorderColor #181818
+  FontStyle bold
+}
+
+' -----------------------
+
+top to bottom direction
+
+class App
+
+package "controller" as ctl
+{
+  class AppContext
+  class ViewLoader
+  class MainController
+  class CalendarController
+  class ClassroomController
+  class LecturerController
+  class BookingController
+  class ClassroomFormController
+  class LecturerFormController
+  class BookingFormController
+  class AvailabilityController
+}
+
+package "service" as svc
+{
+  class ClassroomService
+  class LecturerService
+  class BookingService
+  class ConflictChecker
+  class RecurrenceGenerator
+  class ArchiveStore
+  interface ArchiveListener
+}
+
+package "validation" as val
+{
+  class ClassroomValidator
+  class LecturerValidator
+  class BookingValidator
+}
+
+package "input" as inp
+{
+  class ClassroomInput
+  class LecturerInput
+  class BookingRequest
+}
+
+package "persistence" as per
+{
+  interface ArchiveRepository
+  class JsonArchiveRepository
+}
+
+package "model" as mdl
+{
+  class Archive
+  class Classroom
+  class Lecturer
+  class Booking
+}
+
+package "exception" as exc
+{
+  abstract class AppException
+  class ValidationException
+  class ConflictException
+  class ReferentialIntegrityException
+  class BookingStartedException
+  class PersistenceException
+}
+
+' -----------------------
+
+App .d.> AppContext : «create»
+App .d.> ViewLoader : load()
+ViewLoader -d-> AppContext : controller factory
+AppContext .d.> MainController : «create»
+
+MainController -d-> CalendarController
+MainController -d-> ClassroomController
+MainController -d-> LecturerController
+MainController -d-> BookingController
+MainController -d-> ArchiveStore
+MainController .d.|> ArchiveListener
+
+ClassroomController .d.> ClassroomFormController
+LecturerController .d.> LecturerFormController
+BookingController .d.> BookingFormController
+BookingController .d.> AvailabilityController
+
+ClassroomFormController -d-> ClassroomService
+LecturerFormController -d-> LecturerService
+BookingFormController -d-> BookingService
+AvailabilityController -d-> BookingService
+AvailabilityController .l.> BookingFormController
+ClassroomService -d-> ArchiveStore
+LecturerService -d-> ArchiveStore
+BookingService -d-> ArchiveStore
+BookingService -d-> ConflictChecker
+BookingService -r-> RecurrenceGenerator
+ArchiveStore -u-> ArchiveListener : notifica
+
+svc .r.> val : «use»
+ctl .r.> inp : «create»
+ctl .d.> svc : «use»
+svc .u.> inp : «use»
+val .u.> inp : «use»
+svc .d.> exc : «throws»
+
+val .d.> exc : «throws»
+ctl .d.> exc : «use»
+ctl .d.> mdl : «use»
+svc .d.> mdl : «use»
+per .l.> mdl : «use»
+per .r.> exc : «throws»
+
+ArchiveStore -d-> Archive
+ArchiveStore -d-> ArchiveRepository
+
+Archive *-r- Classroom
+Archive *-d- Lecturer
+Archive *-d- Booking
+
+ArchiveRepository <|.d. JsonArchiveRepository
+
+AppException <|-l- ValidationException
+AppException <|-r- ConflictException
+AppException <|-u- ReferentialIntegrityException
+AppException <|-d- BookingStartedException
+AppException <|-d- PersistenceException
+
+@enduml

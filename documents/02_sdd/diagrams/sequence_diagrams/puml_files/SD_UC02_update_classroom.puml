@@ -1,0 +1,53 @@
+actor "Operatore" as Op
+participant ":MainController" as MC
+participant ":ClassroomController" as CC
+participant ":ClassroomFormController" as FC
+participant ":ClassroomService" as CS
+participant ":ClassroomValidator" as CV
+participant ":ArchiveStore" as ST
+participant ":JsonArchiveRepository" as RP
+
+Op -> CC : seleziona un'aula e preme Modifica (o doppio clic)
+CC -> CC : onEdit()
+CC -> FC : ViewLoader.openModal("ClassroomFormView.fxml", window(), c -> c.setClassroom(classroom))
+FC -> FC : setClassroom(classroom): precompila i campi
+alt l'operatore annulla
+  Op -> FC : preme Annulla
+  FC -> FC : onCancel(): chiude senza modifiche
+else l'operatore conferma
+  Op -> FC : modifica i campi e preme Salva
+  FC -> FC : onSave()
+  FC -> FC : clearErrors()
+  FC -> FC : new ClassroomInput(code, name, building, floor, capacity)
+  FC -> CS : update(id, input)
+  CS -> ST : getArchive().findClassroom(id)
+  CS -> CV : validate(input)
+  alt vincoli §4.1 violati
+    CV --> CS : ValidationException(errors)
+    CS --> FC : ValidationException(errors)
+    FC -> FC : showErrors(e)
+  else dati validi
+    CV --> CS : input normalizzato
+    CS -> CS : isCodeInUse(code, id)
+    alt codice usato da un'altra aula
+      CS --> FC : ValidationException(CODE)
+      FC -> FC : showErrors(e)
+    else codice libero
+      CS -> ST : commit(archive -> aggiorna i campi dell'aula con lo stesso id)
+      ST -> RP : save(archive)
+      alt salvataggio fallito
+        RP --> ST : PersistenceException
+        ST -> ST : ripristina lo snapshot
+        ST --> CS : PersistenceException
+        CS --> FC : PersistenceException
+        FC -> FC : Dialogs.error(window(), e.getMessage())
+      else salvataggio riuscito
+        ST -> MC : archiveChanged(savedAt)
+        MC -> MC : refreshTabs()
+        MC -> CC : refresh()
+        CS --> FC : aula aggiornata
+        FC -> FC : onCancel(): chiude la finestra
+      end
+    end
+  end
+end

@@ -1,0 +1,39 @@
+actor "Operatore" as Op
+participant ":MainController" as MC
+participant ":BookingController" as BC
+participant "Dialogs" as DL
+participant ":BookingService" as BS
+participant ":ArchiveStore" as ST
+participant ":JsonArchiveRepository" as RP
+
+Op -> BC : seleziona una prenotazione e preme Elimina (o Canc)
+BC -> BC : onDelete()
+alt booking.hasStarted(now)
+  BC -> DL : error(window(), "Prenotazione già iniziata: cancellazione non consentita")
+else prenotazione singola
+  BC -> DL : confirmDeletion(window(), "Cancellare la prenotazione?")
+  DL --> BC : true / false
+  opt operatore conferma
+    BC -> BS : delete(id)
+    BS -> ST : getArchive().findBooking(id)
+    BS -> ST : commit(archive -> rimuove la prenotazione)
+    ST -> RP : save(archive)
+    ST -> MC : archiveChanged(savedAt)
+    MC -> BC : refresh()
+  end
+else prenotazione di una serie
+  BC -> DL : chooseSeriesScope(window(), "cancellazione")
+  DL --> BC : scelta
+  alt ONLY_THIS
+    BC -> BS : delete(id)
+    BS -> ST : commit(archive -> rimuove la sola occorrenza)
+    ST -> RP : save(archive)
+    ST -> MC : archiveChanged(savedAt)
+    MC -> BC : refresh()
+  else THIS_AND_FOLLOWING
+    BC -> BC : prosegue in UC-16
+  else CANCEL
+    BC -> BC : nessuna modifica
+  end
+end
+note over BC, RP : se save() fallisce, ArchiveStore ripristina lo snapshot e la PersistenceException\narriva a onDelete(), che la mostra con Dialogs.error(window(), e.getMessage())

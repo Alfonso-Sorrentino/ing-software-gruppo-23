@@ -1,0 +1,279 @@
+@startuml CD06_controller
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+
+skinparam linetype ortho
+skinparam nodesep 50
+skinparam ranksep 80
+
+hide circle
+set separator none
+
+skinparam classAttributeIconSize 0
+
+skinparam class {
+  BackgroundColor #F5F7FA
+  BorderColor #4A5A6A
+  HeaderBackgroundColor #EBF5FB
+  FontStyle bold
+}
+
+skinparam package {
+  BackgroundColor transparent
+  BorderColor #181818
+  FontStyle bold
+}
+
+package "it.unisa.diem.softeng.group23"
+{
+  class App {
+    {static} - ARCHIVE_PATH : Path = data/archive.json {readOnly}
+    {static} - MAIN_VIEW : String = "MainView.fxml" {readOnly}
+    {static} - UNEXPECTED_ERROR : String {readOnly}
+    - context : AppContext
+    + start(stage : Stage) : void
+    - loadArchive(repository : ArchiveRepository) : Archive
+    {static} + main(args : String[]) : void
+  }
+}
+
+package "it.unisa.diem.softeng.group23.controller"
+{
+  class AppContext {
+    - store : ArchiveStore {readOnly}
+    - classroomService : ClassroomService {readOnly}
+    - lecturerService : LecturerService {readOnly}
+    - bookingService : BookingService {readOnly}
+    - archiveLocation : Path {readOnly}
+    - clock : Clock {readOnly}
+    + AppContext(store : ArchiveStore, classroomService: ClassroomService, lecturerService : LecturerService, bookingService : BookingService, archiveLocation : Path, clock : Clock)
+    + createController(type : Class<?>) : Object
+  }
+
+  class ViewLoader <<utility>> {
+    {static} + APP_TITLE : String = "Prenotazione Aule" {readOnly}
+    {static} - VIEW_FOLDER : String = "/view/" {readOnly}
+    {static} - STYLESHEET : String {readOnly}
+    {static} - context : AppContext [0..1]
+    - ViewLoader()
+    {static} + load(fxml : String, context : AppContext) : FXMLLoader
+    {static} + <T> openModal(fxml : String, owner : Window, init : Consumer<T>) : T
+    {static} + fitWindow(node : Node) : void
+    {static} + applyStyle(root : Parent) : void
+  }
+  
+  class Dialogs <<utility>> {
+    {static} + confirm(owner : Window, message : String) : boolean
+    {static} + confirmDeletion(owner : Window, message : String) : boolean
+    {static} + error(owner : Window, message : String) : void
+    {static} + chooseSeriesScope(owner : Window, operation : String) : SeriesChoice
+    {static} - create(type : Alert.AlertType, owner : Window, message : String, buttons : ButtonType [0..*])
+  }
+  
+  enum SeriesChoice {
+    ONLY_THIS
+    THIS_AND_FOLLOWING
+    CANCEL
+  }
+  
+  class MainController {
+    - store : ArchiveStore {readOnly}
+    - classroomService : ClassroomService {readOnly}
+    - lecturerService : LecturerService {readOnly}
+    - bookingService : BookingService {readOnly}
+    - archiveLocation : Path {readOnly}
+    + MainController(store : ArchiveStore, classroomService : ClassroomService, lecturerService : LecturerService, bookingService : BookingService, archiveLocation : Path)
+    + initialize() : void
+    + archiveChanged(savedAt : LocalDateTime) : void
+    - showTab(selected : Toggle) : void
+    - refreshTabs() : void
+    - updateCounts() : void
+    - showSaveStatus(savedAt : LocalDateTime) : void
+  }
+  
+  class CalendarController {
+    - classroomService : ClassroomService {readOnly}
+    - bookingService : BookingService {readOnly}
+    - clock : Clock {readOnly}
+    + CalendarController(classroomService : ClassroomService, bookingService : BookingService, clock : Clock)
+    + initialize() : void
+    + refresh() : void
+    + onPrevious() : void
+    + onNext() : void
+    + onToday() : void
+    - shiftDate(step : int) : void
+    - isWorkingDay(date : LocalDate) : boolean
+    - showDay(classrooms : List<Classroom>, bookings : List<Booking>) : void
+    - showWeek(monday : LocalDate, classrooms : List<Classroom>, bookings : List<Booking>) : void
+  }
+  
+  class BookingController {
+    - bookingService : BookingService {readOnly}
+    - classroomService : ClassroomService {readOnly}
+    - lecturerService : LecturerService {readOnly}
+    - clock : Clock {readOnly}
+    - classroomById : Map<String, Classroom>
+    - lecturerById : Map<String, Lecturer>
+    - updatingFilters : boolean
+    + BookingController(bookingService : BookingService, classroomService : ClassroomService, lecturerService : LecturerService, clock : Clock)
+    + initialize() : void
+    + refresh() : void
+    + onNew() : void
+    + onEdit() : void
+    + onFindAvailable() : void
+    + onRemoveFilter() : void
+    + onDelete() : void
+  }
+  
+  class ClassroomController {
+    - classroomService : ClassroomService {readOnly}
+    + ClassroomController(classroomService : ClassroomService)
+    + initialize() : void
+    + refresh() : void
+    + onNew() : void
+    + onEdit() : void
+    + onDelete() : void
+    + onClearFilters() : void
+    - parseMinCapacity() : Integer
+  }
+  
+  class LecturerController {
+    - lecturerService : LecturerService {readOnly}
+    + LecturerController(lecturerService : LecturerService)
+    + initialize() : void
+    + refresh() : void
+    + onNew() : void
+    + onEdit() : void
+    + onDelete() : void
+    + onClearSearch() : void
+  }
+  
+  class BookingFormController {
+    - bookingService : BookingService {readOnly}
+    - classroomService : ClassroomService {readOnly}
+    - lecturerService : LecturerService {readOnly}
+    - clock : Clock {readOnly}
+    - errorLabels : Map<Field, Label>
+    - editing : Booking [0..1]
+    - scope : SeriesChoice [0..1]
+    + BookingFormController(bookingService : BookingService, classroomService : ClassroomService, lecturerService : LecturerService, clock : Clock)
+    + initialize() : void
+    + prefill(classroom : Classroom, date: LocalDate, startTime: LocalTime, endTime: LocalTime) : void
+    + setBooking(booking : Booking, scope : SeriesChoice) : void
+    + onConfirm() : void
+    + onCancel() : void
+    - buildRequest() : BookingRequest
+    - showErrors(e : ValidationException) : void
+    - showConflict(e : ConflictException) : void
+    - buildTypeCards() : void
+    - updateBusySlots() : void
+    - clearErrors() : void
+    - lastOccurrenceDate(booking : Booking) : LocalDate
+  }
+  
+  class AvailabilityController {
+    - bookingService : BookingService {readOnly}
+    - lecturerService : LecturerService {readOnly}
+    - errorLabels : Map<Field, Label>
+    + AvailabilityController(bookingService : BookingService, lecturerService : LecturerService)
+    + initialize() : void
+    + onSearch() : void
+    + onBook() : void
+    + onClose() : void
+    - showErrors(e : ValidationException) : void
+    - clearErrors() : void
+  }
+  
+  class ClassroomFormController {
+    - classroomService : ClassroomService {readOnly}
+    - errorLabels : Map<Field, Label>
+    - editing : Classroom [0..1]
+    + ClassroomFormController(classroomService : ClassroomService)
+    + initialize() : void
+    + setClassroom(classroom : Classroom) : void
+    + onSave() : void
+    + onCancel() : void
+    - showErrors(e : ValidationException) : void
+    - clearErrors() : void
+  }
+  
+  class LecturerFormController {
+    - lecturerService : LecturerService {readOnly}
+    - errorLabels : Map<Field, Label>
+    - editing : Lecturer [0..1]
+    + LecturerFormController(lecturerService : LecturerService)
+    + initialize() : void
+    + setLecturer(lecturer : Lecturer) : void
+    + onSave() : void
+    + onCancel() : void
+    - showErrors(e : ValidationException) : void
+    - clearErrors() : void
+  }
+  
+  class TimeRangePicker <<control>> {
+    - startTime : ObjectProperty<LocalTime> {readOnly}
+    - endTime : ObjectProperty<LocalTime> {readOnly}
+    - slots : List<Button> {readOnly}
+    - busy : List<Booking>
+    + TimeRangePicker()
+    + startTimeProperty() : ObjectProperty<LocalTime>
+    + endTimeProperty() : ObjectProperty<LocalTime>
+    + setBusySlots(busy : List<Booking>) : void
+    - onSlot(index : int) : void
+    - refresh() : void
+  }
+  
+  class Icon <<control>> {
+    - name : String
+    - size : double
+    + Icon()
+    + getName() : String
+    + getSize() : double
+    + setName(name : String) : void
+    + setSize(size : double) : void
+  }
+}
+
+package "it.unisa.diem.softeng.group23.service"
+{
+  interface ArchiveListener
+}
+
+package "it.unisa.diem.softeng.group23.exception"
+{
+  class ValidationException <<exception>>
+}
+
+App ..> AppContext : «create»
+App ..> ViewLoader : «use»
+AppContext ..> MainController : «create»
+MainController ..|> ArchiveListener
+
+MainController --> "1" CalendarController : «fx:include»
+MainController --> "1" BookingController : «fx:include»
+MainController --> "1" ClassroomController : «fx:include»
+MainController --> "1" LecturerController : «fx:include»
+
+BookingController ..l.> BookingFormController : apre (nuova / modifica)
+BookingController ..> AvailabilityController : apre
+AvailabilityController ..l.> BookingFormController : prefill
+ClassroomController ..> ClassroomFormController : apre
+ClassroomFormController ..> ValidationException : «throws»
+LecturerController ..> LecturerFormController : apre
+
+BookingFormController *-- "1" TimeRangePicker
+
+ClassroomFormController ..> ValidationException : «catch»
+LecturerFormController ..> ValidationException : «catch»
+BookingFormController ..> ValidationException : «catch»
+AvailabilityController ..> ValidationException : «catch»
+
+ViewLoader -[hidden]r- Dialogs
+Dialogs -[hidden]r- Icon
+Dialogs .r.> SeriesChoice
+
+@enduml

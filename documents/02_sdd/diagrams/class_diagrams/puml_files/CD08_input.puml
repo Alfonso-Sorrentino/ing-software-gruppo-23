@@ -1,0 +1,97 @@
+@startuml CD08_input
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+
+skinparam linetype ortho
+skinparam nodesep 100
+skinparam ranksep 100
+
+hide circle
+set separator none
+
+skinparam classAttributeIconSize 0
+
+skinparam class {
+  BackgroundColor #F5F7FA
+  BorderColor #4A5A6A
+  HeaderBackgroundColor #EBF5FB
+  FontStyle bold
+}
+
+skinparam package {
+  BackgroundColor transparent
+  BorderColor #181818
+  FontStyle bold
+}
+
+package "it.unisa.diem.softeng.group23.controller"
+{
+  class ClassroomFormController
+  class LecturerFormController
+  class BookingFormController
+}
+
+package "it.unisa.diem.softeng.group23.input"
+{
+  class ClassroomInput <<value object>> {
+    - code : String {readOnly}
+    - name : String {readOnly}
+    - building : String {readOnly}
+    - floor : String {readOnly}
+    - capacity : String {readOnly}
+    + ClassroomInput(code : String, name : String, building : String, floor : String, capacity : String)
+    + getCode() : String
+    + getName() : String
+    + getBuilding() : String
+    + getFloor() : String
+    + getCapacity() : String
+  }
+
+  class LecturerInput <<value object>> {
+    - email : String {readOnly}
+    - firstName : String {readOnly}
+    - lastName : String {readOnly}
+    + LecturerInput(email : String, firstName : String, lastName : String)
+    + getEmail() : String
+    + getFirstName() : String
+    + getLastName() : String
+  }
+  
+  class BookingRequest <<value object>> {
+    - classroomId : String {readOnly}
+    - lecturerId : String {readOnly}
+    - type : ActivityType {readOnly}
+    - title : String {readOnly}
+    - date : LocalDate {readOnly}
+    - startTime : LocalTime {readOnly}
+    - endTime : LocalTime {readOnly}
+    - seriesEnd : LocalDate [0..1] {readOnly}
+    + BookingRequest(classroomId : String, lecturerId : String, type : ActivityType, title : String, date : LocalDate, startTime : LocalTime, endTime : LocalTime)
+    + BookingRequest(classroomId : String, lecturerId : String, type : ActivityType, title : String, date : LocalDate, startTime : LocalTime, endTime : LocalTime, seriesEnd : LocalDate)
+    + getClassroomId() : String
+    + getLecturerId() : String
+    + getType() : ActivityType
+    + getTitle() : String
+    + getDate() : LocalDate
+    + getStartTime() : LocalTime
+    + getEndTime() : LocalTime
+    + getSeriesEnd() : LocalDate
+    + isRecurring() : boolean
+  }
+}
+
+package "it.unisa.diem.softeng.group23.model"
+{
+  enum ActivityType
+}
+
+ClassroomFormController ..> ClassroomInput : «create»
+LecturerFormController ..> LecturerInput : «create»
+BookingFormController ..> BookingRequest : «create»
+BookingRequest --> "1" ActivityType : type
+
+@enduml

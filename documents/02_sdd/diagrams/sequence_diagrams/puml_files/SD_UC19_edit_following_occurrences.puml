@@ -1,0 +1,74 @@
+actor "Operatore" as Op
+participant ":MainController" as MC
+participant ":BookingController" as BC
+participant ":BookingFormController" as FC
+participant "Dialogs" as DL
+participant ":BookingService" as BS
+participant ":BookingValidator" as BV
+participant ":RecurrenceGenerator" as RG
+participant ":ConflictChecker" as CK
+participant ":ArchiveStore" as ST
+participant ":JsonArchiveRepository" as RP
+
+Op -> BC : sceglie "Anche le successive" (da UC-18)
+BC -> FC : ViewLoader.openModal("BookingFormView.fxml", window(), c -> c.setBooking(booking, THIS_AND_FOLLOWING))
+FC -> FC : setBooking(booking, THIS_AND_FOLLOWING): ricorrenza attiva e bloccata
+FC -> BS : getAll()
+BS --> FC : prenotazioni
+FC -> FC : lastOccurrenceDate(): data di termine = ultima occorrenza della serie
+Op -> FC : modifica i campi e conferma
+FC -> FC : onConfirm()
+FC -> FC : clearErrors()
+FC -> FC : buildRequest()
+alt data di termine non scelta
+  FC -> FC : ValidationException(SERIES_END)
+  FC -> FC : showErrors(e)
+else richiesta costruita
+  FC -> BS : countFollowing(id)
+  BS --> FC : occorrenze sostituite (n)
+  FC -> BS : previewFollowing(id, request)
+  BS -> BS : controlla che non sia già iniziata
+  BS -> BS : buildFollowing(selected, request)
+  BS -> BV : validate(request)
+  alt vincoli §4.3 violati, data di termine non valida\no nuova data non successiva all'ultima occorrenza invariata
+    BS --> FC : ValidationException(errors)
+    FC -> FC : showErrors(e)
+  else richiesta valida
+    BS -> RG : generate(request, seriesId)
+    RG --> BS : nuove occorrenze
+    BS --> FC : nuove occorrenze (m)
+    FC -> DL : confirm(window(), "Verranno sostituite n occorrenze con m nuove occorrenze...")
+    DL --> FC : true / false
+    alt l'operatore annulla
+      FC -> FC : il modulo resta aperto, nessuna modifica
+    else l'operatore conferma
+      FC -> BS : updateFollowing(id, request)
+      BS -> BS : buildFollowing(selected, request): rivalida e rigenera
+      BS -> BS : replacedIds = id di following(selected)
+      loop per ogni nuova occorrenza, fino al primo conflitto
+        BS -> CK : check(occorrenza, prenotazioni, replacedIds, now)
+      end
+      alt conflitto rilevato
+        CK --> BS : ConflictException(kind, existing)
+        BS --> FC : ConflictException
+        FC -> FC : showConflict(e): nessuna modifica applicata
+      else nessun conflitto
+        BS -> ST : commit(archive -> rimuove replacedIds e aggiunge le nuove occorrenze)
+        ST -> RP : save(archive)
+        alt salvataggio fallito
+          RP --> ST : PersistenceException
+          ST -> ST : ripristina lo snapshot
+          ST --> BS : PersistenceException
+          BS --> FC : PersistenceException
+          FC -> FC : Dialogs.error(window(), e.getMessage())
+        else salvataggio riuscito
+          ST -> MC : archiveChanged(savedAt)
+          MC -> MC : refreshTabs()
+          MC -> BC : refresh()
+          BS --> FC : occorrenze aggiornate
+          FC -> FC : onCancel(): chiude la finestra
+        end
+      end
+    end
+  end
+end

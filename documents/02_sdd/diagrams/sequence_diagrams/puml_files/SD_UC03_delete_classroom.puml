@@ -1,0 +1,36 @@
+actor "Operatore" as Op
+participant ":MainController" as MC
+participant ":ClassroomController" as CC
+participant "Dialogs" as DL
+participant ":ClassroomService" as CS
+participant ":ArchiveStore" as ST
+participant ":JsonArchiveRepository" as RP
+
+Op -> CC : seleziona un'aula e preme Elimina (o Canc)
+CC -> CC : onDelete()
+CC -> CS : countActiveBookings(id)
+CS --> CC : n
+alt n > 0
+  CC -> DL : error(window(), "L'aula ... ha n prenotazioni attive e non può essere eliminata.")
+else n = 0
+  CC -> DL : confirmDeletion(window(), "Eliminare l'aula ...? Verranno eliminate anche le sue prenotazioni concluse.")
+  DL --> CC : true / false
+  opt operatore conferma
+    CC -> CS : delete(id)
+    CS -> CS : countActiveBookings(id)
+    note right : se n > 0 lancia ReferentialIntegrityException
+    CS -> ST : commit(archive -> rimuove l'aula e le sue prenotazioni)
+    ST -> RP : save(archive)
+    alt salvataggio fallito
+      RP --> ST : PersistenceException
+      ST -> ST : ripristina lo snapshot
+      ST --> CS : PersistenceException
+      CS --> CC : PersistenceException
+      CC -> DL : error(window(), e.getMessage())
+    else salvataggio riuscito
+      ST -> MC : archiveChanged(savedAt)
+      MC -> MC : refreshTabs()
+      MC -> CC : refresh()
+    end
+  end
+end

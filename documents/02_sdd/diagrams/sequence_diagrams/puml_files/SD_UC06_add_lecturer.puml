@@ -1,0 +1,52 @@
+actor "Operatore" as Op
+participant ":MainController" as MC
+participant ":LecturerController" as LC
+participant ":LecturerFormController" as FC
+participant ":LecturerService" as LS
+participant ":LecturerValidator" as LV
+participant ":ArchiveStore" as ST
+participant ":JsonArchiveRepository" as RP
+
+Op -> LC : preme "Nuovo docente"
+LC -> LC : onNew()
+LC -> FC : ViewLoader.openModal("LecturerFormView.fxml", window(), c -> { })
+alt l'operatore annulla
+  Op -> FC : preme Annulla
+  FC -> FC : onCancel(): chiude senza modifiche
+else l'operatore conferma
+  Op -> FC : compila e-mail, nome e cognome e preme Salva
+  FC -> FC : onSave()
+  FC -> FC : clearErrors()
+  FC -> FC : new LecturerInput(email, firstName, lastName)
+  FC -> LS : add(input)
+  LS -> LV : validate(input)
+  alt vincoli §4.2 violati
+    LV --> LS : ValidationException(errors)
+    LS --> FC : ValidationException(errors)
+    FC -> FC : showErrors(e)
+  else dati validi
+    LV --> LS : input normalizzato
+    LS -> LS : isEmailInUse(email, null)
+    alt e-mail già registrata
+      LS --> FC : ValidationException(EMAIL)
+      FC -> FC : showErrors(e)
+    else e-mail libera
+      LS -> LS : new Lecturer(UUID, email, firstName, lastName)
+      LS -> ST : commit(archive -> archive.getLecturers().add(lecturer))
+      ST -> RP : save(archive)
+      alt salvataggio fallito
+        RP --> ST : PersistenceException
+        ST -> ST : ripristina lo snapshot
+        ST --> LS : PersistenceException
+        LS --> FC : PersistenceException
+        FC -> FC : Dialogs.error(window(), e.getMessage())
+      else salvataggio riuscito
+        ST -> MC : archiveChanged(savedAt)
+        MC -> MC : refreshTabs()
+        MC -> LC : refresh()
+        LS --> FC : lecturer
+        FC -> FC : onCancel(): chiude la finestra
+      end
+    end
+  end
+end

@@ -1,0 +1,35 @@
+start
+:commit(change) invocato da un servizio;
+:Copia dello stato corrente dell'archivio (snapshot);
+:Applicazione della modifica all'archivio in memoria;
+:Creazione della cartella data/ se non esiste;
+if (Cartella disponibile?) then (no)
+  :Tentativo di eliminare data/archive.json.tmp\n(eventuali errori ignorati);
+  :PersistenceException dal repository;
+  :Ripristino dello snapshot in memoria;
+  :PersistenceException al servizio chiamante;
+  stop
+else (sì)
+endif
+:Scrittura dell'archivio in formato JSON\nsul file temporaneo data/archive.json.tmp;
+if (Scrittura riuscita?) then (no)
+  :Tentativo di eliminare il file temporaneo\n(eventuali errori ignorati);
+  :PersistenceException dal repository;
+  :Ripristino dello snapshot in memoria;
+  :PersistenceException al servizio chiamante;
+  stop
+else (sì)
+endif
+:Sostituzione di data/archive.json con il file temporaneo\n(Files.move con REPLACE_EXISTING e ATOMIC_MOVE);
+if (Sostituzione riuscita?) then (no)
+  :Tentativo di eliminare il file temporaneo\n(eventuali errori ignorati);
+  :PersistenceException dal repository;
+  :Ripristino dello snapshot in memoria;
+  :PersistenceException al servizio chiamante;
+  stop
+else (sì)
+endif
+:Aggiornamento dell'ora dell'ultimo salvataggio\n(lastSave = now);
+:Notifica ai listener: archiveChanged(lastSave);
+:MainController aggiorna l'ora del salvataggio,\ni contatori e tutte le schede;
+stop

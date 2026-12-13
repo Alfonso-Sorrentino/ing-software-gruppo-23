@@ -1,0 +1,81 @@
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+skinparam sequence {
+  ParticipantBackgroundColor #F5F7FA
+  ParticipantBorderColor #4A5A6A
+  ActorBackgroundColor #F1F1F1
+  ActorBorderColor #181818
+  LifeLineBorderColor #4A5A6A
+  GroupBorderColor #4A5A6A
+  GroupHeaderFontStyle bold
+}
+
+actor "Operatore" as Op
+participant ":App" as AP
+participant ":JsonArchiveRepository" as RP
+participant ":ArchiveStore" as ST
+participant ":AppContext" as CX
+participant "ViewLoader" as VL
+participant ":MainController" as MC
+
+Op -> AP : avvia l'applicazione
+AP -> AP : start(stage)
+AP -> AP : clock = Clock.systemDefaultZone()
+AP -> RP ** : «create» new JsonArchiveRepository(ARCHIVE_PATH)
+note right of RP : ARCHIVE_PATH = data/archive.json
+
+group loadArchive(repository)
+  AP -> RP : load()
+  alt il file non esiste
+    RP --> AP : new Archive() (archivio vuoto)
+  else file leggibile e coerente
+    RP -> RP : gson.fromJson(Files.readString(path))\ncontrollo di coerenza delle liste
+    RP --> AP : archive
+  else file illeggibile o incoerente
+    RP -> RP : backupCorruptedFile():\ncopia archive.json.backup-gg-MM-aaaa_HH-mm-ss
+    RP --> AP : PersistenceException
+    AP -> AP : Dialogs.error(null, messaggio +\n"L'applicazione parte con un archivio vuoto.")
+    AP -> AP : archive = new Archive()
+  end
+end
+
+AP -> ST ** : «create» new ArchiveStore(archive, repository, clock)
+AP -> AP : «create» ClassroomService, LecturerService e BookingService\ncon i rispettivi validatori, ConflictChecker,\nRecurrenceGenerator e lo stesso clock
+AP -> RP : getLocation()
+RP --> AP : data/archive.json
+AP -> CX ** : «create» new AppContext(store, servizi, repository.getLocation(), clock)
+AP -> AP : Thread.currentThread().setUncaughtExceptionHandler(...):\nstampa l'errore e mostra Dialogs.error(stage, UNEXPECTED_ERROR)
+
+AP -> VL : load("MainView.fxml", context)
+VL -> VL : FXMLLoader con controller factory\ncontext.createController(type)
+VL -> CX : createController(MainController.class)
+CX -> MC ** : «create» new MainController(store, servizi, archiveLocation)
+CX --> VL : mainController
+VL -> CX : createController(...) per le schede incluse\n(Calendario, Prenotazioni, Aule, Docenti)
+CX --> VL : controller delle schede
+note right of VL
+  ogni scheda inclusa con fx:include
+  esegue initialize() e refresh()
+  e mostra i dati dell'archivio
+end note
+
+VL -> MC : initialize()
+MC -> MC : associa ogni pulsante di navigazione al proprio pannello
+MC -> MC : showTab(scheda selezionata): Calendario
+MC -> MC : startStatusPulse()
+MC -> ST : getLastSave()
+ST --> MC : null (nessun salvataggio nella sessione)
+MC -> MC : showSaveStatus(null): "Archivio non ancora modificato"
+MC -> MC : mostra il percorso dell'archivio
+MC -> MC : updateCounts()
+MC -> ST : addListener(this)
+VL --> AP : loader con la vista caricata
+
+AP -> VL : applyStyle(root)
+AP -> AP : stage.setTitle(APP_TITLE)\nstage.setScene(new Scene(root))\nstage.show()
+AP --> Op : finestra principale con il Calendario

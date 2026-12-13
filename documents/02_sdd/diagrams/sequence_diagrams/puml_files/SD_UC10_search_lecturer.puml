@@ -1,0 +1,47 @@
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+skinparam sequence {
+  ParticipantBackgroundColor #F5F7FA
+  ParticipantBorderColor #4A5A6A
+  ActorBackgroundColor #F1F1F1
+  ActorBorderColor #181818
+  LifeLineBorderColor #4A5A6A
+  GroupBorderColor #4A5A6A
+  GroupHeaderFontStyle bold
+}
+
+actor "Operatore" as Op
+participant ":LecturerController" as LC
+participant ":LecturerService" as LS
+participant ":ArchiveStore" as ST
+
+Op -> LC : digita cognome o e-mail
+LC -> LC : refresh() (listener sul campo di ricerca)
+LC -> LS : search(text)
+LS -> ST : getArchive()
+ST --> LS : archive
+LS -> LS : corrispondenza parziale su cognome o e-mail,\nignorando le maiuscole; ordina per cognome e nome
+LS --> LC : docenti trovati
+alt nessun risultato
+  LC -> LC : placeholder "Nessun docente corrisponde alla ricerca"
+else risultati presenti
+  LC -> LC : mostra i docenti trovati
+end
+LC -> LC : aggiorna countLabel
+opt l'operatore svuota la ricerca
+  Op -> LC : preme Pulisci
+  LC -> LC : onClearSearch(): svuota il campo
+  LC -> LC : refresh()
+  LC -> LS : search("")
+  LS --> LC : tutti i docenti (UC-09)
+  alt nessun docente registrato
+    LC -> LC : placeholder "Nessun docente registrato"
+  else almeno un docente
+    LC -> LC : mostra tutti i docenti
+  end
+end

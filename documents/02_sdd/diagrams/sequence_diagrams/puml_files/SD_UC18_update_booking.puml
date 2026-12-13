@@ -1,0 +1,66 @@
+actor "Operatore" as Op
+participant ":MainController" as MC
+participant ":BookingController" as BC
+participant "Dialogs" as DL
+participant ":BookingFormController" as FC
+participant ":BookingService" as BS
+participant ":BookingValidator" as BV
+participant ":ConflictChecker" as CK
+participant ":ArchiveStore" as ST
+participant ":JsonArchiveRepository" as RP
+
+Op -> BC : seleziona una prenotazione e preme Modifica (o doppio clic)
+BC -> BC : onEdit()
+alt booking.hasStarted(now)
+  BC -> DL : error(window(), "Prenotazione già iniziata: modifica non consentita")
+else prenotazione modificabile
+  opt la prenotazione appartiene a una serie
+    BC -> DL : chooseSeriesScope(window(), "modifica")
+    DL --> BC : scelta
+    note right : CANCEL: nessuna modifica\nTHIS_AND_FOLLOWING: prosegue in UC-19
+  end
+  BC -> FC : ViewLoader.openModal("BookingFormView.fxml", window(), c -> c.setBooking(booking, ONLY_THIS))
+  FC -> FC : setBooking(booking, ONLY_THIS): precompila i campi, ricorrenza disattivata
+  Op -> FC : modifica i campi e conferma
+  FC -> FC : onConfirm()
+  FC -> FC : clearErrors()
+  FC -> FC : buildRequest()
+  FC -> BS : update(id, request)
+  BS -> ST : getArchive().findBooking(id)
+  BS -> BV : validate(request)
+  alt vincoli §4.3 violati
+    BV --> BS : ValidationException(errors)
+    BS --> FC : ValidationException(errors)
+    FC -> FC : showErrors(e)
+  else richiesta valida
+    BV --> BS : request normalizzata
+    BS -> BS : new Booking(id, ..., booking.getSeriesId())
+    alt la prenotazione è già iniziata
+      BS --> FC : BookingStartedException
+      FC -> FC : Dialogs.error(window(), e.getMessage())
+    else non iniziata
+      BS -> CK : check(prenotazione, prenotazioni, Set.of(id), now)
+      alt aula o docente occupati
+        CK --> BS : ConflictException(kind, existing)
+        BS --> FC : ConflictException
+        FC -> FC : showConflict(e): nessuna modifica applicata
+      else nessun conflitto
+        BS -> ST : commit(archive -> sostituisce la prenotazione con lo stesso id)
+        ST -> RP : save(archive)
+        alt salvataggio fallito
+          RP --> ST : PersistenceException
+          ST -> ST : ripristina lo snapshot
+          ST --> BS : PersistenceException
+          BS --> FC : PersistenceException
+          FC -> FC : Dialogs.error(window(), e.getMessage())
+        else salvataggio riuscito
+          ST -> MC : archiveChanged(savedAt)
+          MC -> MC : refreshTabs()
+          MC -> BC : refresh()
+          BS --> FC : prenotazione aggiornata
+          FC -> FC : onCancel(): chiude la finestra
+        end
+      end
+    end
+  end
+end

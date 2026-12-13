@@ -1,0 +1,40 @@
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+skinparam sequence {
+  ParticipantBackgroundColor #F5F7FA
+  ParticipantBorderColor #4A5A6A
+  ActorBackgroundColor #F1F1F1
+  ActorBorderColor #181818
+  LifeLineBorderColor #4A5A6A
+  GroupBorderColor #4A5A6A
+  GroupHeaderFontStyle bold
+}
+
+actor "Operatore" as Op
+participant ":MainController" as MC
+participant ":ClassroomController" as CC
+participant ":ClassroomService" as CS
+participant ":ArchiveStore" as ST
+
+group refresh(): in initialize() e dopo ogni archiveChanged
+  CC -> CC : refresh(): nessun filtro attivo
+  CC -> CS : getAll()
+  CS -> ST : getArchive()
+  ST --> CS : archive
+  CS -> CS : copia la lista e la ordina per codice
+  CS --> CC : aule
+  alt nessuna aula registrata
+    CC -> CC : placeholder "Nessuna aula registrata"
+  else almeno un'aula
+    CC -> CC : mostra codice, nome, edificio, piano e capienza
+  end
+  CC -> CC : aggiorna countLabel
+end
+
+Op -> MC : preme "Aule" nella barra di navigazione
+MC -> MC : showTab(navClassrooms): rende visibile la scheda

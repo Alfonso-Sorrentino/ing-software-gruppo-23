@@ -1,0 +1,37 @@
+actor "Operatore" as Op
+participant ":MainController" as MC
+participant ":LecturerController" as LC
+participant "Dialogs" as DL
+participant ":LecturerService" as LS
+participant ":ArchiveStore" as ST
+participant ":JsonArchiveRepository" as RP
+
+Op -> LC : seleziona un docente e preme Elimina (o Canc)
+LC -> LC : onDelete()
+LC -> LS : countActiveBookings(id)
+LS --> LC : n
+alt n > 0
+  LC -> DL : error(window(), "Il docente ... ha n prenotazioni attive e non può essere eliminato.")
+else n = 0
+  LC -> DL : confirmDeletion(window(), "Eliminare il docente ...?")
+  DL --> LC : true / false
+  opt operatore conferma
+    LC -> LS : delete(id)
+    LS -> ST : getArchive().findLecturer(id)
+    LS -> LS : countActiveBookings(id)
+    note right : se n > 0 lancia ReferentialIntegrityException
+    LS -> ST : commit(archive -> rimuove il docente e le sue prenotazioni)
+    ST -> RP : save(archive)
+    alt salvataggio fallito
+      RP --> ST : PersistenceException
+      ST -> ST : ripristina lo snapshot
+      ST --> LS : PersistenceException
+      LS --> LC : PersistenceException
+      LC -> DL : error(window(), e.getMessage())
+    else salvataggio riuscito
+      ST -> MC : archiveChanged(savedAt)
+      MC -> MC : refreshTabs()
+      MC -> LC : refresh()
+    end
+  end
+end

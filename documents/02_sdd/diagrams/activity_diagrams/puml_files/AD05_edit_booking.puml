@@ -1,0 +1,94 @@
+start
+:Selezione della prenotazione e pressione\ndi Modifica (o doppio clic sulla riga);
+if (Riga selezionata?) then (no)
+  :Nessuna azione;
+  stop
+else (sì)
+endif
+if (Prenotazione già iniziata o conclusa?) then (sì)
+  :Dialogs.error: "Prenotazione già iniziata:\nmodifica non consentita";
+  stop
+else (no)
+endif
+if (Appartiene a una serie?) then (sì)
+  :Scelta dell'ambito (Dialogs.chooseSeriesScope);
+  switch (Scelta?)
+  case (Annulla)
+    :Nessuna modifica all'archivio;
+    stop
+  case (Solo questa)
+    :Apertura del modulo con i dati attuali,\nricorrenza disattivata e bloccata;
+  case (Anche le successive)
+    :Apertura del modulo con i dati attuali,\nricorrenza attiva e bloccata,\ndata di termine = ultima occorrenza della serie;
+  endswitch
+else (no)
+  :Apertura del modulo con i dati attuali,\nricorrenza disattivata e bloccata;
+endif
+repeat
+  :Modifica dei campi;
+  if (L'operatore preme Annulla?) then (sì)
+    :Chiusura del modulo senza modifiche;
+    stop
+  else (conferma)
+  endif
+  :Cancellazione dei messaggi di errore precedenti;
+  if (Ricorrenza attiva senza data di termine?) then (sì)
+    :Errore sul campo data di termine;
+  elseif (Modifica di questa e delle successive?) then (sì)
+    :Conteggio delle occorrenze da sostituire (n):\nla selezionata e le successive non iniziate;
+    if (Occorrenza selezionata già iniziata?) then (sì)
+      :Dialogs.error (BookingStartedException);
+    else (no)
+      :Validazione della richiesta (§4.3);
+      if (Dati conformi?) then (no)
+        :Errori mostrati sotto i campi corrispondenti;
+      elseif (Nuova data successiva all'ultima\noccorrenza non modificata?) then (no)
+        :Errore sul campo data: "La nuova data deve essere\nsuccessiva all'ultima occorrenza non modificata";
+      else (sì)
+        :Generazione delle nuove occorrenze (m) ogni 7 giorni\nfino alla data di termine, stessa serie;
+        :Riepilogo: "Verranno sostituite n occorrenze\ncon m nuove occorrenze";
+        if (Confermata?) then (no)
+          :Il modulo resta aperto con i dati inseriti;
+        else (sì)
+          :Nuova validazione e generazione delle occorrenze;
+          :Verifica di ogni nuova occorrenza contro le prenotazioni\nnon concluse, escludendo quelle da sostituire;
+          if (Conflitto rilevato?) then (sì)
+            :Dialogs.error con i dati della prima prenotazione\nin conflitto: "Nessuna modifica è stata applicata";
+          else (no)
+            :Rimozione delle occorrenze sostituite e aggiunta\ndelle nuove con salvataggio atomico (AD04);
+            if (Salvataggio riuscito?) then (no)
+              :Archivio ripristinato in memoria;
+              :Dialogs.error con il messaggio della PersistenceException;
+            else (sì)
+            endif
+          endif
+        endif
+      endif
+    endif
+  else (solo questa o prenotazione singola)
+    :Validazione della richiesta (§4.3);
+    if (Dati conformi?) then (no)
+      :Errori mostrati sotto i campi corrispondenti;
+    else (sì)
+      :Creazione della prenotazione aggiornata\ncon stesso identificativo e stessa serie;
+      if (Prenotazione già iniziata?) then (sì)
+        :Dialogs.error (BookingStartedException);
+      else (no)
+        :Verifica contro le prenotazioni non concluse,\nescludendo la prenotazione stessa;
+        if (Conflitto rilevato?) then (sì)
+          :Dialogs.error con i dati della prenotazione\nin conflitto: "Nessuna modifica è stata applicata";
+        else (no)
+          :Sostituzione della prenotazione\ncon salvataggio atomico (AD04);
+          if (Salvataggio riuscito?) then (no)
+            :Archivio ripristinato in memoria;
+            :Dialogs.error con il messaggio della PersistenceException;
+          else (sì)
+          endif
+        endif
+      endif
+    endif
+  endif
+repeat while (Modifica registrata?) is (no) not (sì)
+:Chiusura del modulo;
+:Aggiornamento di stato del salvataggio, contatori\ne di tutte le schede (archiveChanged);
+stop

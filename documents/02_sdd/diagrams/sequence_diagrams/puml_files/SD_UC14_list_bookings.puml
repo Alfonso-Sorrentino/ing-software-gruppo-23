@@ -1,0 +1,43 @@
+actor "Operatore" as Op
+participant ":MainController" as MC
+participant ":BookingController" as BC
+participant ":ClassroomService" as CS
+participant ":LecturerService" as LS
+participant ":BookingService" as BS
+
+group refresh(): in initialize(), dopo ogni archiveChanged e a ogni cambio di filtro
+  BC -> CS : getAll()
+  CS --> BC : aule
+  BC -> LS : getAll()
+  LS --> BC : docenti
+  BC -> BC : classroomsById, lecturersById;\nvoci dei filtri con in cima "Tutte le aule" / "Tutti i docenti";\nmantiene la scelta corrente se esiste ancora
+  BC -> BC : classroomId, lecturerId (null = nessun filtro)
+  BC -> BS : filter(classroomId, lecturerId)
+  BS --> BC : prenotazioni corrispondenti, ordinate per data e ora di inizio
+  alt nessuna prenotazione e almeno un filtro attivo
+    BC -> BC : placeholder "Nessuna prenotazione corrisponde ai filtri"
+  else nessuna prenotazione e nessun filtro
+    BC -> BC : placeholder "Nessuna prenotazione registrata"
+  else prenotazioni presenti
+    BC -> BC : mostra data, orario, aula, docente, tipo, titolo e serie;\nle prenotazioni concluse in grigio
+  end
+  BC -> BC : aggiorna countLabel
+end
+
+Op -> MC : preme "Prenotazioni" nella barra di navigazione
+MC -> MC : showTab(navBookings): rende visibile la scheda
+
+opt l'operatore sceglie un'aula e/o un docente
+  Op -> BC : seleziona l'aula o il docente nei filtri
+  BC -> BC : listener sul filtro: refresh()
+  BC -> BS : filter(classroomId, lecturerId)
+  note right : i filtri si combinano: con entrambi impostati,\nprenotazioni dell'aula tenute dal docente
+  BS --> BC : prenotazioni filtrate
+end
+opt l'operatore rimuove i filtri
+  Op -> BC : preme Rimuovi filtro
+  BC -> BC : onRemoveFilter(): imposta entrambi i filtri a null
+  BC -> BC : refresh()
+  BC -> BS : filter(null, null)
+  BS --> BC : elenco completo
+end

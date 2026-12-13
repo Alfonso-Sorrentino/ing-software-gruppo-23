@@ -1,0 +1,71 @@
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+skinparam sequence {
+  ParticipantBackgroundColor #F5F7FA
+  ParticipantBorderColor #4A5A6A
+  ActorBackgroundColor #F1F1F1
+  ActorBorderColor #181818
+  LifeLineBorderColor #4A5A6A
+  GroupBorderColor #4A5A6A
+  GroupHeaderFontStyle bold
+}
+
+actor "Operatore" as Op
+participant ":MainController" as MC
+participant ":ClassroomController" as CC
+participant ":ClassroomFormController" as FC
+participant ":ClassroomService" as CS
+participant ":ClassroomValidator" as CV
+participant ":ArchiveStore" as ST
+participant ":JsonArchiveRepository" as RP
+
+Op -> CC : preme "Nuova aula"
+CC -> CC : onNew()
+CC -> FC : ViewLoader.openModal("ClassroomFormView.fxml", window(), c -> { })
+Op -> FC : compila i campi e preme Salva
+FC -> FC : onSave()
+FC -> FC : clearErrors()
+FC -> FC : new ClassroomInput(code, name, building, floor, capacity)
+FC -> CS : add(input)
+CS -> CV : validate(input)
+
+alt vincoli §4.1 violati (campi vuoti, formato, piano o capienza non numerici o fuori intervallo)
+  CV --> CS : ValidationException(errors)
+  CS --> FC : ValidationException(errors)
+  FC -> FC : showErrors(e)
+else dati validi
+  CV --> CS : input normalizzato
+  CS -> CS : isCodeInUse(code, null)
+
+  alt codice già in uso
+    CS --> FC : ValidationException(CODE)
+    FC -> FC : showErrors(e)
+  else codice libero
+    CS -> CS : new Classroom(UUID, code, name, building, floor, capacity)
+    CS -> ST : commit(archive -> archive.getClassrooms().add(classroom))
+    ST -> ST : snapshot = archive.copy()
+    ST -> ST : change.accept(archive)
+    ST -> RP : save(archive)
+
+    alt salvataggio fallito
+      RP --> ST : PersistenceException
+      ST -> ST : archive = snapshot
+      ST --> CS : PersistenceException
+      CS --> FC : PersistenceException
+      FC -> FC : Dialogs.error(window(), e.getMessage())
+    else salvataggio riuscito
+      RP --> ST
+      ST -> MC : archiveChanged(savedAt)
+      MC -> MC : refreshTabs()
+      MC -> CC : refresh()
+      ST --> CS
+      CS --> FC : classroom
+      FC -> FC : onCancel(): chiude la finestra
+    end
+  end
+end

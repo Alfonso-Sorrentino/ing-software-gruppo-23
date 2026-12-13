@@ -1,0 +1,51 @@
+actor "Operatore" as Op
+participant ":BookingController" as BC
+participant ":AvailabilityController" as AC
+participant ":LecturerService" as LS
+participant ":BookingService" as BS
+participant ":BookingValidator" as BV
+participant ":ConflictChecker" as CK
+participant ":ArchiveStore" as ST
+participant ":BookingFormController" as FC
+
+Op -> BC : preme "Cerca aule disponibili"
+BC -> BC : onFindAvailable()
+BC -> AC : ViewLoader.openModal("AvailabilityView.fxml", window(), c -> { })
+Op -> AC : sceglie data, ora di inizio, ora di fine e preme Cerca
+AC -> AC : onSearch(): clearErrors(), svuota la tabella
+alt data o orari non scelti
+  AC -> AC : ValidationException(DATE / START_TIME / END_TIME)
+  AC -> AC : showErrors(e)
+else campi compilati
+  AC -> BS : findAvailableClassrooms(date, start, end)
+  BS -> BV : validateSlot(date, start, end)
+  alt fascia oraria non valida
+    BV --> BS : ValidationException(errors)
+    BS --> AC : ValidationException(errors)
+    AC -> AC : showErrors(e)
+    note right : gli errori senza etichetta\nsono mostrati con Dialogs.error
+  else fascia valida
+    BS -> ST : getArchive()
+    ST --> BS : aule e prenotazioni
+    loop per ogni aula registrata
+      BS -> CK : isFree(classroomId, date, start, end, prenotazioni, now)
+      CK --> BS : true / false
+    end
+    BS --> AC : aule libere ordinate per codice
+    AC -> AC : popola la tabella;\nplaceholder "Nessuna aula libera nella fascia indicata"
+  end
+end
+opt l'operatore prenota un'aula
+  Op -> AC : seleziona un'aula e preme Prenota
+  AC -> AC : onBook()
+  AC -> LS : getAll()
+  LS --> AC : docenti
+  alt nessun docente registrato
+    AC -> AC : Dialogs.error(window(), "Nessun docente registrato: ...")
+  else almeno un docente
+    AC -> FC : ViewLoader.openModal("BookingFormView.fxml", window(), f -> f.prefill(classroom, date, start, end))
+    FC -> FC : prefill(classroom, date, start, end)
+    note right of FC : prosegue come UC-12 / UC-13
+    AC -> AC : onSearch(): aggiorna i risultati alla chiusura del modulo
+  end
+end

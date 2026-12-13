@@ -1,0 +1,50 @@
+start
+:Pressione di "Nuova prenotazione" (onNew)\noppure di "Prenota" nella ricerca aule libere (onBook, UC-11);
+if (Almeno un docente registrato?) then (no)
+  :Dialogs.error: "Nessun docente registrato:\ninserire almeno un docente prima di prenotare un'aula";
+  stop
+else (sì)
+endif
+:Apertura del modulo con aule e docenti nelle liste\n(da UC-11 precompilato con aula, data e orario);
+repeat
+  :Compilazione o correzione dei campi\n(attivazione facoltativa della ricorrenza settimanale);
+  if (L'operatore preme Annulla?) then (sì)
+    :Chiusura del modulo senza modifiche;
+    stop
+  else (conferma)
+  endif
+  :Cancellazione dei messaggi di errore precedenti;
+  if (Ricorrenza attiva senza data di termine?) then (sì)
+    :Errore sul campo data di termine;
+  else (no)
+    :Validazione della richiesta: aula, docente, tipo,\ndenominazione (spazi rimossi, max 100 caratteri),\ndata e fascia oraria (§4.3), data di termine non precedente;
+    if (Dati conformi?) then (no)
+      :Errori mostrati sotto i campi corrispondenti;
+    else (sì)
+      if (Ricorrenza settimanale?) then (sì)
+        :Nuovo identificativo di serie;
+        :Generazione delle occorrenze ogni 7 giorni\nfino alla data di termine inclusa;
+      else (no)
+        :Creazione dell'unica prenotazione\n(senza identificativo di serie);
+      endif
+      :Verifica di ogni occorrenza contro le prenotazioni\nnon concluse: prima l'aula, poi il docente;
+      if (Conflitto rilevato?) then (sì)
+        :Dialogs.error con data, orario, tipo di conflitto,\nattività, aula e docente della prenotazione esistente:\n"Nessuna prenotazione è stata registrata";
+      else (no)
+        :Aggiunta di tutte le occorrenze\ncon salvataggio atomico (AD04);
+        if (Salvataggio riuscito?) then (no)
+          :Archivio ripristinato in memoria;
+          :Dialogs.error con il messaggio della PersistenceException;
+        else (sì)
+        endif
+      endif
+    endif
+  endif
+repeat while (Prenotazione registrata?) is (no) not (sì)
+:Chiusura del modulo;
+:Aggiornamento di stato del salvataggio, contatori\ne di tutte le schede (archiveChanged);
+if (Modulo aperto dalla ricerca aule libere?) then (sì)
+  :Nuova ricerca con gli stessi criteri;
+else (no)
+endif
+stop

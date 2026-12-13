@@ -1,0 +1,59 @@
+actor "Operatore" as Op
+participant ":MainController" as MC
+participant ":BookingController" as BC
+participant ":BookingFormController" as FC
+participant ":BookingService" as BS
+participant ":BookingValidator" as BV
+participant ":RecurrenceGenerator" as RG
+participant ":ConflictChecker" as CK
+participant ":ArchiveStore" as ST
+participant ":JsonArchiveRepository" as RP
+
+ref over BC, FC : apertura del modulo come in UC-12 (onNew())
+Op -> FC : attiva "Ricorrenza settimanale"
+FC -> FC : abilita la data di termine (binding su recurringCheck)
+Op -> FC : compila i campi, sceglie la data di termine e conferma
+FC -> FC : onConfirm()
+FC -> FC : clearErrors()
+FC -> FC : buildRequest()
+alt data di termine non scelta
+  FC -> FC : ValidationException(SERIES_END)
+  FC -> FC : showErrors(e)
+else data di termine presente
+  FC -> FC : new BookingRequest(..., seriesEnd)
+  FC -> BS : addRecurring(request)
+  BS -> BV : validate(request)
+  alt vincoli §4.3 violati o data di termine non valida
+    BV --> BS : ValidationException(errors)
+    BS --> FC : ValidationException(errors)
+    FC -> FC : showErrors(e)
+  else richiesta valida
+    BV --> BS : request normalizzata
+    BS -> RG : generate(request, UUID.randomUUID())
+    RG --> BS : occorrenze settimanali con lo stesso seriesId
+    loop per ogni occorrenza, fino al primo conflitto
+      BS -> CK : check(occorrenza, prenotazioni, now)
+    end
+    alt un'occorrenza si sovrappone
+      CK --> BS : ConflictException(kind, existing)
+      BS --> FC : ConflictException
+      FC -> FC : showConflict(e): nessuna occorrenza registrata
+    else nessun conflitto
+      BS -> ST : commit(archive -> archive.getBookings().addAll(occorrenze))
+      ST -> RP : save(archive)
+      alt salvataggio fallito
+        RP --> ST : PersistenceException
+        ST -> ST : ripristina lo snapshot
+        ST --> BS : PersistenceException
+        BS --> FC : PersistenceException
+        FC -> FC : Dialogs.error(window(), e.getMessage())
+      else salvataggio riuscito
+        ST -> MC : archiveChanged(savedAt)
+        MC -> MC : refreshTabs()
+        MC -> BC : refresh()
+        BS --> FC : occorrenze create
+        FC -> FC : onCancel(): chiude la finestra
+      end
+    end
+  end
+end

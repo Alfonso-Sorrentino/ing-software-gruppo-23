@@ -1,0 +1,52 @@
+actor "Operatore" as Op
+participant ":MainController" as MC
+participant ":CalendarController" as CA
+participant ":ClassroomService" as CS
+participant ":BookingService" as BS
+
+group initialize() di CalendarController
+  CA -> CA : onToday(): data odierna o giorno lavorativo successivo
+  CA -> CA : registra i listener su vista e data;\nTimeline che chiama refresh() ogni minuto
+  CA -> CA : refresh()
+end
+
+Op -> MC : apre l'applicazione o preme "Calendario"
+MC -> MC : showTab(navCalendar): scheda predefinita
+
+group refresh()
+  CA -> CA : calcola from e to\n(Giorno: la data; Settimana: dal lunedì per 6 giorni)
+  CA -> CS : getAll()
+  CS --> CA : aule ordinate per codice
+    alt nessuna aula registrata
+    CA -> CA : riepilogo "Nessuna aula registrata a sistema";\nmessaggio "Inserire un'aula per consultarne le prenotazioni"
+  else aule presenti
+    CA -> BS : getBetween(from, to)
+    BS --> CA : prenotazioni del periodo
+    alt nessuna prenotazione nel periodo
+      CA -> CA : riepilogo "Non ci sono prenotazioni per il periodo indicato"
+    else prenotazioni presenti
+      CA -> CA : riepilogo "Prenotazioni per il periodo indicato: n"
+    end
+    alt vista Giorno
+      CA -> CA : showDay(): una riga per aula sulla linea 08:00-20:00,\narea del tempo trascorso, griglia di ore e mezz'ore,\nlinea dell'ora corrente se la data è oggi
+    else vista Settimana
+      CA -> CA : showWeek(): griglia aule × giorni, "Libera" nelle celle vuote
+    end
+  end
+end
+
+loop finché l'operatore naviga
+  alt cambia vista
+    Op -> CA : sceglie Giorno / Settimana
+  else giorno o settimana precedente / successiva
+    Op -> CA : onPrevious() / onNext()
+    CA -> CA : shiftDate(±1): salta i giorni non lavorativi
+  else torna a oggi
+    Op -> CA : onToday()
+  else sceglie una data
+    Op -> CA : seleziona la data nel calendario (giorni non lavorativi disabilitati)
+  end
+  CA -> CA : refresh() (listener su vista o data)
+  CA -> BS : getBetween(from, to)
+  BS --> CA : prenotazioni del nuovo periodo
+end

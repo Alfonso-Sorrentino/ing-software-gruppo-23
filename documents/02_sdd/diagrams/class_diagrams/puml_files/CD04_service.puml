@@ -1,0 +1,142 @@
+@startuml CD04_service
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+
+skinparam linetype ortho
+skinparam nodesep 150
+skinparam ranksep 150
+
+hide circle
+set separator none
+
+skinparam classAttributeIconSize 0
+
+skinparam class {
+  BackgroundColor #F5F7FA
+  BorderColor #4A5A6A
+  HeaderBackgroundColor #EBF5FB
+  FontStyle bold
+}
+
+skinparam package {
+  BackgroundColor transparent
+  BorderColor #181818
+  FontStyle bold
+}
+
+left to right direction
+package "it.unisa.diem.softeng.group23.service"
+{
+  class ClassroomService {
+    - store : ArchiveStore {readOnly}
+    - validator : ClassroomValidator {readOnly}
+    - clock : Clock {readOnly}
+    + ClassroomService(store : ArchiveStore, validator : ClassroomValidator, clock : Clock)
+    + getAll() : List<Classroom>
+    + search(name : String, code : String, minCapacity : Integer) : List<Classroom>
+    + add(input : ClassroomInput) : Classroom
+    + update(id : String, input : ClassroomInput) : Classroom
+    + countActiveBookings(id : String) : int
+    + delete(id : String) : void
+    - isCodeInUse(code : String, excludedId : String) : boolean
+  }
+  
+  class LecturerService {
+    - store : ArchiveStore {readOnly}
+    - validator : LecturerValidator {readOnly}
+    - clock : Clock {readOnly}
+    + LecturerService(store : ArchiveStore, validator : LecturerValidator, clock : Clock)
+    + getAll() : List<Lecturer>
+    + search(text : String) : List<Lecturer>
+    + add(input : LecturerInput) : Lecturer
+    + update(id : String, input : LecturerInput) : Lecturer
+    + countActiveBookings(id : String) : int
+    + delete(id : String) : void
+    - isEmailInUse(email : String, excludedId : String) : boolean
+  }
+  
+  class BookingService {
+    - store : ArchiveStore {readOnly}
+    - validator : BookingValidator {readOnly}
+    - checker : ConflictChecker {readOnly}
+    - generator : RecurrenceGenerator {readOnly}
+    - clock : Clock {readOnly}
+    + BookingService(store : ArchiveStore, validator : BookingValidator, checker : ConflictChecker, generator : RecurrenceGenerator, clock : Clock)
+    + getAll() : List<Booking>
+    + filter(classroomId : String, lecturerId : String) : List<Booking>
+    + findAvailableClassrooms(date : LocalDate, startTime : LocalTime, endTime : LocalTime) : List<Classroom>
+    + addSingle(request : BookingRequest) : Booking
+    + addRecurring(request : BookingRequest) : List<Booking>
+    + update(id : String, request : BookingRequest) : Booking
+    + previewFollowing(id : String, request : BookingRequest) : List<Booking>
+    + updateFollowing(id : String, request : BookingRequest) : List<Booking>
+    + delete(id : String) : void
+    + countFollowing(id : String) : int
+    + deleteFollowing(id : String) : int
+    + getBetween(from : LocalDate, to : LocalDate) : List<Booking>
+    - following(selected : Booking) : List<Booking>
+    - buildFollowing(selected : Booking, request : BookingRequest) : List <Booking>
+  }
+  
+  class ArchiveStore {
+    - archive : Archive
+    - lastSave : LocalDateTime
+    - repository : ArchiveRepository {readOnly}
+    - listeners : List<ArchiveListener> {readOnly}
+    - clock : Clock {readOnly}
+    + ArchiveStore(archive : Archive, repository : ArchiveRepository, clock : Clock)
+    + getArchive() : Archive
+    + getLastSave() : LocalDateTime
+    + commit(change : Consumer<Archive>) : void
+    + addListener(listener : ArchiveListener) : void
+  }
+  
+  interface ArchiveListener <<interface>> {
+    + archiveChanged(savedAt : LocalDateTime) : void
+  }
+  
+  class ConflictChecker {
+    + check(candidate : Booking, existing : List<Booking>, now : LocalDateTime) : void
+    + check(candidate : Booking, existing : List<Booking>, excludedIds : Set<String>, now : LocalDateTime) : void
+    + isFree(classroomId : String, date : LocalDate, startTime : LocalTime, endTime : LocalTime, existing : List<Booking>, now : LocalDateTime) : boolean
+  }
+  
+  class RecurrenceGenerator {
+    + generate(request : BookingRequest, seriesId : String) : List<Booking>
+  }
+}
+
+package "it.unisa.diem.softeng.group23.exception"
+{
+  class PersistenceException <<exception>>
+  class ValidationException <<exception>>
+  class ReferentialIntegrityException <<exception>>
+  class ConflictException <<exception>>
+  class BookingStartedException <<exception>>
+}
+
+ClassroomService -r-> "1" ArchiveStore
+ClassroomService .u.> ValidationException: «throws»
+ClassroomService .u.> PersistenceException: «throws»
+LecturerService -u-> "1" ArchiveStore
+BookingService --> "1" ArchiveStore
+ArchiveStore "1" o-- "0..*" ArchiveListener : notifica
+ArchiveStore .u.> PersistenceException : «throws»
+ClassroomService .u.> ReferentialIntegrityException : «throws»
+LecturerService .u.> ValidationException: «throws»
+LecturerService .u.> PersistenceException: «throws»
+LecturerService .d.> ReferentialIntegrityException: «throws»
+
+BookingService -l-> "1" ConflictChecker
+BookingService -d-> "1" RecurrenceGenerator
+BookingService .u.> ConflictException : «throws»
+BookingService ..> BookingStartedException : «throws»
+BookingService .u.> ValidationException : «throws» 
+BookingService .u.> PersistenceException: «throws» 
+ConflictChecker .u.> ConflictException : «throws»
+
+@enduml

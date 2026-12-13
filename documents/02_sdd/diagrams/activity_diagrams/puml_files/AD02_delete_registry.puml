@@ -1,0 +1,35 @@
+start
+:Selezione dell'aula o del docente\ne pressione di Elimina (o del tasto Canc);
+if (Riga selezionata?) then (no)
+  :Nessuna azione;
+  stop
+else (sì)
+endif
+:Conteggio delle prenotazioni attive associate\n(non ancora concluse);
+if (Prenotazioni attive presenti?) then (sì)
+  :Dialogs.error: "... ha n prenotazioni attive\ne non può essere eliminata/o";
+  stop
+else (no)
+endif
+:Richiesta di conferma (Dialogs.confirmDeletion);
+if (Confermata?) then (no)
+  :Nessuna modifica all'archivio;
+  stop
+else (sì)
+endif
+:Nuovo conteggio delle prenotazioni attive nel servizio;
+if (Prenotazioni attive presenti?) then (sì)
+  :ReferentialIntegrityException;
+  :Dialogs.error con il messaggio dell'eccezione;
+  stop
+else (no)
+endif
+:Rimozione dell'aula o del docente e di tutte\nle sue prenotazioni (rimaste solo quelle concluse)\ncon salvataggio atomico (AD04);
+if (Salvataggio riuscito?) then (no)
+  :Archivio ripristinato in memoria;
+  :Dialogs.error con il messaggio della PersistenceException;
+  stop
+else (sì)
+endif
+:Aggiornamento di stato del salvataggio, contatori\ne di tutte le schede (archiveChanged);
+stop

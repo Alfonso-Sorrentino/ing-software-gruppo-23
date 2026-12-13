@@ -1,0 +1,74 @@
+@startuml CD05_persistence
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #4A5A6A
+skinparam ArrowFontSize 12
+
+skinparam linetype ortho
+skinparam nodesep 100
+skinparam ranksep 100
+
+hide circle
+set separator none
+
+skinparam classAttributeIconSize 0
+
+skinparam class {
+  BackgroundColor #F5F7FA
+  BorderColor #4A5A6A
+  HeaderBackgroundColor #EBF5FB
+  FontStyle bold
+}
+
+skinparam package {
+  BackgroundColor transparent
+  BorderColor #181818
+  FontStyle bold
+}
+
+package "it.unisa.diem.softeng.group23.service"
+{
+  class ArchiveStore
+  interface ArchiveListener
+}
+
+package "it.unisa.diem.softeng.group23.persistence"
+{
+  interface ArchiveRepository <<interface>> {
+    + load() : Archive
+    + save(archive : Archive) : void
+    + getLocation() : Path
+  }
+
+  class JsonArchiveRepository {
+    - path : Path {readOnly}
+    - gson : Gson {readOnly}
+    + JsonArchiveRepository(path : Path)
+    + load() : Archive
+    + save(archive : Archive) : void
+    + getLocation() : Path
+    - backupCorruptedFile() : Path
+    {static} - register(builder : GsonBuilder) : GsonBuilder
+  }
+}
+
+package "it.unisa.diem.softeng.group23.exception"
+{
+  class PersistenceException <<exception>>
+}
+
+package "it.unisa.diem.softeng.group23.model"
+{
+  class Archive
+}
+
+ArchiveStore -r-> "1" ArchiveRepository
+ArchiveStore -u-> "1" Archive : stato corrente
+ArchiveStore "1" o-l- "0..*" ArchiveListener : notifica
+JsonArchiveRepository ..|> ArchiveRepository
+JsonArchiveRepository ..u.> PersistenceException : «throws»
+JsonArchiveRepository .u.> Archive : legge e scrive in JSON
+
+@enduml
