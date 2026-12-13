@@ -10,7 +10,10 @@ import it.unisa.diem.softeng.group23.input.BookingRequest;
 import it.unisa.diem.softeng.group23.exception.Field;
 import it.unisa.diem.softeng.group23.exception.ValidationException;
 
-import java.time.*;
+import java.time.Clock;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 

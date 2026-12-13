@@ -48,25 +48,25 @@ rectangle "Sistema di Prenotazione Aule Universitarie" {
 }
 
 ' --- Associazioni attore / casi d'uso ---
-Operatore -- UC01
-Operatore -- UC02
-Operatore -- UC03
-Operatore -- UC04
-Operatore -- UC05
-Operatore -- UC06
-Operatore -- UC07
-Operatore -- UC08
-Operatore -- UC09
-Operatore -- UC10
-Operatore -- UC11
-Operatore -- UC12
-Operatore -- UC13
-Operatore -- UC14
-Operatore -- UC15
-Operatore -- UC16
-Operatore -- UC17
-Operatore -- UC18
-Operatore -- UC19
+Operatore -u- UC01
+Operatore -u- UC02
+Operatore -u- UC03
+Operatore -u- UC04
+Operatore -u- UC05
+Operatore -r- UC06
+Operatore -r- UC07
+Operatore -r- UC08
+Operatore -r- UC09
+Operatore -r- UC10
+Operatore -d- UC11
+Operatore -d- UC12
+Operatore -d- UC13
+Operatore -d- UC14
+Operatore -d- UC15
+Operatore -d- UC16
+Operatore -d- UC17
+Operatore -d- UC18
+Operatore -d- UC19
 
 
 UC02 .[norank].> UC05 : <<extend>>
@@ -74,6 +74,7 @@ UC03 .[norank].> UC05 : <<extend>>
 UC07 .[norank].> UC10 : <<extend>>
 UC08 .[norank].> UC10 : <<extend>>
 UC12 .[norank].> UC11 : <<extend>>
+UC13 .[norank].> UC11 : <<extend>>
 UC16 .[norank].> UC15 : <<extend>>
 UC19 .[norank].> UC18 : <<extend>>
 

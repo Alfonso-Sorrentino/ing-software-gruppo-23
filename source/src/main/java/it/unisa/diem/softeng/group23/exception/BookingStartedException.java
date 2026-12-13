@@ -5,9 +5,8 @@
 
 package it.unisa.diem.softeng.group23.exception;
 
-import java.time.format.DateTimeFormatter;
-
 import it.unisa.diem.softeng.group23.model.Booking;
+import java.time.format.DateTimeFormatter;
 
 /**
  * @class BookingStartedException
