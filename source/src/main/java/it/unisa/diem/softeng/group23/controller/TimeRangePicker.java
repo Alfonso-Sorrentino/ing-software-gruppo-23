@@ -16,7 +16,6 @@ import java.time.format.DateTimeFormatter;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.Tooltip;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -31,13 +30,12 @@ import javafx.beans.property.SimpleObjectProperty;
  * @class TimeRangePicker
  * @brief Controllo grafico per scegliere l'ora di inizio e l'ora di fine di una prenotazione
  *
- * Mostra una griglia fissa di slot da `Constraints.SLOT_MINUTES` minuti, da `Constraints.OPENING_TIME`
- * a `Constraints.CLOSING_TIME`. Ogni pulsante riporta l'ora in cui inizia il proprio slot: la griglia
- * non cambia mai, né nel testo né nella disposizione.
- * 
- * Il primo clic sceglie il primo slot della fascia, il secondo l'ultimo: la fascia va dall'inizio del
- * primo alla fine dell'ultimo. Un secondo clic sullo stesso slot sceglie una fascia di un solo slot,
- * un clic su uno slot precedente ricomincia da quello. A fascia completa un clic ricomincia.
+ * Mostra una griglia fissa di orari, ogni `Constraints.SLOT_MINUTES` minuti, da `Constraints.OPENING_TIME`
+ * a `Constraints.CLOSING_TIME` compreso. L'orario di chiusura è valido solo come fine. La griglia non
+ * cambia mai, né nel testo né nella disposizione.
+ *
+ * Il primo clic sceglie l'ora di inizio, il secondo l'ora di fine, che deve essere successiva.
+ * Un clic su un orario precedente o uguale all'inizio ricomincia da quello. A fascia completa un clic ricomincia.
  *
  * Gli slot occupati da prenotazioni esistenti sono evidenziati come suggerimento: il controllo dei
  * conflitti resta compito di `ConflictChecker`, alla conferma.
@@ -48,7 +46,7 @@ import javafx.beans.property.SimpleObjectProperty;
  */
 public class TimeRangePicker extends VBox
 {
-    private static final int COLUMNS = 6;                                                            ///< Numero di orari per riga della griglia
+    private static final int COLUMNS = 5;                                                            ///< Numero di orari per riga della griglia
     private static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("HH:mm");   ///< Formato degli orari
     private static final PseudoClass SELECTED = PseudoClass.getPseudoClass("selected"); ///< Stato CSS degli estremi della fascia
     private static final PseudoClass IN_RANGE = PseudoClass.getPseudoClass("in-range"); ///< Stato CSS degli slot compresi nella fascia
@@ -57,7 +55,7 @@ public class TimeRangePicker extends VBox
     private final ObjectProperty<LocalTime> startTime;      ///< Orario di inizio selezionato - Incluso. Vale `null` se non selezionato
     private final ObjectProperty<LocalTime> endTime;        ///< Orario di fine selezionato - Escluso. Vale `null` se non selezionato
 
-    private final List<Button> slots = new ArrayList<>();   ///< Pulsanti della griglia: l'i-esimo rappresenta lo slot che inizia a OPENING_TIME + i slot
+    private final List<Button> slots = new ArrayList<>();   ///< Pulsanti della griglia: l'i-esimo rappresenta l'orario OPENING_TIME + i slot
     private final Label caption = new Label();              ///< Didascalia: "Inizio" o "Fine" in base alla scelta attesa
     private final Label summary = new Label();              ///< Riepilogo della fascia scelta
     private List<Booking> busy = List.of();                 ///< Prenotazioni le cui fasce sono segnalate come occupate
@@ -83,18 +81,16 @@ public class TimeRangePicker extends VBox
             grid.getColumnConstraints().add(column);
         }
 
-        long count = Duration.between(Constraints.OPENING_TIME, Constraints.CLOSING_TIME).toMinutes() / Constraints.SLOT_MINUTES;
+        // +1 is added to include in the grid also the closing time
+        long count = Duration.between(Constraints.OPENING_TIME, Constraints.CLOSING_TIME).toMinutes() / Constraints.SLOT_MINUTES + 1;
 
         for(int i = 0; i < count; i++)
         {
             int index = i;
-            LocalTime slotStart = slotStart(i);
-            LocalTime slotEnd = slotStart.plusMinutes(Constraints.SLOT_MINUTES);
 
-            Button slot = new Button(slotStart.format(FORMAT));
+            Button slot = new Button(slotStart(i).format(FORMAT));
             slot.getStyleClass().add("trp-time");
             slot.setMaxWidth(Double.MAX_VALUE);
-            slot.setTooltip(new Tooltip(slotStart.format(FORMAT) + " – " + slotEnd.format(FORMAT)));
             slot.setOnAction(e -> onSlot(index));
 
             grid.add(slot, i % COLUMNS, i / COLUMNS);
@@ -167,27 +163,30 @@ public class TimeRangePicker extends VBox
     }
 
     /**
-     * @brief Gestisce il clic su un pulsante della griglia
+     * @brief Gestisce il clic su un orario della griglia
      *
-     * Se è stato scelto solo il primo slot e lo slot cliccato non lo precede, la fascia termina alla
-     * fine dello slot cliccato. In ogni altro caso lo slot cliccato diventa il nuovo inizio.
+     * Se è stato scelto solo l'inizio e l'orario cliccato è successivo, questo diventa la fine della fascia.
+     * In ogni altro caso diventa il nuovo inizio, tranne l'orario di chiusura, che è valido solo come fine.
      *
      * @param[in] index Posizione del pulsante nella griglia
      */
     private void onSlot(int index)
     {
-        LocalTime slotStart = slotStart(index);
+        LocalTime time = slotStart(index);
         LocalTime start = startTime.get();
         boolean choosingEnd = start != null && endTime.get() == null;
 
-        if(choosingEnd && (slotStart.isAfter(start) || slotStart.equals(start)))
+        if(choosingEnd && time.isAfter(start))
         {
-            endTime.set(slotStart.plusMinutes(Constraints.SLOT_MINUTES));
+            endTime.set(time);
             return;
         }
 
+        if(time.equals(Constraints.CLOSING_TIME))
+            return;
+
         endTime.set(null);
-        startTime.set(slotStart);
+        startTime.set(time);
     }
     
     /** @brief Aggiorna la didascalia, gli orari mostrati e lo stato grafico di ogni pulsante */
@@ -197,7 +196,7 @@ public class TimeRangePicker extends VBox
         LocalTime end = endTime.get();
         boolean choosingEnd = start != null && end == null;
 
-        caption.setText(choosingEnd ? "Scegli l'ultimo slot della fascia" : "Scegli il primo slot della fascia");
+        caption.setText(choosingEnd ? "Scegli l'ora di fine" : "Scegli l'ora di inizio");
 
         if(start == null)
             summary.setText("Nessuna fascia scelta");
@@ -209,22 +208,24 @@ public class TimeRangePicker extends VBox
         for(int i = 0; i < slots.size(); i++)
         {
             Button slot = slots.get(i);
-            LocalTime slotStart = slotStart(i);
-            LocalTime slotEnd = slotStart.plusMinutes(Constraints.SLOT_MINUTES);
+            LocalTime time = slotStart(i);
+            LocalTime slotEnd = time.plusMinutes(Constraints.SLOT_MINUTES);
 
-            boolean edge = slotStart.equals(start) || slotEnd.equals(end);
-            boolean inRange = start != null && end != null && (slotStart.isAfter(start) || slotStart.equals(start)) && slotStart.isBefore(end);
-            boolean occupied = busy.stream().anyMatch(b -> b.getStartTime().isBefore(slotEnd) && slotStart.isBefore(b.getEndTime()));
+            boolean edge = time.equals(start) || time.equals(end);
+            boolean inRange = start != null && end != null && time.isAfter(start) && time.isBefore(end);
+
+            // La fine è esclusa dalla fascia: non è in conflitto con una prenotazione che inizia a quell'ora
+            boolean occupied = !time.equals(end) && busy.stream().anyMatch(b -> b.getStartTime().isBefore(slotEnd) && time.isBefore(b.getEndTime()));
 
             slot.pseudoClassStateChanged(SELECTED, edge);
-            slot.pseudoClassStateChanged(IN_RANGE, inRange && edge == false);
+            slot.pseudoClassStateChanged(IN_RANGE, inRange);
             slot.pseudoClassStateChanged(BUSY, occupied);
         }
     }
 
     /**
-     * @brief Calcola l'ora di inizio di uno slot
-     * @param[in] index Posizione dello slot nella griglia
+     * @brief Calcola l'orario rappresentato da un pulsante della griglia
+     * @param[in] index Posizione del pulsante nella griglia
      * @return Ora di apertura più `index` slot
      */
     private static LocalTime slotStart(int index)
