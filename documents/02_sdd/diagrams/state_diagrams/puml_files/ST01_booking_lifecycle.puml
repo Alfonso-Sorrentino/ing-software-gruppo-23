@@ -16,19 +16,19 @@ skinparam state {
   EndColor #1B365D
 }
 
-[*] --> Programmata : addSingle() / addRecurring() \n updateFollowing(): nuove occorrence \n\n [nessun conflitto, inizio non nel passato]
+[*] --> Programmata : addSingle(), addRecurring(), updateFollowing() \n [nessun conflitto, inizio non nel passato]
 
 state "Attiva (non conclusa)" as Attiva {
   state Programmata : now < start
   state "In corso" as InCorso : start ≤ now < end
-  Programmata --> Programmata : update() / updateFollowing()\n(UC-18, UC-19)
-  Programmata -l-> InCorso : inizio raggiunto
+  Programmata --> Programmata : update(), updateFollowing()
+  Programmata -l-> InCorso : Inizio raggiunto
 }
 
 state Conclusa : end ≤ now
 
-InCorso --> Conclusa : fine raggiunta
-Programmata --> [*] : delete() (UC-15)\ndeleteFollowing() (UC-16)
-Conclusa --> [*] : cancellazione dell'aula\no del docente (RF-S02)
+InCorso --> Conclusa : Fine raggiunta
+Programmata --> [*] : delete(), deleteFollowing()
+Conclusa --> [*] : cancellazione dell'aula, \n cancellazione del docente
 
 @enduml
