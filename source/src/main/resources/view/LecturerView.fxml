@@ -74,7 +74,7 @@
         </TableView>
         
         <HBox styleClass="card-footer" alignment="CENTER_LEFT">
-            <Label text="Seleziona un docente: doppio clic per modificarlo, Canc per eliminarlo." styleClass="hint"/>
+            <Label text="Seleziona un docente: doppio clic per modificarlo o «Canc» per eliminarlo" styleClass="hint"/>
             
             <Region HBox.hgrow="ALWAYS"/>
             

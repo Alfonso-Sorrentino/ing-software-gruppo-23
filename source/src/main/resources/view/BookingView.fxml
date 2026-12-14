@@ -88,7 +88,7 @@
         </TableView>
         
         <HBox styleClass="card-footer" alignment="CENTER_LEFT">
-            <Label text="Seleziona una prenotazione e premi Canc o «Elimina» per cancellarla." styleClass="hint"/>
+            <Label text="Seleziona una prenotazione: doppio clic per modificarla o «Canc» per eliminarla" styleClass="hint"/>
             
             <Region HBox.hgrow="ALWAYS"/>
             
