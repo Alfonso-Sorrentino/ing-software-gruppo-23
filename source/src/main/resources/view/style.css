@@ -874,6 +874,7 @@
     -fx-background-insets: 0;
     -fx-padding: 0;
     -fx-border-color: transparent;
+    -fx-fixed-cell-size: 44;    /* Altezza fissa: senza, le righe con chip creati in updateItem vengono misurate prima del CSS e risultano alte in modo diverso */
 }
 
 .table-view:focused {

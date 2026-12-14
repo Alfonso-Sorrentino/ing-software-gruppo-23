@@ -16,6 +16,7 @@ import it.unisa.diem.softeng.group23.service.LecturerService;
 
 import java.util.Map;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
@@ -265,7 +266,7 @@ public class BookingController
         String lecturerId = lecturerFilter.getValue() == null ? null : lecturerFilter.getValue().getId();
         boolean filtering = classroomId != null || lecturerId != null;
 
-        List<Booking> bookings = bookingService.filter(classroomId, lecturerId);
+        List<Booking> bookings = bookingService.filter(classroomId, lecturerId).stream().sorted(Comparator.reverseOrder()).toList();
 
         table.setPlaceholder(new Label(filtering ? "Nessuna prenotazione corrisponde ai filtri" : "Nessuna prenotazione registrata"));
         table.getItems().setAll(bookings);
