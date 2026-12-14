@@ -6,7 +6,7 @@
 package it.unisa.diem.softeng.group23.exception;
 
 /**
- * @enum ConflictKind
+ * @class ConflictKind
  * @brief Identifica la risorsa che determina la sovrapposizione tra prenotazioni
  * 
  * `ConflictChecker` verifica prima i conflitti per aula e poi quelli per docente: se una

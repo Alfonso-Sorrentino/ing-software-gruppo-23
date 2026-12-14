@@ -6,7 +6,7 @@
 package it.unisa.diem.softeng.group23.model;
 
 /**
- * @enum ActivityType
+ * @class ActivityType
  * @brief Tipi di attività per cui un'aula può essere prenotata
  *
  * Ogni valore ha un'etichetta in italiano da mostrare nell'interfaccia utente.

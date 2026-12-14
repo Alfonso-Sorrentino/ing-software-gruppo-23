@@ -6,7 +6,7 @@
 package it.unisa.diem.softeng.group23.exception;
 
 /**
- * @enum Field
+ * @class Field
  * @brief Identifica il campo del modulo a cui si riferisce un errore
  * 
  * I valori sono le chiavi della mappa di `ValidationException`: i controller dei moduli li

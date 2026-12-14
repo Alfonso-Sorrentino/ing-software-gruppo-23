@@ -4,7 +4,6 @@ PROJECT_BRIEF          = "Gruppo 23 - Ingegneria del Software"
 OUTPUT_DIRECTORY       = docs
 OUTPUT_LANGUAGE        = Italian
 INPUT                  = src/main/java
-INPUT_FILTER = "sed 's/it\.unisa\.diem\.softeng\.//g'"
 FILE_PATTERNS          = *.java
 RECURSIVE              = YES
 OPTIMIZE_OUTPUT_JAVA   = YES

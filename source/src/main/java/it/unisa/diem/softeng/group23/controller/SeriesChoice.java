@@ -6,7 +6,7 @@
 package it.unisa.diem.softeng.group23.controller;
 
 /**
- * @enum SeriesChoice
+ * @class SeriesChoice
  * @brief Risposta dell'operatore alla domanda su quali occorrenze di una serie coinvolgere.
  *
  * @see Dialogs

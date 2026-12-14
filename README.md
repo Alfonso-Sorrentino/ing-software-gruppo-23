@@ -21,7 +21,7 @@ L'operatore di dipartimento può gestire aule e docenti, prenotare le aule per l
 | Linguaggio | Java 17 |
 | Interfaccia | JavaFX 21 con FXML |
 | Persistenza | File JSON locale (Gson) |
-| Build | Maven, tramite Maven Wrapper |
+| Build | Maven |
 | Test | JUnit 5 |
 | Documentazione | Doxygen |
 
@@ -40,11 +40,21 @@ Tutti i comandi vanno eseguiti dalla cartella `source`, dove si trova il `pom.xm
 |---|---|---|
 | Avviare l'applicazione | `.\mvnw.cmd javafx:run` | `./mvnw javafx:run` |
 | Eseguire i test | `.\mvnw.cmd test` | `./mvnw test` |
-| Compilare da zero | `.\mvnw.cmd clean package` | `./mvnw clean package` |
+| Creare il JAR eseguibile | `.\mvnw.cmd clean package` | `./mvnw clean package` |
+| Avviare il JAR | `java -jar target\PrenotazioneAule.jar` | `java -jar target/PrenotazioneAule.jar` |
 
 Su macOS e Linux, se lo script non risulta eseguibile, basta `chmod +x mvnw`.
 
-Al primo avvio l'archivio è vuoto. I dati vengono salvati in `data/archive.json`, nella cartella da cui si avvia l'applicazione (`source/data/` se si usano i comandi sopra). Se il file risulta danneggiato, ne viene conservata una copia di backup e l'applicazione parte con un archivio vuoto.
+Al primo avvio l'archivio è vuoto. I dati vengono salvati in `data/archive.json`, nella cartella da cui si avvia l'applicazione. Se il file risulta danneggiato, ne viene conservata una copia di backup e l'applicazione parte con un archivio vuoto.
+
+## Build
+
+`clean package` compila il progetto, esegue i test e crea in `source/target` il file `PrenotazioneAule.jar`, che contiene anche JavaFX e Gson: per avviarlo serve solo Java 17 o superiore, senza Maven.
+
+- Il file `original-PrenotazioneAule.jar`, creato nella stessa cartella, contiene solo le classi del progetto e non si avvia da solo: si può ignorare.
+- JavaFX include librerie native, quindi il JAR funziona solo sul sistema operativo su cui è stato creato.
+- Il doppio clic sul JAR funziona solo se i file `.jar` sono associati a Java 17 o superiore; in caso contrario si usa il comando `java -jar`.
+- All'avvio può comparire l'avviso `Unsupported JavaFX configuration: classes were loaded from 'unnamed module'`: non impedisce il funzionamento dell'applicazione.
 
 ## Architettura
 
@@ -71,7 +81,14 @@ La cartella `documents` contiene:
 - **Documento di Progettazione (SDD),** in `02_sdd`: architettura, diagrammi UML e scelte progettuali
 - **Diagrammi PlantUML:** sorgenti di tutti i diagrammi di classe, sequenza, attività e stato
 
-La **documentazione del codice** si genera con `doxygen` dalla cartella `source`, a partire dai commenti delle classi.
+La documentazione del codice si genera con [Doxygen](https://www.doxygen.nl), a partire dai commenti delle classi. Doxygen non è incluso nel progetto e va installato a parte.
+Dopo l'installazione bisogna riaprire il terminale. Poi, dalla cartella `source`:
+
+```shell
+doxygen
+```
+
+Le pagine HTML vengono create in `source/docs/html`: per consultarle basta aprire `index.html` nel browser. La cartella non è inclusa nel repository, perché si rigenera in qualsiasi momento dai commenti del codice.
 
 ## Gruppo 23
 
